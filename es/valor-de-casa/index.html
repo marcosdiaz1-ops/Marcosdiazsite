@@ -166,5 +166,6 @@
 </footer>
 <script src="../../hv-estimate.js?v=BUILD" defer></script>
 <script src="../../site.js?v=BUILD" defer></script>
+<script>/* prefillAddress */(function(){var a=new URLSearchParams(location.search).get('address');if(!a)return;var i=document.querySelector('#leadForm input[name="Address"]');if(i){i.value=a.slice(0,200);}})();</script>
 </body>
 </html>
