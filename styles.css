@@ -1130,3 +1130,14 @@ html, body { overflow-x: clip; }
 .mb-sub-t { margin: 0; color: #c9c2b5; font-size: .98rem; }
 .mb-sub-t strong { color: #fff; font-weight: 500; }
 @media (max-width: 900px) { .mb-sub { grid-template-columns: 1fr; gap: 16px; margin-top: 32px; padding-top: 26px; } .mb-sub .news-form { grid-template-columns: 1fr; } }
+
+/* Homepage: latest blog posts */
+.home-blog { padding: 110px 0; }
+.home-blog .section-head { margin-bottom: 40px; }
+.post-card h3 { font-size: 1.6rem; line-height: 1.2; color: var(--ink); }
+.home-blog-all { margin-top: 36px; text-align: center; }
+/* Buyer $500 offer */
+.offer-band { padding: 40px 0; }
+.offer-band .guide-cta { margin-top: 0; }
+.contact-offer { margin-top: 14px; padding: 12px 16px; border-left: 3px solid var(--gold-soft); background: rgba(255,255,255,.06); font-size: .95rem; }
+.results-note a { color: inherit; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }

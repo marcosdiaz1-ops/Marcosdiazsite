@@ -242,7 +242,7 @@
           <p class="eyebrow">Track Record</p>
           <h2>Results across Sioux Falls.</h2>
         </div>
-        <p class="results-note">Helping buyers and sellers in Sioux Falls and the surrounding towns, with a focus on first-time homebuyers, military families and VA loans, Spanish-speaking families, and new construction.</p>
+        <p class="results-note">Helping buyers and sellers in Sioux Falls and the surrounding towns, with a focus on <a href="blog/first-time-home-buyer-guide-sioux-falls/">first-time homebuyers</a>, <a href="va-loans-sioux-falls/">military families and VA loans</a>, <a href="es/">Spanish-speaking families</a>, and <a href="new-construction-sioux-falls/">new construction</a>.</p>
       </div>
       <div class="results-body">
         <dl class="stats stack">
@@ -321,7 +321,7 @@
           <li><a href="areas/lennox.html" data-i="7"><span>Lennox</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
           <li><a href="areas/canton.html" data-i="8"><span>Canton</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
         </ul>
-        <a href="homes-for-sale/" class="hood-all">View all <span aria-hidden="true"></span></a>
+        <a href="/search/" class="hood-all">View all <span aria-hidden="true"></span></a>
         </div>
         <div class="hood-media">
           <img class="hood-slide on" data-i="0" src="/images/towns/sioux-falls-1280.webp" srcset="/images/towns/sioux-falls-640.webp 640w, /images/towns/sioux-falls-1280.webp 1280w, /images/towns/sioux-falls-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 55vw" alt="Sioux Falls, South Dakota" width="800" height="600">
@@ -344,6 +344,45 @@
     </div>
   </section>
 
+  <!-- LATEST BLOG POSTS (refreshes itself from the blog page) -->
+  <section id="latest-posts" class="home-blog">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">From the Blog</p>
+        <h2>Latest from the blog.</h2>
+      </div>
+      <div class="post-list" id="homeBlog" data-src="blog/" data-base="blog/">
+        <a class="post-card" href="blog/sioux-falls-news-week-of-nov-23-2026/">
+          <span class="post-tag">Sioux Falls News</span>
+          <h3>This Week in Sioux Falls: Raising Cane's, a Fuller Mall and Harrisburg Growth (Nov. 23, 2026)</h3>
+          <p>Raising Cane's and 7 Brew open, The Empire Mall is the fullest since 2019, Harrisburg and Tea keep growing, and four homes sell for over $1 million.</p>
+          <span class="post-more">Read more →</span>
+        </a>
+        <a class="post-card" href="blog/home-inspection-radon-sioux-falls/">
+          <span class="post-tag">Buyer Tips</span>
+          <h3>Home Inspections and Radon Tests in Sioux Falls: A Buyer’s Guide</h3>
+          <p>What a home inspection covers, why an appraisal isn’t an inspection, how to check a South Dakota inspector’s license, and why radon testing matters in Sioux Falls.</p>
+          <span class="post-more">Read more →</span>
+        </a>
+        <a class="post-card" href="blog/closing-costs-sioux-falls/">
+          <span class="post-tag">Buyer Tips</span>
+          <h3>Closing Costs in Sioux Falls, SD: What Buyers and Sellers Pay</h3>
+          <p>What closing costs are, who usually pays what in South Dakota, the property tax credit at closing, and four ways to pay less.</p>
+          <span class="post-more">Read more →</span>
+        </a>
+      </div>
+      <p class="home-blog-all"><a href="blog/" class="btn btn-navy">See All Posts</a></p>
+    </div>
+  </section>
+  <script>
+  (function(){var l=document.getElementById('homeBlog');if(!l||!window.fetch||!window.DOMParser)return;
+  fetch(l.getAttribute('data-src'),{cache:'no-cache'}).then(function(r){return r.ok?r.text():null}).then(function(t){if(!t)return;
+  var c=new DOMParser().parseFromString(t,'text/html').querySelectorAll('.post-list .post-card');if(c.length<3)return;var f=document.createDocumentFragment();
+  for(var i=0;i<3;i++){var a=c[i].cloneNode(true),h=c[i].getAttribute('href')||'';if(!/^(\/|https?:)/.test(h))a.setAttribute('href',l.getAttribute('data-base')+h);
+  var o=a.querySelector('h2');if(o){var n=document.createElement('h3');n.innerHTML=o.innerHTML;o.parentNode.replaceChild(n,o)}f.appendChild(a)}
+  l.innerHTML='';l.appendChild(f)}).catch(function(){})})();
+  </script>
+
   <!-- HELPFUL LINKS -->
   <section class="tools-band">
     <div class="wrap">
@@ -365,6 +404,7 @@
         <p class="eyebrow light">Let's Talk</p>
         <h2>Ready when you are.</h2>
         <p>Answer a few quick questions and I'll reach out personally, usually the same day. Prefer to talk now? Call or text. Se habla español.</p>
+        <p class="contact-offer"><strong>Buying?</strong> Fill out this form and buy your home with me, and I&rsquo;ll put $500 toward your home inspection. Some conditions apply.</p>
         <p class="contact-big"><a href="tel:+16058389140">605-838-9140</a></p>
         <p><a href="mailto:marcosdiaz1@kw.com" class="contact-mail">marcosdiaz1@kw.com</a></p>
         <p class="book-call"><a href="https://calendar.app.google/rymyVUbd555Y3xSDA" target="_blank" rel="noopener" class="btn btn-ghost"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3zm12 8H5v9h14zM5 6v2h14V6z"/></svg> Book a 15-Min Call</a></p>
