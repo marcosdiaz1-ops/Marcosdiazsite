@@ -983,3 +983,30 @@ function cleanAddr_(full) {
   }
   return out.join(' ');
 }
+
+// ---------- One-time repair (Nov 28, 2026) ----------
+// The website-leads code was pasted into this project by mistake and its "setup" was run on this sheet.
+// Run this once after pasting this file back: it undoes those changes and turns the listing alerts back on.
+function repairAfterMixup() {
+  const sh = sheet_();
+  const last = sh.getLastRow();
+  // 1. Remove the wrong dropdown that was put on the Beds column
+  sh.getRange(2, C.Beds + 1, Math.max(1, sh.getMaxRows() - 1), 1).clearDataValidations();
+  // 2. Undo values the other script wrote into empty Type / Map area cells
+  let fixed = 0, strays = [];
+  if (last >= 2) {
+    const rows = sh.getRange(2, 1, last - 1, HEADERS.length).getValues();
+    rows.forEach(function (r, i) {
+      if (['buyer', 'seller', 'market'].indexOf(String(r[C.Type])) > -1) { sh.getRange(i + 2, C.Type + 1).setValue(''); fixed++; }
+      if (r[C['Map area']] === 0 || r[C['Map area']] === '0') { sh.getRange(i + 2, C['Map area'] + 1).setValue(''); fixed++; }
+      if (!r[C.ID] && r[C.Email]) strays.push(i + 2);   // rows not added by the listing alerts code
+    });
+  }
+  // 3. Remove the other script's schedules from this project
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (['weeklySummary', 'dailyNurture'].indexOf(t.getHandlerFunction()) > -1) ScriptApp.deleteTrigger(t);
+  });
+  // 4. Put the headers, dropdowns and daily/weekly schedules back
+  setup();
+  console.log('Repair done. Cells fixed: ' + fixed + (strays.length ? '. Check these rows (not made by listing alerts): ' + strays.join(', ') : '. No stray rows.'));
+}
