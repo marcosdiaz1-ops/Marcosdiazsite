@@ -55,7 +55,9 @@ def apply(path, L, es):
     sub(r'(?<="headline": ")[^"]*', L['headline'])
     sub(r'(?<="dateModified": ")[^"]*', cfg['updated_iso'])
     sub(r'<p class="lead">.*?</p>', f'<p class="lead">{L["lead"]}</p>')
-    sub(r'      <dl class="mstats">.*?</dl>', '      <dl class="mstats">\n' + L['stats'].strip('\n') + '\n      </dl>')
+    # Accessibility: a <dl> may only hold <dt>/<dd>, so the "change" line is a <dd class="chg">, never a <span>
+    stats = re.sub(r'<span class="(chg[^"]*)">(.*?)</span>', r'<dd class="\1">\2</dd>', L['stats'])
+    sub(r'      <dl class="mstats">.*?</dl>', '      <dl class="mstats">\n' + stats.strip('\n') + '\n      </dl>')
     prose = L['prose'].replace('{CHART}', chart(es))
     sub(r'        <div class="prose">.*?        </div>(?=\s*<aside class="side-card">)', '        <div class="prose">\n' + prose.strip('\n') + '\n        </div>')
     path.write_text(t)

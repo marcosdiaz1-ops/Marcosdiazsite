@@ -6,7 +6,8 @@
  *   2. Sends Marcos an instant "NEW LEAD" alert email (and, optionally, a text message).
  *   3. Sends the lead an automatic reply from Marcos's Gmail, in English or Spanish.
  * Plus: every Monday morning, emails Marcos a summary of last week's leads.
- * Plus (daily, 10 AM): automatic follow-up emails and the monthly market email.
+ * Plus (daily, 10 AM, currently OFF – see AUTO_EMAILS_ON): automatic follow-up emails and the monthly market email.
+ *   Website leads are followed up by the "Daily lead nurture emails" scheduled task instead.
  *   - Buyer and seller leads get 5 short follow-up emails over 60 days (days 2, 7, 14, 30, 60).
  *     They stop as soon as you change the lead's Status to "Appointment set", "Client" or "Not a fit",
  *     or if the lead clicks unsubscribe. Leads that finish the series move to the monthly market email.
@@ -40,6 +41,9 @@ const MAX_AUTOREPLIES_PER_DAY = 25; // safety limit against spam abuse
 const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw5PdoEEaGDAquTmKqO_1SkhtTaJG3G0584Xy4VIqG74FsaaH-tnxYpeIdrqTcCjZ0w/exec';
 const OFFICE_ADDRESS = 'Keller Williams Realty Sioux Falls, 6300 S Connie Ave, Sioux Falls, SD 57108';
 const BOOK_CALL = 'https://calendar.app.google/rymyVUbd555Y3xSDA';
+// OFF on purpose (Nov 28, 2026): website leads are already followed up by Marcos's "Daily lead nurture emails"
+// scheduled task (personal emails + the Lead Nurture Tracker sheet). Turning this on would email leads twice.
+const AUTO_EMAILS_ON = false;
 const FOLLOW_UP_DAYS = [2, 7, 14, 30, 60];   // days after sign-up for follow-up emails 1–5
 const MAX_NURTURE_EMAILS_PER_DAY = 80;       // stays well under Gmail's daily sending limit
 const STOP_STATUSES = ['Appointment set', 'Client', 'Not a fit'];
@@ -207,7 +211,7 @@ function setup() {
     if (t.getHandlerFunction() === 'weeklySummary' || t.getHandlerFunction() === 'dailyNurture') ScriptApp.deleteTrigger(t);
   });
   ScriptApp.newTrigger('weeklySummary').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(8).create();
-  ScriptApp.newTrigger('dailyNurture').timeBased().everyDays(1).atHour(10).create();
+  if (AUTO_EMAILS_ON) ScriptApp.newTrigger('dailyNurture').timeBased().everyDays(1).atHour(10).create();
   const props = PropertiesService.getScriptProperties();
   if (!props.getProperty('UNSUB_SECRET')) props.setProperty('UNSUB_SECRET', Utilities.getUuid() + Utilities.getUuid());
   // Follow-ups only go to leads that come in from now on (older leads are not emailed out of the blue)
@@ -233,6 +237,7 @@ function trackFor_(looking, timeline) {
 }
 
 function dailyNurture() {
+  if (!AUTO_EMAILS_ON) return;
   const props = PropertiesService.getScriptProperties();
   const start = Number(props.getProperty('NURTURE_START') || Date.now());
   let budget = Math.min(MAX_NURTURE_EMAILS_PER_DAY, Math.max(0, MailApp.getRemainingDailyQuota() - 15));
