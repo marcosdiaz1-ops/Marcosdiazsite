@@ -1141,3 +1141,18 @@ html, body { overflow-x: clip; }
 .offer-band .guide-cta { margin-top: 0; }
 .contact-offer { margin-top: 14px; padding: 12px 16px; border-left: 3px solid var(--gold-soft); background: rgba(255,255,255,.06); font-size: .95rem; }
 .results-note a { color: inherit; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+
+/* Buyers page: resource list */
+.res-list { margin-top: 40px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 8px 0; box-shadow: 0 10px 30px rgba(19,32,59,.06); }
+.res-title { margin: 0; padding: 16px 22px 10px; font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-ink); }
+.res-list a { display: flex; align-items: center; gap: 16px; padding: 14px 22px; text-decoration: none; color: inherit; border-top: 1px solid var(--line); transition: background .2s; }
+.res-list a:hover { background: var(--ivory); }
+.res-ic { flex: 0 0 38px; width: 38px; height: 38px; padding: 8px; border-radius: 50%; background: var(--sand); fill: none; stroke: var(--gold-ink); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; transition: background .2s, stroke .2s; }
+.res-list a:hover .res-ic { background: var(--navy); stroke: var(--gold-soft); }
+.res-txt { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.res-txt strong { font-family: var(--serif); font-weight: 500; font-size: 1.25rem; line-height: 1.2; color: var(--ink); }
+.res-txt small { font-size: .85rem; color: #6b665b; }
+.res-go { color: var(--gold); font-size: 1.1rem; transition: transform .2s; }
+.res-list a:hover .res-go { transform: translateX(4px); }
+@media (max-width: 640px) { .res-list a { padding: 12px 16px; gap: 12px; } .res-title { padding: 14px 16px 8px; } }
+.guide-head:has(.res-list) { position: static; }
