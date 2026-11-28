@@ -969,7 +969,7 @@ html, body { overflow-x: clip; }
   .hood-all { margin-top: 28px; }
   .hood-side::before { width: 60%; }
 }
-.photo-credits { margin-top: 26px; font-size: .78rem; color: #7a7468; }
+.photo-credits { margin-top: 26px; font-size: .78rem; color: #6b665b; }
 .photo-credits summary { cursor: pointer; }
 .photo-credits ul { margin: 8px 0 0; padding-left: 18px; columns: 2; }
 .photo-credits a { color: inherit; }
@@ -977,10 +977,10 @@ html, body { overflow-x: clip; }
 @media (max-width: 480px) { .area-grid.photos { gap: 22px 12px; } .area-name { font-size: 1.1rem; margin: 10px 0 8px; padding-bottom: 8px; } .area-more { font-size: .62rem; letter-spacing: .16em; } .photo-credits ul { columns: 1; } }
 .hood-card-m { white-space: nowrap; }
 .areas-sec details.photo-credits { border: 0; padding: 0; margin-top: 18px; }
-.areas-sec details.photo-credits summary { font-size: .75rem; color: #8a8377; padding: 0; list-style: none; display: inline; }
+.areas-sec details.photo-credits summary { font-size: .75rem; color: #6b665b; padding: 0; list-style: none; display: inline; }
 .areas-sec details.photo-credits summary::after, .areas-sec details.photo-credits summary::before { display: none; content: none; }
 .areas-sec details.photo-credits summary::-webkit-details-marker { display: none; }
-.areas-sec details.photo-credits p, .areas-sec details.photo-credits li { font-size: .75rem; color: #8a8377; }
+.areas-sec details.photo-credits p, .areas-sec details.photo-credits li { font-size: .75rem; color: #6b665b; }
 
 /* ===== Town pages (neighborhood guide layout) ===== */
 .tp-hero { position: relative; min-height: 88vh; display: flex; align-items: center; background: var(--navy) center / cover no-repeat; color: #fff; padding: 150px 0 110px; }
@@ -1005,7 +1005,7 @@ html, body { overflow-x: clip; }
 .tp-schools .tp-school { background: var(--ivory); }
 .tp-head { max-width: 760px; margin-bottom: 40px; }
 .tp-head h2 { margin-bottom: 14px; }
-.tp-note { font-size: .8rem; color: #7a7468; margin-top: 22px; }
+.tp-note { font-size: .8rem; color: #6b665b; margin-top: 22px; }
 .tp-note a { color: var(--gold-ink); }
 .tp-stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .tp-stat { padding: 30px 26px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; display: flex; flex-direction: column; gap: 8px; }
@@ -1016,11 +1016,11 @@ html, body { overflow-x: clip; }
 .tp-school-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
 .tp-school { background: #fff; border: 1px solid var(--line); padding: 26px 26px 18px; }
 .tp-school h3 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--gold); }
-.tp-school h3 span { color: #8a8377; font-size: 1.1rem; }
+.tp-school h3 span { color: #6b665b; font-size: 1.1rem; }
 .tp-school ul { list-style: none; padding: 0; margin: 0; max-height: 420px; overflow: auto; }
 .tp-school li { padding: 9px 0; border-bottom: 1px solid #f0e9df; color: var(--ink); }
 .tp-school li:last-child { border-bottom: 0; }
-.tp-school small { color: #8a8377; margin-left: 6px; }
+.tp-school small { color: #6b665b; margin-left: 6px; }
 .tp-narrow { max-width: 860px; }
 .tp-faq .tp-cta-h { margin-top: 60px; }
 .tp-others { background: var(--navy); color: #d9d2c6; padding: 100px 0; }
@@ -1056,7 +1056,7 @@ html, body { overflow-x: clip; }
 /* ===== Listing-alerts pop-up (popup.js) ===== */
 .np { position: fixed; left: 24px; bottom: 24px; z-index: 120; width: 380px; max-width: calc(100vw - 32px); background: var(--ivory); color: var(--text); border-top: 3px solid var(--gold); box-shadow: 0 18px 50px rgba(13,23,48,.28); padding: 30px 28px 18px; transform: translateY(24px); opacity: 0; transition: transform .4s ease, opacity .4s ease; }
 .np.in { transform: none; opacity: 1; }
-.np-x { position: absolute; right: 10px; top: 8px; width: 36px; height: 36px; border: 0; background: none; font-size: 26px; line-height: 1; color: #7a7468; cursor: pointer; }
+.np-x { position: absolute; right: 10px; top: 8px; width: 36px; height: 36px; border: 0; background: none; font-size: 26px; line-height: 1; color: #6b665b; cursor: pointer; }
 .np-x:hover { color: var(--ink); }
 .np-eye { font-size: .68rem; letter-spacing: .26em; text-transform: uppercase; color: var(--gold-ink); margin: 0 0 8px; font-weight: 500; }
 .np h2 { font-family: var(--serif); font-weight: 500; font-size: 1.75rem; line-height: 1.1; color: var(--ink); margin: 0 0 10px; }
@@ -1065,7 +1065,7 @@ html, body { overflow-x: clip; }
 .np input[name=name], .np input[name=email] { width: 100%; min-width: 0; padding: 12px 12px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: 16px; color: var(--ink); }
 .np input:focus { outline: 2px solid var(--gold); outline-offset: -1px; }
 .np-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-.np-fine { font-size: .72rem; line-height: 1.45; color: #7a7468; margin: 8px 0 0; }
+.np-fine { font-size: .72rem; line-height: 1.45; color: #6b665b; margin: 8px 0 0; }
 .np-fine a { color: inherit; }
 .np-go { width: 100%; padding: 14px; border: 0; background: var(--gold-btn); color: #fff; font: inherit; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; cursor: pointer; transition: background .2s; }
 .np-go:hover { background: var(--navy); }
@@ -1073,7 +1073,7 @@ html, body { overflow-x: clip; }
 .np-msg { font-size: .8rem; color: #a33; margin: 8px 0 0; min-height: 1em; }
 .np-done { font-size: 1rem; color: var(--ink); background: #fff; border: 1px solid var(--line); padding: 16px; margin: 0; }
 .np-done span { color: var(--gold-ink); font-weight: 600; margin-right: 4px; }
-.np-no { display: block; margin: 6px auto 0; border: 0; background: none; color: #7a7468; font: inherit; font-size: .8rem; text-decoration: underline; cursor: pointer; padding: 6px; }
+.np-no { display: block; margin: 6px auto 0; border: 0; background: none; color: #6b665b; font: inherit; font-size: .8rem; text-decoration: underline; cursor: pointer; padding: 6px; }
 @media (max-width: 900px) {
   .np { left: 8px; right: 8px; width: auto; max-width: none; bottom: calc(60px + env(safe-area-inset-bottom)); padding: 16px 14px 6px; max-height: 60vh; overflow: auto; }
   .np-eye { margin-bottom: 4px; }
@@ -1192,3 +1192,19 @@ html, body { overflow-x: clip; }
   .mk-card h3 { font-size: 1.2rem; margin: 0 0 2px; }
   .mk-card p { font-size: .88rem; line-height: 1.5; }
 }
+
+/* Accessibility: skip link + a clear focus ring for keyboard users (navy ring + copper outline works on light and dark sections) */
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 10000; background: var(--navy); color: #fff; padding: 12px 18px; border-radius: 8px; text-decoration: none; font-size: .95rem; transition: top .15s; }
+.skip-link:focus { top: 12px; }
+main:focus { outline: none; }
+a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:not([tabindex="-1"]):focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible,
+.form input:focus-visible, .form select:focus-visible, .form textarea:focus-visible,
+.calc-inputs input:focus-visible, .calc-inputs select:focus-visible, .hv-quick input:focus-visible,
+.mdc-ask input:focus-visible, .mdc-lead input:focus-visible {
+  outline: 3px solid var(--gold-soft); outline-offset: 2px; box-shadow: 0 0 0 2px var(--navy);
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .skip-link { transition: none; } }
+/* 404 page */
+.nf-hero { padding-bottom: 80px; }
+.nf-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }

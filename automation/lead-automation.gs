@@ -6,12 +6,21 @@
  *   2. Sends Marcos an instant "NEW LEAD" alert email (and, optionally, a text message).
  *   3. Sends the lead an automatic reply from Marcos's Gmail, in English or Spanish.
  * Plus: every Monday morning, emails Marcos a summary of last week's leads.
+ * Plus (daily, 10 AM): automatic follow-up emails and the monthly market email.
+ *   - Buyer and seller leads get 5 short follow-up emails over 60 days (days 2, 7, 14, 30, 60).
+ *     They stop as soon as you change the lead's Status to "Appointment set", "Client" or "Not a fit",
+ *     or if the lead clicks unsubscribe. Leads that finish the series move to the monthly market email.
+ *   - Market update sign-ups get the monthly Sioux Falls market email as soon as the new report is on the site.
+ *   - Every email has an unsubscribe link and your office address (required by the CAN-SPAM Act).
  *
  * Setup (one time):
  *   - Open the Leads sheet → Extensions → Apps Script → paste this whole file → Save.
  *   - Run the "setup" function once and approve the permissions.
  *   - Deploy → New deployment → type "Web app" → Execute as: Me → Who has access: Anyone → Deploy.
  *   - Copy the Web app URL and send it to Claude to connect it to the website form.
+ *
+ * Updating this script later: paste the new version → Save → run "setup" again →
+ * Deploy → Manage deployments → pencil (Edit) → Version: "New version" → Deploy. (This keeps the same web app link.)
  */
 
 // ---------- Settings ----------
@@ -27,8 +36,17 @@ const SMS_EMAIL = '';
 // Keep the name private: anyone who knows it could read the alerts.
 const NTFY_TOPIC = 'md605-leads-1edb47408730';
 const MAX_AUTOREPLIES_PER_DAY = 25; // safety limit against spam abuse
+// Public web app link (used for the unsubscribe link in every follow-up and market email)
+const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw5PdoEEaGDAquTmKqO_1SkhtTaJG3G0584Xy4VIqG74FsaaH-tnxYpeIdrqTcCjZ0w/exec';
+const OFFICE_ADDRESS = 'Keller Williams Realty Sioux Falls, 6300 S Connie Ave, Sioux Falls, SD 57108';
+const BOOK_CALL = 'https://calendar.app.google/rymyVUbd555Y3xSDA';
+const FOLLOW_UP_DAYS = [2, 7, 14, 30, 60];   // days after sign-up for follow-up emails 1–5
+const MAX_NURTURE_EMAILS_PER_DAY = 80;       // stays well under Gmail's daily sending limit
+const STOP_STATUSES = ['Appointment set', 'Client', 'Not a fit'];
 
-const HEADERS = ['Date', 'Name', 'Phone', 'Email', 'Looking to', 'Timeline', 'Language', 'Status', 'Notes'];
+const HEADERS = ['Date', 'Name', 'Phone', 'Email', 'Looking to', 'Timeline', 'Language', 'Status', 'Notes', 'Track', 'Follow-ups sent', 'Unsubscribed', 'Last market email'];
+// Column positions (0-based) for the automatic follow-up columns
+const COL = { date: 0, name: 1, email: 3, looking: 4, language: 6, status: 7, track: 9, sent: 10, unsub: 11, market: 12 };
 const STATUSES = ['New', 'Contacted', 'Appointment set', 'Client', 'Not a fit'];
 
 // ---------- Web endpoint (called by the website form) ----------
@@ -53,7 +71,7 @@ function doPost(e) {
   lock.tryLock(10000);
   try {
     const sheet = sheet_();
-    sheet.appendRow([new Date(), lead.name, lead.phone ? "'" + lead.phone : '', lead.email, lead.looking, lead.timeline, lead.language, 'New', lead.message]);
+    sheet.appendRow([new Date(), lead.name, lead.phone ? "'" + lead.phone : '', lead.email, lead.looking, lead.timeline, lead.language, 'New', lead.message, trackFor_(lead.looking, lead.timeline), 0, '', '']);
   } finally {
     lock.releaseLock();
   }
@@ -65,8 +83,25 @@ function doPost(e) {
   return out_({ ok: true });
 }
 
-function doGet() {
-  return out_({ ok: true, service: '605homesearch lead automation' });
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  if (!p.unsub) return out_({ ok: true, service: '605homesearch lead automation' });
+  const email = String(p.unsub).toLowerCase();
+  let es = false, found = false;
+  if (p.t && p.t === token_(email)) {
+    const sh = sheet_(), rows = sh.getDataRange().getValues();
+    for (let i = 1; i < rows.length; i++) {
+      if (String(rows[i][COL.email]).toLowerCase() === email) {
+        sh.getRange(i + 1, COL.unsub + 1).setValue(new Date());
+        es = rows[i][COL.language] === 'Español'; found = true;
+      }
+    }
+  }
+  const msg = !found ? 'This link is no longer active. Call or text ' + PHONE + ' if you need help.' :
+    es ? 'Listo. Ya no recibirá estos correos. Si cambia de opinión, llámeme o envíeme un texto al ' + PHONE + '.'
+       : 'Done. You won’t get any more of these emails. If you change your mind, call or text me at ' + PHONE + '.';
+  return HtmlService.createHtmlOutput('<div style="font-family:Arial,sans-serif;max-width:520px;margin:60px auto;padding:0 20px;color:#1a2237;font-size:17px;line-height:1.6"><h2 style="color:#13203b">Marcos Diaz · 605homesearch.com</h2><p>' + msg + '</p></div>')
+    .setTitle('Email preferences');
 }
 
 // ---------- Alerts and replies ----------
@@ -111,6 +146,7 @@ function testPhoneAlert() {
 function autoReply_(lead) {
   const first = lead.name.split(' ')[0];
   const es = lead.language === 'Español';
+  if (trackFor_(lead.looking, lead.timeline) === 'market') return marketWelcome_(lead, first, es);
   const subject = es ? 'Gracias por contactarme, ' + first + ' – Marcos Diaz' : 'Thanks for reaching out, ' + first + ' – Marcos Diaz';
   const lines = es ? [
     'Hola ' + first + ',',
@@ -166,11 +202,208 @@ function setup() {
   sheet.getRange('H2:H').setDataValidation(rule);
   sheet.setColumnWidths(1, HEADERS.length, 150);
   sheet.setColumnWidth(9, 280);
+  sheet.setColumnWidths(10, 4, 120);
   ScriptApp.getProjectTriggers().forEach(function (t) {
-    if (t.getHandlerFunction() === 'weeklySummary') ScriptApp.deleteTrigger(t);
+    if (t.getHandlerFunction() === 'weeklySummary' || t.getHandlerFunction() === 'dailyNurture') ScriptApp.deleteTrigger(t);
   });
   ScriptApp.newTrigger('weeklySummary').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(8).create();
+  ScriptApp.newTrigger('dailyNurture').timeBased().everyDays(1).atHour(10).create();
+  const props = PropertiesService.getScriptProperties();
+  if (!props.getProperty('UNSUB_SECRET')) props.setProperty('UNSUB_SECRET', Utilities.getUuid() + Utilities.getUuid());
+  // Follow-ups only go to leads that come in from now on (older leads are not emailed out of the blue)
+  if (!props.getProperty('NURTURE_START')) props.setProperty('NURTURE_START', String(Date.now()));
+  // Fill in the new columns for leads already in the sheet
+  const data = sheet.getDataRange().getValues();
+  for (let i = 1; i < data.length; i++) {
+    if (!data[i][COL.track]) sheet.getRange(i + 1, COL.track + 1).setValue(trackFor_(data[i][COL.looking], data[i][5]));
+    if (data[i][COL.sent] === '' || data[i][COL.sent] === undefined) sheet.getRange(i + 1, COL.sent + 1).setValue(0);
+  }
+  // Asks for the "connect to an external service" permission now (used to read the market report)
+  try { UrlFetchApp.fetch(SITE + '/automation/market-update/months.json', { muteHttpExceptions: true }); } catch (err) {}
   return 'Setup complete';
+}
+
+// ---------- Automatic follow-up emails + monthly market email (runs daily at 10 AM) ----------
+// Which series a lead gets, from what they asked for on the website
+function trackFor_(looking, timeline) {
+  const l = String(looking || '').toLowerCase(), t = String(timeline || '').toLowerCase();
+  if (/market update|newsletter/.test(l + ' ' + t)) return 'market';
+  if (/sell|home value|seller/.test(l)) return 'seller';   // includes "Buy and sell" and seller guide downloads
+  return 'buyer';
+}
+
+function dailyNurture() {
+  const props = PropertiesService.getScriptProperties();
+  const start = Number(props.getProperty('NURTURE_START') || Date.now());
+  let budget = Math.min(MAX_NURTURE_EMAILS_PER_DAY, Math.max(0, MailApp.getRemainingDailyQuota() - 15));
+  const sh = sheet_(), rows = sh.getDataRange().getValues();
+  const done = {}; // one email per address per day
+
+  // 1) Follow-up series for buyer and seller leads
+  for (let i = 1; i < rows.length && budget > 0; i++) {
+    const r = rows[i], email = String(r[COL.email] || '').toLowerCase();
+    if (!(r[COL.date] instanceof Date) || r[COL.date].getTime() < start) continue;
+    if (!validEmail_(email) || r[COL.unsub] || done[email]) continue;
+    if (STOP_STATUSES.indexOf(String(r[COL.status])) > -1) continue;
+    const track = r[COL.track] || trackFor_(r[COL.looking], r[5]);
+    if (track !== 'buyer' && track !== 'seller') continue;
+    const sent = Number(r[COL.sent] || 0);
+    if (sent >= FOLLOW_UP_DAYS.length) continue;
+    const days = (Date.now() - r[COL.date].getTime()) / 86400000;
+    if (days < FOLLOW_UP_DAYS[sent]) continue;
+    try {
+      sendFollowUp_(email, String(r[COL.name] || '').split(' ')[0], r[COL.language] === 'Español', track, sent);
+      sh.getRange(i + 1, COL.sent + 1).setValue(sent + 1);
+      done[email] = true; budget--;
+    } catch (err) { console.error('follow-up failed for row ' + (i + 1), err); }
+  }
+
+  // 2) Monthly market email, as soon as the new month's report is on the website
+  let month = '';
+  try {
+    const months = JSON.parse(UrlFetchApp.fetch(SITE + '/automation/market-update/months.json').getContentText());
+    month = months[months.length - 1][0];
+  } catch (err) { console.error('could not read market months', err); }
+  if (!month) return;
+  // The first time this runs, start with next month's report (new sign-ups already got the current one in their welcome email)
+  if (!props.getProperty('MARKET_BASELINE')) { props.setProperty('MARKET_BASELINE', month); return; }
+  if (month <= props.getProperty('MARKET_BASELINE')) return;
+  const report = { en: marketReport_(false), es: marketReport_(true) };
+  if (!report.en) return;
+  for (let i = 1; i < rows.length && budget > 0; i++) {
+    const r = rows[i], email = String(r[COL.email] || '').toLowerCase();
+    if (!validEmail_(email) || r[COL.unsub] || done[email] || String(r[COL.market]) === month) continue;
+    if (String(r[COL.status]) === 'Not a fit') continue;
+    const track = r[COL.track] || trackFor_(r[COL.looking], r[5]);
+    const finished = Number(r[COL.sent] || 0) >= FOLLOW_UP_DAYS.length;
+    if (track !== 'market' && !finished) continue;
+    try {
+      const es = r[COL.language] === 'Español';
+      sendMarketEmail_(email, String(r[COL.name] || '').split(' ')[0], es, (es && report.es) ? report.es : report.en, es && !!report.es);
+      // mark every row with this address so nobody gets it twice
+      for (let j = 1; j < rows.length; j++) if (String(rows[j][COL.email]).toLowerCase() === email) sh.getRange(j + 1, COL.market + 1).setValue(month);
+      done[email] = true; budget--;
+    } catch (err) { console.error('market email failed for row ' + (i + 1), err); }
+  }
+}
+
+// Read the headline numbers from the live market page
+function marketReport_(es) {
+  try {
+    const url = SITE + (es ? '/es/mercado/' : '/market/');
+    const html = UrlFetchApp.fetch(url).getContentText();
+    const lead = (html.match(/<p class="lead">([\s\S]*?)<\/p>/) || [])[1] || '';
+    const dl = (html.match(/<dl class="mstats">([\s\S]*?)<\/dl>/) || [])[1] || '';
+    const stats = [];
+    const re = /<dt>([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<\/dd>(?:\s*<dd class="chg[^"]*">([\s\S]*?)<\/dd>)?/g;
+    let m;
+    while ((m = re.exec(dl)) && stats.length < 4) stats.push({ value: strip_(m[1]), label: strip_(m[2]), change: strip_(m[3] || '') });
+    if (!stats.length) return null;
+    return { url: url, lead: strip_(lead), stats: stats };
+  } catch (err) { console.error('market page read failed', err); return null; }
+}
+
+function sendMarketEmail_(email, first, es, rep, spanishPage) {
+  const subject = es ? 'El mercado de Sioux Falls este mes' : 'Your Sioux Falls market update';
+  const rows = rep.stats.map(function (s) {
+    return '<tr><td style="padding:10px 14px;border-bottom:1px solid #e2d8ca;font-size:22px;color:#13203b;font-family:Georgia,serif">' + esc_(s.value) + '</td>' +
+      '<td style="padding:10px 14px;border-bottom:1px solid #e2d8ca;font-size:14px;color:#1a2237">' + esc_(s.label) + (s.change ? '<br><span style="color:#6b665b;font-size:12px">' + esc_(s.change) + '</span>' : '') + '</td></tr>';
+  }).join('');
+  const intro = es
+    ? ['Hola ' + esc_(first) + ',', 'Aquí está el reporte más reciente del mercado de casas en Sioux Falls. ' + (spanishPage ? esc_(rep.lead) : '')]
+    : ['Hi ' + esc_(first) + ',', 'Here’s the latest look at the Sioux Falls housing market. ' + esc_(rep.lead)];
+  const outro = es
+    ? '¿Quiere saber qué significa esto para usted o cuánto vale su casa hoy? Responda a este correo o llámeme al ' + PHONE + '.'
+    : 'Want to know what this means for you, or what your home is worth today? Just reply to this email or call me at ' + PHONE + '.';
+  const body = '<p>' + intro[0] + '</p><p>' + intro[1] + '</p>' +
+    '<table cellspacing="0" style="border-collapse:collapse;margin:14px 0;width:100%;max-width:480px">' + rows + '</table>' +
+    '<p>' + button_(rep.url, es ? 'Ver el reporte completo' : 'See the full report') + '</p><p>' + outro + '</p>';
+  sendNurture_(email, subject, body, es);
+}
+
+function marketWelcome_(lead, first, es) {
+  const url = SITE + (es ? '/es/mercado/' : '/market/');
+  const body = es
+    ? '<p>Hola ' + esc_(first) + ',</p><p>¡Gracias por suscribirse! Cada mes le mando un correo corto con lo que pasa en el mercado de casas de Sioux Falls: precios, casas vendidas y qué significa para compradores y vendedores.</p><p>Mientras tanto, aquí está el reporte de este mes:</p><p>' + button_(url, 'Ver el reporte del mercado') + '</p><p>Si tiene preguntas, llámeme o envíeme un texto al ' + PHONE + '.</p>'
+    : '<p>Hi ' + esc_(first) + ',</p><p>Thanks for signing up! Once a month I’ll send you a short email on what’s happening in the Sioux Falls housing market: prices, homes sold, and what it means for buyers and sellers.</p><p>In the meantime, here’s this month’s report:</p><p>' + button_(url, 'See the market report') + '</p><p>Questions anytime? Call or text me at ' + PHONE + '.</p>';
+  sendNurture_(lead.email, es ? 'Bienvenido: el mercado de Sioux Falls cada mes' : 'You’re in: the Sioux Falls market, monthly', body, es);
+}
+
+// ---------- The follow-up emails (short, personal, one idea each) ----------
+function sendFollowUp_(email, first, es, track, n) {
+  const L = function (enPath, esPath) { return SITE + (es ? esPath : enPath); };
+  const hi = es ? 'Hola ' + esc_(first) + ',' : 'Hi ' + esc_(first) + ',';
+  const E = {
+    buyer: [
+      { s: ['Quick question about your home search', 'Una pregunta sobre su búsqueda de casa'],
+        en: '<p>What does your perfect home look like? Reply with the areas you like, your price range and how many bedrooms you need, and I’ll send you homes that fit before they’re gone.</p><p>You can also save a search and get new listings by email:</p><p>' + button_(L('/search/', '/es/buscar-casas/'), 'Search homes') + '</p>',
+        es: '<p>¿Cómo es la casa ideal para usted? Respóndame con las zonas que le gustan, su presupuesto y cuántas recámaras necesita, y le mando casas que le queden antes de que se vendan.</p><p>También puede guardar una búsqueda y recibir casas nuevas por correo:</p><p>' + button_(L('/search/', '/es/buscar-casas/'), 'Buscar casas') + '</p>' },
+      { s: ['You may need less down than you think', 'Puede necesitar menos de lo que cree para el pago inicial'],
+        en: '<p>A lot of buyers wait years longer than they need to. Between low-down-payment loans, VA loans and South Dakota programs like Give Me Five, many people can buy sooner than they think.</p><p>' + button_(L('/down-payment-assistance/', '/es/ayuda-pago-inicial/'), 'See down payment help') + '</p><p>And when you buy with me after filling out my form, I put $500 toward your home inspection. Some conditions apply.</p>',
+        es: '<p>Muchas personas esperan años sin necesidad. Con préstamos de pago inicial bajo, préstamos VA y programas de Dakota del Sur como Give Me Five, muchos pueden comprar antes de lo que creen.</p><p>' + button_(L('/down-payment-assistance/', '/es/ayuda-pago-inicial/'), 'Ver la ayuda para el pago inicial') + '</p><p>Y si compra su casa conmigo después de llenar mi formulario, le doy $500 para su inspección de casa. Aplican algunas condiciones.</p>' },
+      { s: ['Your step-by-step plan to buy', 'Su plan paso a paso para comprar'],
+        en: '<p>Buying a home is a lot easier with a plan. My free Buyer’s Guide walks you through every step, from pre-approval to the day you get the keys.</p><p>' + button_(L('/guides/', '/es/guias/'), 'Get the free Buyer’s Guide') + '</p><p>Want to talk it through? Grab a 15-minute call: <a href="' + BOOK_CALL + '">book a time</a>.</p>',
+        es: '<p>Comprar casa es mucho más fácil con un plan. Mi Guía para Compradores gratis le explica cada paso, desde la preaprobación hasta el día que recibe las llaves.</p><p>' + button_(L('/guides/', '/es/guias/'), 'Recibir la guía gratis') + '</p><p>¿Quiere hablarlo? Agende una llamada de 15 minutos: <a href="' + BOOK_CALL + '">escoger un horario</a>.</p>' },
+      { s: ['What’s happening in the Sioux Falls market', 'Qué está pasando en el mercado de Sioux Falls'],
+        en: '<p>Prices, how fast homes are selling and how many are for sale all change what a smart offer looks like. Here’s the latest report for Sioux Falls:</p><p>' + button_(L('/market/', '/es/mercado/'), 'See the market report') + '</p><p>If you’d like, I can send you a short list of homes that fit what you want. Just reply to this email.</p>',
+        es: '<p>Los precios, qué tan rápido se venden las casas y cuántas hay en venta cambian cómo debe ser una buena oferta. Aquí está el reporte más reciente de Sioux Falls:</p><p>' + button_(L('/market/', '/es/mercado/'), 'Ver el reporte del mercado') + '</p><p>Si quiere, le mando una lista corta de casas que le queden. Solo responda a este correo.</p>' },
+      { s: ['Still thinking about buying?', '¿Todavía piensa en comprar?'],
+        en: '<p>Just checking in. Are you still thinking about buying a home? Whether it’s next month or next year, I’m happy to help you get ready, with no pressure.</p><p>' + button_(BOOK_CALL, 'Book a 15-minute call') + '</p><p>From here on I’ll just send you a short Sioux Falls market update once a month.</p>',
+        es: '<p>Solo quería saludarle. ¿Todavía piensa en comprar casa? Sea el próximo mes o el próximo año, con gusto le ayudo a prepararse, sin presión.</p><p>' + button_(BOOK_CALL, 'Agendar una llamada de 15 minutos') + '</p><p>De aquí en adelante solo le mandaré un reporte corto del mercado de Sioux Falls una vez al mes.</p>' },
+    ],
+    seller: [
+      { s: ['About your home’s value', 'Sobre el valor de su casa'],
+        en: '<p>Online estimates can be off by a lot, because they can’t see your updates, your layout or your street. The most accurate number comes from a quick walk-through and recent sales right near you.</p><p>If you’d like a free, no-pressure walk-through, just reply to this email or <a href="' + BOOK_CALL + '">book a time</a>.</p>',
+        es: '<p>Los cálculos en internet pueden fallar mucho, porque no ven sus mejoras, su distribución ni su calle. El número más exacto sale de una visita rápida y de ventas recientes cerca de usted.</p><p>Si quiere una visita gratis y sin compromiso, responda a este correo o <a href="' + BOOK_CALL + '">escoja un horario</a>.</p>' },
+      { s: ['How much would you walk away with?', '¿Cuánto le quedaría al vender?'],
+        en: '<p>The sale price is only part of the story. What matters is what you walk away with after your payoff and closing costs. My free calculator gives you a quick estimate:</p><p>' + button_(L('/calculators/seller-net-sheet/', '/es/calculadoras/hoja-neta-vendedor/'), 'Estimate my net proceeds') + '</p>',
+        es: '<p>El precio de venta es solo una parte. Lo importante es cuánto le queda después de pagar su hipoteca y los costos de cierre. Mi calculadora gratis le da un estimado rápido:</p><p>' + button_(L('/calculators/seller-net-sheet/', '/es/calculadoras/hoja-neta-vendedor/'), 'Calcular cuánto me queda') + '</p>' },
+      { s: ['3 things that help a home sell for more', 'Tres cosas que ayudan a vender su casa mejor'],
+        en: '<p>Three things make the biggest difference: a price based on real nearby sales, a clean and bright home in the photos, and getting it in front of as many buyers as possible in the first week.</p><p>My free Seller’s Guide covers how to do each one:</p><p>' + button_(L('/guides/', '/es/guias/'), 'Get the free Seller’s Guide') + '</p>',
+        es: '<p>Tres cosas hacen la mayor diferencia: un precio basado en ventas reales cerca de usted, una casa limpia y con luz en las fotos, y que muchos compradores la vean en la primera semana.</p><p>Mi Guía para Vendedores gratis le explica cómo hacer cada una:</p><p>' + button_(L('/guides/', '/es/guias/'), 'Recibir la guía gratis') + '</p>' },
+      { s: ['What’s happening in the Sioux Falls market', 'Qué está pasando en el mercado de Sioux Falls'],
+        en: '<p>Timing matters when you sell. Here’s the latest on prices, homes sold and how long homes are taking to sell in Sioux Falls:</p><p>' + button_(L('/market/', '/es/mercado/'), 'See the market report') + '</p><p>Want to know what it means for your home? Just reply.</p>',
+        es: '<p>El momento importa cuando vende. Aquí está lo más reciente sobre precios, casas vendidas y cuánto tardan en venderse en Sioux Falls:</p><p>' + button_(L('/market/', '/es/mercado/'), 'Ver el reporte del mercado') + '</p><p>¿Quiere saber qué significa para su casa? Solo responda.</p>' },
+      { s: ['Still thinking about selling?', '¿Todavía piensa en vender?'],
+        en: '<p>Just checking in. Are you still thinking about selling? Whether it’s soon or down the road, I’m happy to put together a plan for you, with no pressure.</p><p>' + button_(BOOK_CALL, 'Book a 15-minute call') + '</p><p>From here on I’ll just send you a short Sioux Falls market update once a month.</p>',
+        es: '<p>Solo quería saludarle. ¿Todavía piensa en vender? Sea pronto o más adelante, con gusto le preparo un plan, sin presión.</p><p>' + button_(BOOK_CALL, 'Agendar una llamada de 15 minutos') + '</p><p>De aquí en adelante solo le mandaré un reporte corto del mercado de Sioux Falls una vez al mes.</p>' },
+    ],
+  };
+  const e = E[track][n];
+  sendNurture_(email, e.s[es ? 1 : 0], '<p>' + hi + '</p>' + (es ? e.es : e.en), es);
+}
+
+// Wraps every follow-up/market email with Marcos's signature, the unsubscribe link and the office address
+function sendNurture_(email, subject, bodyHtml, es) {
+  const unsub = WEB_APP_URL + '?unsub=' + encodeURIComponent(email) + '&t=' + token_(email);
+  const sig = 'Marcos Diaz<br>Broker Associate · REALTOR® · Keller Williams Realty Sioux Falls<br>' + PHONE + ' · <a href="' + SITE + '">605homesearch.com</a>' + (es ? '' : '<br>Se habla español');
+  const foot = es
+    ? 'Recibe este correo porque pidió información en 605homesearch.com. <a href="' + unsub + '" style="color:#6b665b">Cancelar suscripción</a>.<br>' + OFFICE_ADDRESS + '. Cada oficina es de propiedad y operación independiente.'
+    : 'You’re getting this because you requested information on 605homesearch.com. <a href="' + unsub + '" style="color:#6b665b">Unsubscribe</a>.<br>' + OFFICE_ADDRESS + '. Each office is independently owned and operated.';
+  const html = '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#1a2237;max-width:560px">' + bodyHtml +
+    '<p>' + (es ? 'Saludos,' : 'Talk soon,') + '<br>' + sig + '</p>' +
+    '<p style="margin-top:28px;font-size:11px;line-height:1.5;color:#6b665b;border-top:1px solid #e2d8ca;padding-top:12px">' + foot + '</p></div>';
+  const text = strip_(html.replace(/<br>|<\/p>/g, '\n')) + '\n\n' + (es ? 'Cancelar suscripción: ' : 'Unsubscribe: ') + unsub;
+  GmailApp.sendEmail(email, subject, text, { htmlBody: html, name: OWNER_NAME, replyTo: OWNER_EMAIL });
+}
+
+function button_(url, label) {
+  return '<a href="' + url + '" style="display:inline-block;background:#9a6b3c;color:#ffffff;padding:11px 20px;border-radius:6px;text-decoration:none;font-weight:bold">' + label + '</a>';
+}
+function token_(email) {
+  const secret = PropertiesService.getScriptProperties().getProperty('UNSUB_SECRET') || 'md605';
+  const sig = Utilities.computeHmacSha256Signature(String(email).toLowerCase(), secret);
+  return sig.slice(0, 12).map(function (b) { return ('0' + (b & 255).toString(16)).slice(-2); }).join('');
+}
+function strip_(s) { return String(s || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&rsquo;/g, '’').replace(/[ \t]+/g, ' ').trim(); }
+
+// Run from the editor to email yourself every follow-up (EN) so you can see them. Nothing goes to leads.
+function previewFollowUps() {
+  ['buyer', 'seller'].forEach(function (track) {
+    for (let n = 0; n < FOLLOW_UP_DAYS.length; n++) sendFollowUp_(OWNER_EMAIL, 'Marcos', false, track, n);
+  });
+  const rep = marketReport_(false);
+  if (rep) sendMarketEmail_(OWNER_EMAIL, 'Marcos', false, rep, false);
 }
 
 // ---------- Helpers ----------

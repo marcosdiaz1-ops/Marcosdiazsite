@@ -1,5 +1,20 @@
 // Shared site behavior for 605homesearch.com (English + Spanish pages)
 // Visitor tracking (Google Analytics + Meta Pixel): IDs live in /analytics.js
+// Accessibility: "Skip to main content" link for keyboard and screen-reader users (EN + ES)
+(function () {
+  function add() {
+    var main = document.querySelector('main');
+    if (!main || document.querySelector('.skip-link')) return;
+    if (!main.id) main.id = 'main';
+    if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+    var a = document.createElement('a');
+    a.className = 'skip-link';
+    a.href = '#' + main.id;
+    a.textContent = document.documentElement.lang === 'es' ? 'Saltar al contenido principal' : 'Skip to main content';
+    document.body.insertBefore(a, document.body.firstChild);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
+})();
 (function () {
   if (window.__mdAnalytics || document.querySelector('script[src^="/analytics.js"]')) return;
   var s = document.createElement('script'); s.src = '/analytics.js?v=3'; s.async = true; document.head.appendChild(s);
