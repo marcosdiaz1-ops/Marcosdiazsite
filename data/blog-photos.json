@@ -12,7 +12,7 @@
   "license": "CC BY-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Falls_Park,_Sioux_Falls,_South_Dakota.jpg",
-  "approved": false
+  "approved": true
  },
  {
   "id": "sioux-falls-falls-park-and-downtown-09-17-23",
@@ -27,7 +27,7 @@
   "license": "CC BY-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Falls_Park_and_Downtown_09-17-23.jpg",
-  "approved": false
+  "approved": true
  },
  {
   "id": "sioux-falls-falls-park-sioux-falls-sd-53746972050",
@@ -42,22 +42,7 @@
   "license": "CC BY-SA 2.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Falls_Park,_Sioux_Falls,_SD_-_53746972050.jpg",
-  "approved": false
- },
- {
-  "id": "sioux-falls-falls-park-sioux-falls-sd-53746560781",
-  "file": "images/blog-photos/sioux-falls-falls-park-sioux-falls-sd-53746560781.jpg",
-  "title": "Falls Park, Sioux Falls, SD - 53746560781.jpg",
-  "tags": [
-   "sioux-falls",
-   "falls-park",
-   "news"
-  ],
-  "author": "w_lemay",
-  "license": "CC BY-SA 2.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Falls_Park,_Sioux_Falls,_SD_-_53746560781.jpg",
-  "approved": false
+  "approved": true
  },
  {
   "id": "sioux-falls-phillips-avenue-sioux-falls-1",
@@ -73,7 +58,7 @@
   "license": "CC BY-SA 3.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Phillips_Avenue_Sioux_Falls_1.JPG",
-  "approved": false
+  "approved": true
  },
  {
   "id": "sioux-falls-phillips-street-sioux-falls-sd",
@@ -89,7 +74,7 @@
   "license": "CC BY-SA 2.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Phillips_Street,_Sioux_Falls,_SD.jpg",
-  "approved": false
+  "approved": true
  },
  {
   "id": "sioux-falls-rummel-brothers-block-phillips-street-sioux-fall",
@@ -105,7 +90,7 @@
   "license": "CC BY-SA 2.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Rummel_Brothers_Block,_Phillips_Street,_Sioux_Falls,_SD.jpg",
-  "approved": false
+  "approved": true
  },
  {
   "id": "sioux-falls-sioux-falls-skyline-2023",
@@ -121,7 +106,7 @@
   "license": "CC BY-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Sioux_Falls_Skyline_2023.jpg",
-  "approved": false
+  "approved": true
  },
  {
   "id": "sioux-falls-sioux-falls-skyline-and-falls-park-03-20-23",
@@ -137,53 +122,7 @@
   "license": "CC BY-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Sioux_Falls_Skyline_and_Falls_Park_03-20-23.jpg",
-  "approved": false
- },
- {
-  "id": "sioux-falls-sioux-falls-skyline-page-banner",
-  "file": "images/blog-photos/sioux-falls-sioux-falls-skyline-page-banner.jpg",
-  "title": "Sioux Falls Skyline page banner.jpg",
-  "tags": [
-   "sioux-falls",
-   "skyline",
-   "news",
-   "market"
-  ],
-  "author": "Jake DeGroot",
-  "license": "CC BY-SA 3.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Sioux_Falls_Skyline_page_banner.jpg",
-  "approved": false
- },
- {
-  "id": "sioux-falls-potato-man-2022-02-05-16-48-596-51865418880",
-  "file": "images/blog-photos/sioux-falls-potato-man-2022-02-05-16-48-596-51865418880.jpg",
-  "title": "Potato Man 2022-02-05 16-48-596 (51865418880).jpg",
-  "tags": [
-   "sioux-falls",
-   "downtown",
-   "news"
-  ],
-  "author": "Jerry from Sioux Falls, South Dakota, United States",
-  "license": "CC BY-SA 2.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Potato_Man_2022-02-05_16-48-596_(51865418880).jpg",
-  "approved": false
- },
- {
-  "id": "sioux-falls-potato-man-2022-02-05-16-47-174-51864845538",
-  "file": "images/blog-photos/sioux-falls-potato-man-2022-02-05-16-47-174-51864845538.jpg",
-  "title": "Potato Man 2022-02-05 16-47-174 (51864845538).jpg",
-  "tags": [
-   "sioux-falls",
-   "downtown",
-   "news"
-  ],
-  "author": "Jerry from Sioux Falls, South Dakota, United States",
-  "license": "CC BY-SA 2.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Potato_Man_2022-02-05_16-47-174_(51864845538).jpg",
-  "approved": false
+  "approved": true
  },
  {
   "id": "sioux-falls-falls-of-the-big-sioux-river-falls-park-sioux-fa",
@@ -198,22 +137,7 @@
   "license": "CC BY-SA 2.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Falls_of_the_Big_Sioux_River,_Falls_Park,_Sioux_Falls,_SD_-_53746563471.jpg",
-  "approved": false
- },
- {
-  "id": "sioux-falls-falls-of-the-big-sioux-river-falls-park-sioux-fa",
-  "file": "images/blog-photos/sioux-falls-falls-of-the-big-sioux-river-falls-park-sioux-fa.jpg",
-  "title": "Falls of the Big Sioux River, Falls Park, Sioux Falls, SD.jpg",
-  "tags": [
-   "sioux-falls",
-   "river",
-   "news"
-  ],
-  "author": "w_lemay",
-  "license": "CC BY-SA 2.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Falls_of_the_Big_Sioux_River,_Falls_Park,_Sioux_Falls,_SD.jpg",
-  "approved": false
+  "approved": true
  },
  {
   "id": "brandon-downtown-brandon",
@@ -227,77 +151,7 @@
   "license": "CC BY-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Downtown_Brandon.jpg",
-  "approved": false
- },
- {
-  "id": "brandon-brandon-valley-high-school",
-  "file": "images/blog-photos/brandon-brandon-valley-high-school.jpg",
-  "title": "Brandon Valley High School.jpg",
-  "tags": [
-   "brandon",
-   "news"
-  ],
-  "author": "TCN7JM",
-  "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Brandon_Valley_High_School.jpg",
-  "approved": false
- },
- {
-  "id": "harrisburg-dair-3024-harrisburg-flickr-chief-huddleston",
-  "file": "images/blog-photos/harrisburg-dair-3024-harrisburg-flickr-chief-huddleston.jpg",
-  "title": "DAIR 3024, Harrisburg - Flickr - chief huddleston.jpg",
-  "tags": [
-   "harrisburg",
-   "news"
-  ],
-  "author": "Jerry Huddleston from Hampton, Minnesota, US",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:DAIR_3024,_Harrisburg_-_Flickr_-_chief_huddleston.jpg",
-  "approved": false
- },
- {
-  "id": "harrisburg-cathedral-of-st-patrick-harrisburg-pa3",
-  "file": "images/blog-photos/harrisburg-cathedral-of-st-patrick-harrisburg-pa3.jpg",
-  "title": "Cathedral of St Patrick Harrisburg PA3.jpg",
-  "tags": [
-   "harrisburg",
-   "news"
-  ],
-  "author": "Acroterion",
-  "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Cathedral_of_St_Patrick_Harrisburg_PA3.jpg",
-  "approved": false
- },
- {
-  "id": "tea-zhu-ye-qing-tea-03",
-  "file": "images/blog-photos/tea-zhu-ye-qing-tea-03.jpg",
-  "title": "Zhu-Ye-Qing-Tea-03.jpg",
-  "tags": [
-   "tea",
-   "news"
-  ],
-  "author": "CEphoto, Uwe Aranas",
-  "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Zhu-Ye-Qing-Tea-03.jpg",
-  "approved": false
- },
- {
-  "id": "tea-cherry-resort-inside-temi-tea-garden-namchi-sikkim",
-  "file": "images/blog-photos/tea-cherry-resort-inside-temi-tea-garden-namchi-sikkim.jpg",
-  "title": "Cherry Resort inside Temi Tea Garden, Namchi, Sikkim.jpg",
-  "tags": [
-   "tea",
-   "news"
-  ],
-  "author": "Subhrajyoti07",
-  "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Cherry_Resort_inside_Temi_Tea_Garden,_Namchi,_Sikkim.jpg",
-  "approved": false
+  "approved": true
  },
  {
   "id": "hartford-hartford-south-dakota-5",
@@ -311,7 +165,7 @@
   "license": "CC BY-SA 3.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Hartford,_South_Dakota_5.jpg",
-  "approved": false
+  "approved": true
  },
  {
   "id": "lennox-lennox-south-dakota-5",
@@ -325,7 +179,7 @@
   "license": "CC BY-SA 3.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Lennox,_South_Dakota_5.jpg",
-  "approved": false
+  "approved": true
  },
  {
   "id": "canton-lincoln-county-courthouse-south-dakota-5",
@@ -339,7 +193,7 @@
   "license": "CC BY-SA 3.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Lincoln_County_Courthouse_South_Dakota_5.jpg",
-  "approved": false
+  "approved": true
  },
  {
   "id": "south-dakota-sunset-near-wessington-sd-windmills-during-spri",
@@ -354,38 +208,7 @@
   "license": "Public domain",
   "license_url": "",
   "source": "https://commons.wikimedia.org/wiki/File:Sunset_Near_Wessington,_SD_Windmills_During_Spring_Waterfowl_Migration_(53602121150).jpg",
-  "approved": false
- },
- {
-  "id": "south-dakota-sunset-near-wessington-sd-windmills-during-spri",
-  "file": "images/blog-photos/south-dakota-sunset-near-wessington-sd-windmills-during-spri.jpg",
-  "title": "Sunset Near Wessington, SD Windmills During Spring Waterfowl Migration (53601651961).jpg",
-  "tags": [
-   "south-dakota",
-   "land",
-   "rural"
-  ],
-  "author": "USFWS Mountain Prairie",
-  "license": "Public domain",
-  "license_url": "",
-  "source": "https://commons.wikimedia.org/wiki/File:Sunset_Near_Wessington,_SD_Windmills_During_Spring_Waterfowl_Migration_(53601651961).jpg",
-  "approved": false
- },
- {
-  "id": "homes-carriage-house-robert-mills-house-ainsley-hall-house-b",
-  "file": "images/blog-photos/homes-carriage-house-robert-mills-house-ainsley-hall-house-b.jpg",
-  "title": "Carriage House, Robert Mills House (Ainsley Hall House), Blanding Street, Columbia, SC - 53393753615.jpg",
-  "tags": [
-   "homes",
-   "buyers",
-   "sellers",
-   "market"
-  ],
-  "author": "w_lemay",
-  "license": "CC BY-SA 2.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Carriage_House,_Robert_Mills_House_(Ainsley_Hall_House),_Blanding_Street,_Columbia,_SC_-_53393753615.jpg",
-  "approved": false
+  "approved": true
  },
  {
   "id": "homes-henry-g-haussauer-house-amherst-new-york-20200703",
@@ -401,7 +224,7 @@
   "license": "CC BY-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Henry_G._Haussauer_House,_Amherst,_New_York_-_20200703.jpg",
-  "approved": false
+  "approved": true
  },
  {
   "id": "homes-rachel-carson-house-md",
@@ -417,23 +240,7 @@
   "license": "CC BY-SA 3.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Rachel_carson_house_md.jpg",
-  "approved": false
- },
- {
-  "id": "homes-wesley-united-methodist-church-union-new-york-20221122",
-  "file": "images/blog-photos/homes-wesley-united-methodist-church-union-new-york-20221122.jpg",
-  "title": "Wesley United Methodist Church, Union, New York - 20221122.jpg",
-  "tags": [
-   "homes",
-   "buyers",
-   "sellers",
-   "market"
-  ],
-  "author": "Andre Carrotflower",
-  "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Wesley_United_Methodist_Church,_Union,_New_York_-_20221122.jpg",
-  "approved": false
+  "approved": true
  },
  {
   "id": "homes-havilah-beardsley-house-6752",
@@ -448,7 +255,7 @@
   "license": "CC BY-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Havilah_Beardsley_House-6752.jpg",
-  "approved": false
+  "approved": true
  },
  {
   "id": "homes-smith-block-house-buffalo-new-york-20200702",
@@ -463,22 +270,7 @@
   "license": "CC BY-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Smith-Block_House,_Buffalo,_New_York_-_20200702.jpg",
-  "approved": false
- },
- {
-  "id": "homes-historical-marker-carrie-pierce-house-madison-wi",
-  "file": "images/blog-photos/homes-historical-marker-carrie-pierce-house-madison-wi.jpg",
-  "title": "Historical Marker, Carrie Pierce House, Madison, WI.jpg",
-  "tags": [
-   "homes",
-   "buyers",
-   "first-time"
-  ],
-  "author": "James Steakley",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Historical_Marker,_Carrie_Pierce_House,_Madison,_WI.jpg",
-  "approved": false
+  "approved": true
  },
  {
   "id": "homes-first-snow-on-houses-in-tuntorp-brastad",
@@ -493,7 +285,7 @@
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:First_snow_on_houses_in_Tuntorp,_Brastad.jpg",
-  "approved": false
+  "approved": true
  },
  {
   "id": "homes-snow-person-in-tuntorp-1",
@@ -508,22 +300,7 @@
   "license": "CC BY-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Snow_person_in_Tuntorp_1.jpg",
-  "approved": false
- },
- {
-  "id": "new-construction-salarom-sabah-frame-of-a-new-house-01",
-  "file": "images/blog-photos/new-construction-salarom-sabah-frame-of-a-new-house-01.jpg",
-  "title": "Salarom Sabah Frame-of-a-new-house-01.jpg",
-  "tags": [
-   "new-construction",
-   "building",
-   "permits"
-  ],
-  "author": "CEphoto, Uwe Aranas",
-  "license": "CC BY-SA 3.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Salarom_Sabah_Frame-of-a-new-house-01.jpg",
-  "approved": false
+  "approved": true
  },
  {
   "id": "new-construction-timber-frame-house-under-construction-new-z",
@@ -538,7 +315,7 @@
   "license": "CC BY-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Timber_frame_house_under_construction,_New_Zealand.jpg",
-  "approved": false
+  "approved": true
  },
  {
   "id": "new-construction-new-construction-framing-and-sheathing-unde",
@@ -553,7 +330,7 @@
   "license": "CC BY-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:New_construction_framing_and_sheathing_underway.jpg",
-  "approved": false
+  "approved": true
  },
  {
   "id": "kitchen-kitchen-and-sitting-room-in-a-house-in-corinda-queen",
@@ -569,54 +346,7 @@
   "license": "CC BY-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Kitchen_and_sitting_room_in_a_house_in_Corinda,_Queensland.jpg",
-  "approved": false
- },
- {
-  "id": "kitchen-netherlands-voorburg-hofwijck-06-kitchen-detail",
-  "file": "images/blog-photos/kitchen-netherlands-voorburg-hofwijck-06-kitchen-detail.jpg",
-  "title": "Netherlands, Voorburg, Hofwijck (06), kitchen detail.jpg",
-  "tags": [
-   "kitchen",
-   "sellers",
-   "homes",
-   "inspection"
-  ],
-  "author": "Vincent van Zeijst",
-  "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Netherlands,_Voorburg,_Hofwijck_(06),_kitchen_detail.jpg",
-  "approved": false
- },
- {
-  "id": "kitchen-netherlands-voorburg-hofwijck-05-kitchen",
-  "file": "images/blog-photos/kitchen-netherlands-voorburg-hofwijck-05-kitchen.jpg",
-  "title": "Netherlands, Voorburg, Hofwijck (05), kitchen.jpg",
-  "tags": [
-   "kitchen",
-   "sellers",
-   "homes",
-   "inspection"
-  ],
-  "author": "Vincent van Zeijst",
-  "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Netherlands,_Voorburg,_Hofwijck_(05),_kitchen.jpg",
-  "approved": false
- },
- {
-  "id": "interior-living-room-of-a-typical-rural-house-in-northeast-b",
-  "file": "images/blog-photos/interior-living-room-of-a-typical-rural-house-in-northeast-b.jpg",
-  "title": "Living room of a typical rural house in northeast Brazil.jpg",
-  "tags": [
-   "interior",
-   "sellers",
-   "homes"
-  ],
-  "author": "Wilfredor",
-  "license": "CC0",
-  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "source": "https://commons.wikimedia.org/wiki/File:Living_room_of_a_typical_rural_house_in_northeast_Brazil.jpg",
-  "approved": false
+  "approved": true
  },
  {
   "id": "interior-living-room-in-apartment-of-condom-nio-do-edif-cio-",
@@ -631,7 +361,7 @@
   "license": "CC0",
   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "source": "https://commons.wikimedia.org/wiki/File:Living_room_in_apartment_of_Condom%C3%ADnio_do_Edif%C3%ADcio_Zaher,_Le_Blond,_Rio_de_Janeiro,_Brazil.jpg",
-  "approved": false
+  "approved": true
  },
  {
   "id": "for-sale-a-house-for-sale-at-viktorijas-iela-ozolnieki",
@@ -647,117 +377,7 @@
   "license": "CC BY-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:A_house_for_sale_at_Viktorijas_iela_(Ozolnieki).jpg",
-  "approved": false
- },
- {
-  "id": "for-sale-for-sale-sign-geograph-org-uk-4278237",
-  "file": "images/blog-photos/for-sale-for-sale-sign-geograph-org-uk-4278237.jpg",
-  "title": "For sale sign - geograph.org.uk - 4278237.jpg",
-  "tags": [
-   "for-sale",
-   "sellers",
-   "market",
-   "buyers"
-  ],
-  "author": "Mat Fascione",
-  "license": "CC BY-SA 2.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:For_sale_sign_-_geograph.org.uk_-_4278237.jpg",
-  "approved": false
- },
- {
-  "id": "keys-tarique-rahman-handing-over-new-house-keys-to-flood-aff",
-  "file": "images/blog-photos/keys-tarique-rahman-handing-over-new-house-keys-to-flood-aff.jpg",
-  "title": "Tarique Rahman handing over new house keys to flood-affected families in Baharchhara, Banshkhali, 2026-08-09.jpg",
-  "tags": [
-   "keys",
-   "closing",
-   "buyers",
-   "first-time",
-   "loans"
-  ],
-  "author": "Press Information Department",
-  "license": "Public domain",
-  "license_url": "",
-  "source": "https://commons.wikimedia.org/wiki/File:Tarique_Rahman_handing_over_new_house_keys_to_flood-affected_families_in_Baharchhara,_Banshkhali,_2026-08-09.jpg",
-  "approved": false
- },
- {
-  "id": "keys-secretary-kerry-shakes-hands-with-new-zealand-prime-min",
-  "file": "images/blog-photos/keys-secretary-kerry-shakes-hands-with-new-zealand-prime-min.jpg",
-  "title": "Secretary Kerry Shakes Hands With New Zealand Prime Minister John Key After Arriving at Premier House in Wellington (30905998026).jpg",
-  "tags": [
-   "keys",
-   "closing",
-   "buyers",
-   "first-time",
-   "loans"
-  ],
-  "author": "U.S. Department of State from United States",
-  "license": "Public domain",
-  "license_url": "",
-  "source": "https://commons.wikimedia.org/wiki/File:Secretary_Kerry_Shakes_Hands_With_New_Zealand_Prime_Minister_John_Key_After_Arriving_at_Premier_House_in_Wellington_(30905998026).jpg",
-  "approved": false
- },
- {
-  "id": "inspection-fema-39186-fema-house-inspector-in-the-field-in-t",
-  "file": "images/blog-photos/inspection-fema-39186-fema-house-inspector-in-the-field-in-t.jpg",
-  "title": "FEMA - 39186 - FEMA house inspector in the field in Texas.jpg",
-  "tags": [
-   "inspection",
-   "radon",
-   "buyers"
-  ],
-  "author": "Greg Henshall",
-  "license": "Public domain",
-  "license_url": "",
-  "source": "https://commons.wikimedia.org/wiki/File:FEMA_-_39186_-_FEMA_house_inspector_in_the_field_in_Texas.jpg",
-  "approved": false
- },
- {
-  "id": "inspection-fema-42348-dekalb-county-inspector-training-for-d",
-  "file": "images/blog-photos/inspection-fema-42348-dekalb-county-inspector-training-for-d.jpg",
-  "title": "FEMA - 42348 - DeKalb County Inspector Training for Disaster affected Homes.jpg",
-  "tags": [
-   "inspection",
-   "radon",
-   "buyers"
-  ],
-  "author": "George Armstrong",
-  "license": "Public domain",
-  "license_url": "",
-  "source": "https://commons.wikimedia.org/wiki/File:FEMA_-_42348_-_DeKalb_County_Inspector_Training_for_Disaster_affected_Homes.jpg",
-  "approved": false
- },
- {
-  "id": "basement-basement-of-svitene-manor-house",
-  "file": "images/blog-photos/basement-basement-of-svitene-manor-house.jpg",
-  "title": "Basement of Svitene manor house.jpg",
-  "tags": [
-   "basement",
-   "radon",
-   "inspection"
-  ],
-  "author": "Андрей Романенко",
-  "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Basement_of_Svitene_manor_house.jpg",
-  "approved": false
- },
- {
-  "id": "basement-westport-house-basement-the-dungeons-geograph-org-u",
-  "file": "images/blog-photos/basement-westport-house-basement-the-dungeons-geograph-org-u.jpg",
-  "title": "Westport House - Basement - The Dungeons - geograph.org.uk - 3755760.jpg",
-  "tags": [
-   "basement",
-   "radon",
-   "inspection"
-  ],
-  "author": "Joseph Mischyshyn",
-  "license": "CC BY-SA 2.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Westport_House_-_Basement_-_The_Dungeons_-_geograph.org.uk_-_3755760.jpg",
-  "approved": false
+  "approved": true
  },
  {
   "id": "closing-legal-contract-signature-warm-tones",
@@ -774,51 +394,6 @@
   "license": "CC BY 2.0",
   "license_url": "https://creativecommons.org/licenses/by/2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Legal_Contract_%26_Signature_-_Warm_Tones.jpg",
-  "approved": false
- },
- {
-  "id": "va-john-fitch-hill-house-front",
-  "file": "images/blog-photos/va-john-fitch-hill-house-front.jpg",
-  "title": "John Fitch Hill House, front.jpg",
-  "tags": [
-   "va",
-   "military",
-   "veterans"
-  ],
-  "author": "Nyttend",
-  "license": "Public domain",
-  "license_url": "",
-  "source": "https://commons.wikimedia.org/wiki/File:John_Fitch_Hill_House,_front.jpg",
-  "approved": false
- },
- {
-  "id": "va-kendrick-baldwin-house",
-  "file": "images/blog-photos/va-kendrick-baldwin-house.jpg",
-  "title": "Kendrick-Baldwin House.jpg",
-  "tags": [
-   "va",
-   "military",
-   "veterans"
-  ],
-  "author": "Nyttend",
-  "license": "Public domain",
-  "license_url": "",
-  "source": "https://commons.wikimedia.org/wiki/File:Kendrick-Baldwin_House.jpg",
-  "approved": false
- },
- {
-  "id": "business-empire-mall-mangalore-panorama",
-  "file": "images/blog-photos/business-empire-mall-mangalore-panorama.jpg",
-  "title": "Empire mall mangalore panorama.jpg",
-  "tags": [
-   "business",
-   "shopping",
-   "news"
-  ],
-  "author": "Vaikoovery",
-  "license": "CC BY 3.0",
-  "license_url": "https://creativecommons.org/licenses/by/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Empire_mall_mangalore_panorama.jpg",
-  "approved": false
+  "approved": true
  }
 ]

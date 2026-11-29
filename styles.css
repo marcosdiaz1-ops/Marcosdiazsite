@@ -1208,3 +1208,13 @@ input:focus-visible, select:focus-visible, textarea:focus-visible,
 /* 404 page */
 .nf-hero { padding-bottom: 80px; }
 .nf-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+/* Blog photos (added by tools/build_blog_photos.py at publish) */
+.page-hero.post-photo-hero { position: relative; background: linear-gradient(180deg, rgba(13,23,48,.55) 0%, rgba(13,23,48,.62) 45%, rgba(13,23,48,.92) 100%), var(--hero) center / cover no-repeat, var(--navy); padding: 300px 0 80px; }
+.page-hero.post-photo-hero .post-title { text-shadow: 0 2px 18px rgba(0,0,0,.35); }
+.photo-credit { margin-top: 22px; font-size: .72rem; color: rgba(255,255,255,.6); }
+.page-hero .photo-credit a { color: rgba(255,255,255,.75); }
+@media (max-width: 760px) { .page-hero.post-photo-hero { padding: 230px 0 56px; } }
+.post-card { overflow: hidden; }
+.post-card-img { display: block; width: calc(100% + 60px); max-width: none; margin: -32px -30px 12px; aspect-ratio: 16 / 9; height: auto; object-fit: cover; transition: transform .5s; }
+.post-card:hover .post-card-img { transform: scale(1.03); }

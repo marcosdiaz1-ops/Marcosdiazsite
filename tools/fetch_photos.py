@@ -35,6 +35,9 @@ def main(cfg_path):
     OUT.mkdir(parents=True, exist_ok=True)
     db = json.loads(DB.read_text()) if DB.exists() else []
     have = {p["source"] for p in db}
+    rej = ROOT / "data" / "blog-photos-rejected.json"
+    if rej.exists():
+        have |= {p["source"] for p in json.loads(rej.read_text())}
     for s in cfg["searches"]:
         q = urllib.parse.urlencode({
             "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
