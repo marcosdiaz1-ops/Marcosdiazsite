@@ -31,6 +31,7 @@ def get(url):
 
 
 def search(q, n=20):
+    time.sleep(4)  # Openverse limits anonymous requests
     url = "https://api.openverse.org/v1/images/?" + urllib.parse.urlencode({
         "q": q, "license": LICENSES, "aspect_ratio": "wide", "size": "large",
         "mature": "false", "page_size": n})
@@ -119,7 +120,7 @@ def candidates(slug, q):
     d = pathlib.Path("/tmp/candidates") / slug
     d.mkdir(parents=True, exist_ok=True)
     n = 0
-    for r in search(q, 30):
+    for r in search(q):
         im = download(r)
         if not im:
             continue

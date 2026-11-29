@@ -29,15 +29,39 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" != "schedule" ] || [ -f data/listing-pages-on ]; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
 
-  deploy:
+  photos:
+    # New blog posts: find a topic photo on Openverse (business-use licenses only) and commit it
     needs: gate
     if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find topic photos for new posts
+        continue-on-error: true
+        run: |
+          pip install --quiet pillow
+          python3 tools/fetch_post_photos.py
+      - name: Commit new photos
+        continue-on-error: true
+        run: |
+          git config user.name "photo-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/post-photos.json images/blog-photos/posts || true
+          git diff --cached --quiet && echo "no new photos" || (git commit -m "Blog: topic photo for new post" && git push)
+
+  deploy:
+    needs: [gate, photos]
+    if: always() && needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.deployment2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # includes the photo the "photos" job just committed
       - name: Build listing pages from the live MLS feed (after go-live)
         if: hashFiles('data/listing-pages-on') != ''
         continue-on-error: ${{ github.event_name != 'schedule' }}

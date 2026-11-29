@@ -91,7 +91,8 @@ def choose(posts, photos):
         else:
             text = f'{p["title"]} {p["tag"]} {p["desc"]}'.lower()
             h = lambda pid: hashlib.md5((p["slug"] + pid).encode()).hexdigest()
-            cands = [pid for pid in photos if pid not in recent[-8:]] or list(photos)
+            pool = [pid for pid in photos if not pid.startswith("post-")]
+            cands = [pid for pid in pool if pid not in recent[-8:]] or pool
             pick = max(cands, key=lambda pid: (score(photos[pid], text), not pid.startswith("own-"), h(pid)))
         chosen[p["slug"]] = pick
         recent.append(pick)
@@ -106,8 +107,10 @@ def credit_html(photo, lang):
     if photo.get("license_url"):
         lic = f'<a href="{html.escape(photo["license_url"])}" rel="license noopener" target="_blank">{lic}</a>'
     src = html.escape(photo["source"])
+    site = photo.get("site", "wikimedia")
+    via = {"wikimedia": ", via Wikimedia Commons", "flickr": ", via Flickr"}.get(site, "")
     return (f'<p class="photo-credit">{word}: <a href="{src}" rel="noopener" target="_blank">'
-            f'{html.escape(photo.get("author", ""))}</a>, {lic}, via Wikimedia Commons</p>')
+            f'{html.escape(photo.get("author", ""))}</a>, {lic}{via}</p>')
 
 
 def patch_post(path, photo, share_url, lang, depth):
@@ -144,7 +147,16 @@ def patch_index(path, cards, depth):
 def main():
     photos = load_photos()
     posts = [m for m in (post_meta(f) for f in sorted((ROOT / "blog").glob("*/index.html"))) if m]
-    chosen = choose(posts, photos)
+    # topic photos found for each post (tools/fetch_post_photos.py) come first
+    pp = ROOT / "data" / "post-photos.json"
+    topic = json.loads(pp.read_text()) if pp.exists() else {}
+    for slug, v in topic.items():
+        if (ROOT / v["file"]).exists():
+            photos["post-" + slug] = {"id": "post-" + slug, "tags": [], **v}
+    for p in posts:
+        if not p["force"] and ("post-" + p["slug"]) in photos:
+            p["force"] = "post-" + p["slug"]
+    chosen = choose(posts, {k: v for k, v in photos.items() if not k.startswith("post-")} | {k: v for k, v in photos.items() if k.startswith("post-")})
     out, en_cards, es_cards = {}, {}, {}
     for p in posts:
         ph = photos[chosen[p["slug"]]]
