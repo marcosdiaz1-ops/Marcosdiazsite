@@ -40,6 +40,9 @@ def post_info(path):
         "desc": ld.get("description") or meta(t, "description"),
         "url": url,
         "image": meta(t, "og:image") or ld.get("image") or "",
+        # branded square picture made by build_social_images.py (used for Instagram)
+        "social": url + "social.jpg" if (path.parent / "social.jpg").exists() else "",
+        "social_len": (path.parent / "social.jpg").stat().st_size if (path.parent / "social.jpg").exists() else 0,
         "date": when,
     }
 
@@ -50,7 +53,8 @@ def build(blog_dir, feed_url, page_url, title, desc, lang):
     e = lambda s: html.escape(s or "", quote=True)
     items = []
     for p in posts[:30]:
-        img = f'\n      <enclosure url="{e(p["image"])}" type="image/jpeg" length="0"/>\n      <media:content url="{e(p["image"])}" medium="image"/>' if p["image"] else ""
+        pic, size = (p["social"], p["social_len"]) if p["social"] else (p["image"], 0)
+        img = f'\n      <enclosure url="{e(pic)}" type="image/jpeg" length="{size}"/>\n      <media:content url="{e(pic)}" medium="image"/>' if pic else ""
         items.append(f"""    <item>
       <title>{e(p["title"])}</title>
       <link>{e(p["url"])}</link>

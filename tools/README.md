@@ -20,3 +20,4 @@
 - `go_live_search.py`: when RASE approves, makes the new map/photo search the real Search Homes page (EN + ES). `--undo` puts the old page back.
 - `build_listing_pages.py`: Google-friendly pages for every home (/homes/...) and town (/homes-for-sale/, /es/casas-en-venta/), built from the MLS feed during each publish and every 4 hours. Off until go-live (data/listing-pages-on).
 - `build_feed.py`: RSS feeds `blog/feed.xml` and `es/blog/feed.xml`, built from the post pages during each publish. Zapier watches the English feed and shares each new post to Marcos's Facebook Page.
+- `build_social_images.py`: a branded 1080x1080 picture `blog/<slug>/social.jpg` for every English post (fonts in `tools/fonts/`), built during each publish before the feed. The feed uses it as each post's image; Zapier posts it to Instagram.
