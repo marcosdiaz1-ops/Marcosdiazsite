@@ -79,7 +79,7 @@ def make(title, tag, out):
     bf = font("jost-latin-400-normal", 28)
     for text, f, y, col in [("Marcos Diaz", nf, 862, IVORY),
                             ("Keller Williams Realty Sioux Falls", bf, 914, COPPER_SOFT),
-                            ("605homesearch.com  ·  Link in bio", bf, 960, IVORY)]:
+                            ("Read more at 605homesearch.com", bf, 960, IVORY)]:
         w = d.textlength(text, font=f)
         d.text(((S - w) / 2, y), text, font=f, fill=col)
 
