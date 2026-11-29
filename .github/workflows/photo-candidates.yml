@@ -1,0 +1,29 @@
+name: Photo candidates (review only)
+
+# Saves up to 8 candidate photos per search so they can be reviewed before use. Changes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      searches:
+        description: 'JSON list of [slug, query] pairs'
+        required: true
+
+jobs:
+  candidates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow
+      - name: Search Openverse
+        env:
+          SEARCHES: ${{ github.event.inputs.searches }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          for slug, q in json.loads(os.environ["SEARCHES"]):
+              subprocess.run(["python3", "tools/fetch_post_photos.py", "--candidates", slug, q])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidates
+          path: /tmp/candidates
