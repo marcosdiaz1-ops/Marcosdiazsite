@@ -101,21 +101,28 @@ def main():
             continue
         print("post:", p["slug"], p["queries"])
         for q in p["queries"]:
-            pick = None
+            got = []
             for r in search(q):
                 if (r.get("foreign_landing_url") or r.get("url")) in used:
                     continue
                 im = download(r)
                 if im:
-                    pick = (r, im)
-                    break
+                    got.append((r, im))
+                    if len(got) == 2:
+                        break
                 time.sleep(.5)
-            if pick:
-                r, im = pick
+            if got:
+                r, im = got[0]
                 f = OUT / f"{p['slug']}.jpg"
                 im.save(f, "JPEG", quality=82, optimize=True, progressive=True)
                 db[p["slug"]] = {"file": f"images/blog-photos/posts/{f.name}", "query": q, **credit(r)}
                 used.add(db[p["slug"]]["source"])
+                if len(got) > 1:  # second photo, shown partway down the post
+                    r2, im2 = got[1]
+                    f2 = OUT / f"{p['slug']}-2.jpg"
+                    im2.save(f2, "JPEG", quality=82, optimize=True, progressive=True)
+                    db[p["slug"]]["inline"] = {"file": f"images/blog-photos/posts/{f2.name}", **credit(r2)}
+                    used.add(db[p["slug"]]["inline"]["source"])
                 changed = True
                 print("  ->", q, "|", db[p["slug"]]["license"], "|", db[p["slug"]]["author"])
                 break

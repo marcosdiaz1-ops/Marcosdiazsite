@@ -102,7 +102,7 @@ for es in (False, True):
           <span class="post-more">{'Leer más' if es else 'Read more'} →</span>
         </a>
 '''
-    content = f'''  <section class="page-hero">
+    content = f'''  <section class="page-hero blog-hero">
     <div class="wrap">
       <p class="crumbs"><a href="{home}">{'Inicio' if es else 'Home'}</a> &nbsp;/&nbsp; Blog</p>
       <h1>{'Blog de bienes raíces' if es else 'Real Estate Blog'}</h1>

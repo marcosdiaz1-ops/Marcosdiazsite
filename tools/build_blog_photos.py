@@ -100,7 +100,7 @@ def choose(posts, photos):
 
 
 def credit_html(photo, lang):
-    if photo["id"].startswith("own-"):
+    if photo.get("id", "").startswith("own-"):
         return ""
     word = "Foto" if lang == "es" else "Photo"
     lic = html.escape(photo.get("license", ""))
@@ -116,8 +116,32 @@ def credit_html(photo, lang):
             f'{html.escape(photo.get("author", ""))}</a>, {lic}{via}</p>')
 
 
-def patch_post(path, photo, share_url, lang, depth):
+def inline_html(ph, lang, depth):
+    cred = credit_html(ph, lang)
+    cred = re.sub(r'^<p class="photo-credit">|</p>$', "", cred)
+    cap = f"<figcaption>{cred}</figcaption>" if cred else ""
+    return (f'<figure class="post-inline-photo"><img src="{"../" * depth}{ph["file"]}" alt="" loading="lazy" '
+            f'width="1280" height="720">{cap}</figure>\n')
+
+
+def add_inline(t, ph, lang, depth):
+    """second photo partway down the article: before the 3rd section heading (or the 2nd)"""
+    t = re.sub(r'<figure class="post-inline-photo">.*?</figure>\n', "", t, flags=re.S)
+    if not ph:
+        return t
+    m = re.search(r'<article class="prose post">(.*?)</article>', t, flags=re.S)
+    if not m:
+        return t
+    heads = [h.start() for h in re.finditer(r"<h2>", m.group(1))]
+    if len(heads) < 2:
+        return t
+    at = m.start(1) + heads[2 if len(heads) >= 4 else 1]
+    return t[:at] + inline_html(ph, lang, depth) + t[at:]
+
+
+def patch_post(path, photo, share_url, lang, depth, inline=None):
     t = path.read_text(encoding="utf-8")
+    t = add_inline(t, inline, lang, depth)
     img = "../" * depth + photo["file"]
     # photo banner on the title area (idempotent)
     t = re.sub(r'<section class="page-hero(?: post-photo-hero)?"(?: style="[^"]*")?>',
@@ -164,12 +188,15 @@ def main():
     for p in posts:
         ph = photos[chosen[p["slug"]]]
         share = f'{SITE}/blog/{p["slug"]}/share.jpg'
-        patch_post(p["path"], ph, share, "en", 2)
+        inline = topic.get(p["slug"], {}).get("inline")
+        if inline and not (ROOT / inline["file"]).exists():
+            inline = None
+        patch_post(p["path"], ph, share, "en", 2, inline)
         en_cards[p["slug"]] = ph["file"]
         if p["es_url"].startswith(SITE + "/es/blog/"):
             es_path = ROOT / p["es_url"][len(SITE) + 1:] / "index.html"
             if es_path.exists():
-                patch_post(es_path, ph, share, "es", 3)
+                patch_post(es_path, ph, share, "es", 3, inline)
                 es_cards[es_path.parent.name] = ph["file"]
         out[p["slug"]] = {"photo": ph["file"], "id": ph["id"], "tag": p["tag"], "title": p["title"]}
     patch_index(ROOT / "blog" / "index.html", en_cards, 1)
