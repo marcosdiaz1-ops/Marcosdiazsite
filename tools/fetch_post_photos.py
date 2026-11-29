@@ -70,6 +70,9 @@ def post_info(page):
     t = page.read_text(encoding="utf-8")
     if '"@type": "BlogPosting"' not in t and '"@type":"BlogPosting"' not in t:
         return None
+    d = re.search(r'"datePublished": "([0-9-]{10})', t)
+    if d and d.group(1) < "2026-11-30":
+        return None  # posts before this were given hand-picked photos
     m = re.search(r'<meta name="photo-query" content="([^"]+)"', t)
     title = re.search(r'"headline": "([^"]+)"', t)
     title = html.unescape(title.group(1)) if title else page.parent.name.replace("-", " ")
