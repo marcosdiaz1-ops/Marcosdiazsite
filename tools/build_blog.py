@@ -121,7 +121,8 @@ for es in (False, True):
           'Tips for buying and selling a home in Sioux Falls: down payment programs, VA loans, buyer guides and more.'),
          content, lang='es' if es else 'en', canonical=f"{SITE}/{path[:-10]}",
          alt_es=None if es else other, alt_en=other if es else None,
-         head_extra=alts(f'{SITE}/blog/', f'{SITE}/es/blog/'))
+         head_extra=alts(f'{SITE}/blog/', f'{SITE}/es/blog/') +
+         f'\n<link rel="alternate" type="application/rss+xml" title="Marcos Diaz | {"Blog de bienes raíces en Sioux Falls" if es else "Sioux Falls Real Estate Blog"}" href="{SITE}/{path[:-10]}feed.xml">')
 
 # sitemap entries
 sm = open(f'{ROOT}/sitemap.xml').read()
