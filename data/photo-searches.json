@@ -1,0 +1,32 @@
+{
+ "searches": [
+  {"q": "Falls Park Sioux Falls", "tag": ["sioux-falls", "falls-park", "news"], "max": 4},
+  {"q": "Sioux Falls downtown Phillips Avenue", "tag": ["sioux-falls", "downtown", "news", "business"], "max": 3},
+  {"q": "Sioux Falls skyline", "tag": ["sioux-falls", "skyline", "news", "market"], "max": 3},
+  {"q": "SculptureWalk Sioux Falls", "tag": ["sioux-falls", "downtown", "news"], "max": 2},
+  {"q": "Big Sioux River Sioux Falls", "tag": ["sioux-falls", "river", "news"], "max": 2},
+  {"q": "Sioux Falls South Dakota winter snow", "tag": ["sioux-falls", "winter", "news"], "max": 2},
+  {"q": "Sioux Falls South Dakota neighborhood houses", "tag": ["sioux-falls", "homes", "neighborhood", "market", "buyers"], "max": 3},
+  {"q": "Brandon South Dakota", "tag": ["brandon", "news"], "max": 2},
+  {"q": "Harrisburg South Dakota", "tag": ["harrisburg", "news"], "max": 2},
+  {"q": "Tea South Dakota", "tag": ["tea", "news"], "max": 2},
+  {"q": "Hartford South Dakota", "tag": ["hartford", "news"], "max": 1},
+  {"q": "Lennox South Dakota", "tag": ["lennox", "news"], "max": 1},
+  {"q": "Canton South Dakota", "tag": ["canton", "news"], "max": 1},
+  {"q": "South Dakota prairie farm sunset", "tag": ["south-dakota", "land", "rural"], "max": 2},
+  {"q": "suburban house exterior United States", "tag": ["homes", "buyers", "sellers", "market"], "max": 4},
+  {"q": "house front porch Midwest", "tag": ["homes", "buyers", "first-time"], "max": 3},
+  {"q": "house in winter snow residential", "tag": ["homes", "winter", "homeowners"], "max": 2},
+  {"q": "new house construction framing", "tag": ["new-construction", "building", "permits"], "max": 3},
+  {"q": "residential kitchen interior", "tag": ["kitchen", "sellers", "homes", "inspection"], "max": 3},
+  {"q": "living room interior house", "tag": ["interior", "sellers", "homes"], "max": 2},
+  {"q": "house for sale sign", "tag": ["for-sale", "sellers", "market", "buyers"], "max": 2},
+  {"q": "house keys hand", "tag": ["keys", "closing", "buyers", "first-time", "loans"], "max": 2},
+  {"q": "home inspector inspection house", "tag": ["inspection", "radon", "buyers"], "max": 2},
+  {"q": "basement house interior", "tag": ["basement", "radon", "inspection"], "max": 2},
+  {"q": "signing documents contract paperwork", "tag": ["closing", "contract", "loans", "taxes", "paperwork"], "max": 2},
+  {"q": "American flag house porch", "tag": ["va", "military", "veterans"], "max": 2},
+  {"q": "road construction Sioux Falls", "tag": ["roads", "news", "construction"], "max": 2},
+  {"q": "Sioux Falls Empire Mall", "tag": ["business", "shopping", "news"], "max": 1}
+ ]
+}
