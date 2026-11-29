@@ -17,6 +17,7 @@ jobs:
       - name: Search Openverse
         env:
           SEARCHES: ${{ github.event.inputs.searches }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
           python3 - <<'PY'
           import json, os, subprocess

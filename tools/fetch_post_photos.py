@@ -1,8 +1,10 @@
-"""Find a topic photo for each blog post from Openverse (openverse.org) — free photos licensed
-for business use (CC0, public domain, CC BY, CC BY-SA; never NonCommercial or NoDerivatives).
+"""Find a topic photo for each blog post from Pixabay (pixabay.com) — free for business use under
+the Pixabay Content License, no credit required (we show a small "Photo: <name> / Pixabay" anyway).
+Needs the PIXABAY_API_KEY secret (set in GitHub → Settings → Secrets → Actions).
+Pixabay's API rules: download the photos to our own server (we do), don't hotlink.
 
 For every English post in blog/ that has no entry in data/post-photos.json yet:
-  - search Openverse with the post's <meta name="photo-query" content="..."> (one or more
+  - search Pixabay with the post's <meta name="photo-query" content="..."> (one or more
     searches separated by "|", tried in order), or, if the post has none, words from its title;
   - keep wide, large photos; download the best one to images/blog-photos/posts/<slug>.jpg;
   - record the credit (creator, license, link) in data/post-photos.json.
@@ -13,14 +15,13 @@ Runs in .github/workflows/deploy.yml ("photos" job), which commits the new photo
 Review mode: python3 tools/fetch_post_photos.py --candidates <slug> "<query>"  saves up to 8
 candidates to /tmp/candidates/<slug>/ and prints their credits.
 """
-import json, re, sys, html, io, pathlib, urllib.request, urllib.parse, time
+import json, os, re, sys, html, io, pathlib, urllib.request, urllib.parse, time
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DB = ROOT / "data" / "post-photos.json"
 OUT = ROOT / "images" / "blog-photos" / "posts"
 UA = {"User-Agent": "605homesearch-blog-photos/1.0 (https://605homesearch.com/)"}
-LICENSES = "cc0,pdm,by,by-sa"
 STOP = {"sioux", "falls", "south", "dakota", "sd", "the", "a", "an", "and", "for", "of", "in", "to",
         "what", "your", "you", "this", "week", "new", "simple", "guide", "should", "know", "s"}
 
@@ -31,35 +32,40 @@ def get(url):
 
 
 def search(q, n=20):
-    time.sleep(4)  # Openverse limits anonymous requests
-    url = "https://api.openverse.org/v1/images/?" + urllib.parse.urlencode({
-        "q": q, "license": LICENSES, "aspect_ratio": "wide", "size": "large",
-        "mature": "false", "page_size": n})
-    try:
-        return json.loads(get(url)).get("results", [])
-    except Exception as e:
-        print("  search failed:", q, e)
+    key = os.environ.get("PIXABAY_API_KEY", "")
+    if not key:
+        print("  no PIXABAY_API_KEY set; skipping")
         return []
+    time.sleep(1)
+    url = "https://pixabay.com/api/?" + urllib.parse.urlencode({
+        "key": key, "q": q[:100], "image_type": "photo", "orientation": "horizontal",
+        "safesearch": "true", "min_width": 1600, "per_page": n, "order": "popular"})
+    try:
+        hits = json.loads(get(url)).get("hits", [])
+    except Exception as e:
+        print("  search failed:", q, type(e).__name__)
+        return []
+    return [{"url": h["largeImageURL"], "width": 1280, "height": round(1280 * h["imageHeight"] / h["imageWidth"]),
+             "creator": h.get("user"), "foreign_landing_url": h.get("pageURL"), "tags": h.get("tags", ""),
+             "title": h.get("tags", "")} for h in hits]
 
 
 def credit(r):
-    lic = r.get("license", "")
-    name = {"cc0": "CC0", "pdm": "Public domain"}.get(lic, f"CC {lic.upper()} {r.get('license_version') or ''}".strip())
-    return {"author": (r.get("creator") or "Unknown")[:60], "license": name,
-            "license_url": r.get("license_url") or "", "source": r.get("foreign_landing_url") or r.get("url"),
-            "site": r.get("source") or r.get("provider") or "", "title": (r.get("title") or "")[:120]}
+    return {"author": (r.get("creator") or "Pixabay")[:60], "license": "Pixabay License",
+            "license_url": "https://pixabay.com/service/license-summary/", "source": r.get("foreign_landing_url"),
+            "site": "pixabay", "title": (r.get("title") or "")[:120]}
 
 
 def download(r):
     w, h = r.get("width") or 0, r.get("height") or 0
-    if w and h and (w < 1200 or w < h * 1.25):
+    if w and h and (w < 1200 or w < h * 1.2):
         return None
     try:
         im = Image.open(io.BytesIO(get(r["url"]))).convert("RGB")
     except Exception as e:
         print("  download failed:", e)
         return None
-    if im.width < 1200 or im.width < im.height * 1.25:
+    if im.width < 1200 or im.width < im.height * 1.2:
         return None
     if im.width > 1800:
         im = im.resize((1800, round(im.height * 1800 / im.width)), Image.LANCZOS)

@@ -108,7 +108,10 @@ def credit_html(photo, lang):
         lic = f'<a href="{html.escape(photo["license_url"])}" rel="license noopener" target="_blank">{lic}</a>'
     src = html.escape(photo["source"])
     site = photo.get("site", "wikimedia")
-    via = {"wikimedia": ", via Wikimedia Commons", "flickr": ", via Flickr"}.get(site, "")
+    via = {"wikimedia": ", via Wikimedia Commons", "flickr": ", via Flickr", "pixabay": " / Pixabay"}.get(site, "")
+    if site == "pixabay":
+        return (f'<p class="photo-credit">{word}: <a href="{src}" rel="noopener" target="_blank">'
+                f'{html.escape(photo.get("author", ""))}</a> / Pixabay</p>')
     return (f'<p class="photo-credit">{word}: <a href="{src}" rel="noopener" target="_blank">'
             f'{html.escape(photo.get("author", ""))}</a>, {lic}{via}</p>')
 

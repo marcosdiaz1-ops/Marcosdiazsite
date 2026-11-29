@@ -6,12 +6,16 @@ def short_title(title, seo_title=None):
     assert len(s) <= 60, f'page title over 60 characters, add a shorter "seo_title": {s}'
     return s
 
-def build(template, out, slug_url, alt_en, alt_es, title, desc, date_iso, date_human, tag, crumbs_blog, other_link_html, article_html, lang, seo_title=None):
+def build(template, out, slug_url, alt_en, alt_es, title, desc, date_iso, date_human, tag, crumbs_blog, other_link_html, article_html, lang, seo_title=None, photo_query=None):
     t = pathlib.Path(template).read_text()
     page_title = short_title(title, seo_title)
     # head
     t = re.sub(r"<title>.*?</title>", f"<title>{page_title}</title>", t, flags=re.S)
     t = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1)+desc, t)
+    # photo search for this post (tools/fetch_post_photos.py finds a Pixabay photo at publish)
+    t = re.sub(r'\n<meta name="(?:photo-query|post-photo)" content="[^"]*">', "", t)
+    if photo_query:
+        t = re.sub(r'(<meta name="description" content="[^"]*">)', lambda m: m.group(1)+'\n<meta name="photo-query" content="'+photo_query.replace('"', "'")+'">', t, count=1)
     t = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1)+title+" | Marcos Diaz", t)
     t = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1)+desc, t)
     t = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1)+slug_url, t)
