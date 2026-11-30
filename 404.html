@@ -37,14 +37,20 @@
   <section class="page-hero nf-hero">
     <div class="wrap">
       <p class="eyebrow light" data-es="Error 404">Error 404</p>
-      <h1 data-es="No encontramos esa página.">We couldn&rsquo;t find that page.</h1>
-      <p class="lead" data-es="Puede que el enlace esté mal escrito o que la casa ya no esté en venta. Estas opciones le pueden ayudar.">The link may be mistyped, or the home may no longer be for sale. These can help you get where you&rsquo;re going.</p>
+      <h1 id="nf-h1" data-es="No encontramos esa página.">We couldn&rsquo;t find that page.</h1>
+      <p class="lead" id="nf-lead" data-es="Puede que el enlace esté mal escrito o que la casa ya no esté en venta. Estas opciones le pueden ayudar.">The link may be mistyped, or the home may no longer be for sale. These can help you get where you&rsquo;re going.</p>
       <p class="nf-btns">
-        <a href="/search/" class="btn btn-gold" data-es="Buscar casas" data-es-href="/es/buscar-casas/">Search Homes</a>
+        <a href="/search/" id="nf-main" class="btn btn-gold" data-es="Buscar casas" data-es-href="/es/buscar-casas/">Search Homes</a>
         <a href="/" class="btn btn-ghost" data-es="Ir al inicio" data-es-href="/es/">Go to Homepage</a>
       </p>
     </div>
   </section>
+  <section id="gone-homes" class="lp-body-sec" hidden><div class="lp-wrap" style="padding-top:34px;padding-bottom:10px">
+    <h2 id="gone-h2"></h2>
+    <div class="lp-grid" id="gone-grid"></div>
+    <p id="gone-more"></p>
+    <div id="gone-disc"></div>
+  </div></section>
   <section class="tools-band">
     <div class="wrap">
       <div class="tool-links">
@@ -62,6 +68,42 @@
   document.querySelectorAll('[data-es]').forEach(function(el){ el.textContent = el.getAttribute('data-es'); });
   document.querySelectorAll('[data-es-href]').forEach(function(el){ el.setAttribute('href', el.getAttribute('data-es-href')); });
   document.title = 'Página no encontrada | Marcos Diaz, 605 Home Search';
+})();
+</script>
+
+<script>
+// A home page that's gone (the home sold or came off the market): say so, and show similar homes in the same town
+(function(){
+  var m = location.pathname.match(/^\/(homes|es\/casas)\/([a-z0-9-]+)-(\d+)\/?$/);
+  if (!m) return;
+  var es = m[1] !== 'homes', slug = m[2];
+  var towns = {'sioux-falls':'Sioux Falls','tea':'Tea','harrisburg':'Harrisburg','brandon':'Brandon','garretson':'Garretson',
+               'hartford':'Hartford','crooks':'Crooks','lennox':'Lennox','canton':'Canton'};
+  var tkey = Object.keys(towns).filter(function(t){ return slug.indexOf('-' + t + '-sd') > -1 || slug.indexOf(t + '-sd') === 0; })[0];
+  var town = tkey ? towns[tkey] : '';
+  var base = es ? '/es/casas-en-venta/' : '/homes-for-sale/';
+  var townUrl = tkey ? base + tkey + '-sd/' : base;
+  var where = town ? (es ? ' en ' : ' in ') + town : (es ? ' cerca' : ' nearby');
+  document.title = es ? 'Esta casa ya no está en venta | Marcos Diaz' : 'This home is no longer for sale | Marcos Diaz';
+  var h1 = document.getElementById('nf-h1'), lead = document.getElementById('nf-lead'), btn = document.getElementById('nf-main');
+  h1.textContent = es ? 'Esta casa ya no está en venta.' : 'This home is no longer for sale.';
+  lead.textContent = es ? 'Puede que ya se vendió o que la quitaron del mercado. Aquí tiene casas parecidas' + where + '.'
+                        : 'It may have sold or been taken off the market. Here are similar homes for sale' + where + '.';
+  btn.textContent = es ? 'Casas en venta' + where : 'Homes for sale' + where;
+  btn.href = townUrl;
+  ['nf-h1','nf-lead','nf-main'].forEach(function(id){ var el = document.getElementById(id); el.removeAttribute('data-es'); el.removeAttribute('data-es-href'); });
+  fetch(townUrl).then(function(r){ return r.ok ? r.text() : Promise.reject(); }).then(function(html){
+    var d = new DOMParser().parseFromString(html, 'text/html');
+    var cards = d.querySelectorAll('.lp-card');
+    if (!cards.length) return;
+    d.querySelectorAll('head style').forEach(function(st){ if (st.textContent.indexOf('.lp-') > -1) document.head.appendChild(st.cloneNode(true)); });
+    var grid = document.getElementById('gone-grid');
+    for (var i = 0; i < cards.length && i < 6; i++) grid.appendChild(document.importNode(cards[i], true));
+    document.getElementById('gone-h2').textContent = es ? 'Casas en venta' + where : 'Homes for sale' + where;
+    document.getElementById('gone-more').innerHTML = '<a href="' + townUrl + '">' + (es ? 'Ver todas →' : 'See them all →') + '</a>';
+    var disc = d.querySelector('.lp-disc'); if (disc) document.getElementById('gone-disc').appendChild(document.importNode(disc, true));
+    document.getElementById('gone-homes').hidden = false;
+  }).catch(function(){});
 })();
 </script>
 

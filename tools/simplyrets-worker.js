@@ -36,6 +36,10 @@ export default {
     if (origin && !ALLOWED_ORIGINS.includes(origin)) return new Response('Forbidden', { status: 403, headers });
 
     const url = new URL(request.url);
+
+    // This address is only for the website's search. Anyone (or Google) who opens it directly goes to the search page.
+    if (url.pathname === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n', { headers: { 'Content-Type': 'text/plain' } });
+    if (url.pathname === '/' || url.pathname === '') return Response.redirect('https://605homesearch.com/search/', 301);
     const auth = 'Basic ' + btoa(env.SRETS_KEY + ':' + env.SRETS_SECRET);
 
     // Last time the MLS data was refreshed (for the disclaimer)
