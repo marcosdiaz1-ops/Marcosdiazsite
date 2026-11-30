@@ -133,6 +133,12 @@ function pushLead_(lead) {
   }
 }
 
+// Run this once from the editor (pick "testPhoneAlert" → Run) to send yourself a sample alert.
+// Tap it on your phone: it should open your CRM.
+function testPhoneAlert() {
+  pushLead_({ name: 'Test Lead', phone: '', email: 'test@example.com', looking: 'Buy', timeline: '0–3 months', language: 'English', message: 'Sample alert – tap to open your CRM' });
+}
+
 function alertOwner_(lead) {
   const first = lead.name.split(' ')[0];
   const subject = '🔔 NEW LEAD: ' + lead.name + ' – ' + (lead.looking || 'Website inquiry') + (lead.timeline ? ' (' + lead.timeline + ')' : '');
