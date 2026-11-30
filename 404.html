@@ -36,7 +36,7 @@
 <main>
   <section class="page-hero nf-hero">
     <div class="wrap">
-      <p class="eyebrow light" data-es="Error 404">Error 404</p>
+      <p class="eyebrow light" id="nf-eyebrow" data-es="Error 404">Error 404</p>
       <h1 id="nf-h1" data-es="No encontramos esa página.">We couldn&rsquo;t find that page.</h1>
       <p class="lead" id="nf-lead" data-es="Puede que el enlace esté mal escrito o que la casa ya no esté en venta. Estas opciones le pueden ayudar.">The link may be mistyped, or the home may no longer be for sale. These can help you get where you&rsquo;re going.</p>
       <p class="nf-btns">
@@ -86,6 +86,7 @@
   var where = town ? (es ? ' en ' : ' in ') + town : (es ? ' cerca' : ' nearby');
   document.title = es ? 'Esta casa ya no está en venta | Marcos Diaz' : 'This home is no longer for sale | Marcos Diaz';
   var h1 = document.getElementById('nf-h1'), lead = document.getElementById('nf-lead'), btn = document.getElementById('nf-main');
+  var eb = document.getElementById('nf-eyebrow'); eb.textContent = es ? 'Casa vendida o retirada' : 'Sold or off the market'; eb.removeAttribute('data-es');
   h1.textContent = es ? 'Esta casa ya no está en venta.' : 'This home is no longer for sale.';
   lead.textContent = es ? 'Puede que ya se vendió o que la quitaron del mercado. Aquí tiene casas parecidas' + where + '.'
                         : 'It may have sold or been taken off the market. Here are similar homes for sale' + where + '.';
