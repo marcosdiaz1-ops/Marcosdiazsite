@@ -204,8 +204,11 @@ function find_(index, email, phone) {
 }
 
 // ---------- Web app ----------
-function doGet() {
-  return HtmlService.createHtmlOutput(PAGE_HTML)
+function doGet(e) {
+  // ?q=email-or-phone (from a phone alert): opens straight to that lead
+  const q = String((e && e.parameter && e.parameter.q) || '').slice(0, 120);
+  const html = PAGE_HTML.replace('/*START_Q*/', 'var START_Q=' + JSON.stringify(q).replace(/</g, '\\u003c') + ';');
+  return HtmlService.createHtmlOutput(html)
     .setTitle('CRM · Marcos Diaz')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1, maximum-scale=1');
 }
@@ -327,6 +330,7 @@ label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}.two{dis
 <button class="btn save" type="submit" id="saveBtn">Save</button><div class="foot" id="pfoot"></div></form>
 </div></div><div class="toast" id="toast"></div>
 <script>
+/*START_Q*/
 var S={leads:[],statuses:[],sources:[],filter:'All',cur:null};
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -368,6 +372,10 @@ $('f').onsubmit=function(e){e.preventDefault();var f=e.target,o={};Array.prototy
 if(S.cur)o.ID=S.cur.ID;$('saveBtn').disabled=true;$('saveBtn').textContent='Saving…';
 google.script.run.withSuccessHandler(function(){$('saveBtn').disabled=false;$('saveBtn').textContent='Save';close();toast('Saved');load()})
 .withFailureHandler(function(err){$('saveBtn').disabled=false;$('saveBtn').textContent='Save';toast(err.message)}).apiSave(o)};
+function startQ(){if(typeof START_Q==='undefined'||!START_Q)return load();$('q').value=START_Q;$('count').textContent='Finding this lead…';
+google.script.run.withSuccessHandler(function(){google.script.run.withSuccessHandler(function(r){S.leads=r.leads;S.statuses=r.statuses;S.sources=r.sources;
+$('fStatus').innerHTML=r.statuses.map(function(s){return'<option>'+esc(s)+'</option>'}).join('');render();
+var c=document.querySelectorAll('.card');if(c.length===1)c[0].click()}).apiLeads()}).withFailureHandler(function(){load()}).apiSync()}
 $('sync').onclick=function(){toast('Checking for new leads…');google.script.run.withSuccessHandler(function(r){toast(r.added+' new, '+r.merged+' updated');load()}).withFailureHandler(function(e){toast(e.message)}).apiSync()};
-load();
+startQ();
 </script></body></html>`;

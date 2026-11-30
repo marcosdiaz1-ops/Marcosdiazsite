@@ -52,6 +52,9 @@ const MAX_HOMES_PER_EMAIL = 12;
 const MAX_EMAILS_PER_RUN = 80;                    // stay well under Gmail's daily sending limit
 // Instant phone alerts through the free ntfy app (same private topic as the website leads script)
 const NTFY_TOPIC = 'md605-leads-1edb47408730';
+// Tapping a phone alert opens this person in Marcos's CRM (605homesearch.com/crm)
+const CRM_LINK = SITE + '/crm/?q=';
+function crmLink_(email, tel) { return CRM_LINK + encodeURIComponent(email || tel || ''); }
 const MAX_SIGNUPS_PER_DAY = 40;                   // safety limit against spam abuse
 const OFFICE = 'Keller Williams Realty Sioux Falls, 6300 S Connie Ave, Sioux Falls, SD 57108 · 605-275-0555';
 
@@ -332,7 +335,7 @@ function pushHot_(name, n, where, h, mlsId, tel, email) {
       topic: NTFY_TOPIC, priority: 5, tags: ['fire'],
       title: 'Hot lead: ' + name + ' opened a home ' + n + ' times',
       message: [money_(h.listPrice) + ' · ' + where, tel ? 'Phone: ' + tel : '', email ? 'Email: ' + email : ''].filter(String).join('\n'),
-      click: tel ? 'tel:' + tel : home,
+      click: crmLink_(email, tel),
       actions: actions,
     }),
   });
@@ -414,7 +417,7 @@ function pushOwner_(a) {
       topic: NTFY_TOPIC, priority: 4, tags: ['bell'],
       title: 'Alert sign-up: ' + a.name + (a.lang === 'Español' ? ' (Español)' : ''),
       message: [describe_(a, false), a.freq + ' emails', a.phone, a.email].filter(String).join('\n'),
-      click: tel ? 'tel:' + tel : 'mailto:' + a.email,
+      click: crmLink_(a.email, tel),
       actions: actions,
     }),
   });
@@ -780,7 +783,7 @@ function activityNotice_(r, what, detail, mlsId) {
       topic: NTFY_TOPIC, priority: 5, tags: ['chart_with_upwards_trend'],
       title: 'Call now: ' + name + ' ' + what,
       message: [detail, tel ? 'Phone: ' + tel : '', email ? 'Email: ' + email : ''].filter(String).join('\n'),
-      click: tel ? 'tel:' + tel : (home || SEARCH_PAGE),
+      click: crmLink_(email, tel),
       actions: actions,
     }),
   });
