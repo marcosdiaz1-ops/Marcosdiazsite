@@ -176,7 +176,7 @@ POSTS = [
   'tag': 'Property Taxes', 'tag_es': 'Impuestos de propiedad',
   'title': 'New Homeowner in Sioux Falls? File for Owner-Occupied Tax Status',
   'title_es': 'Dueño de casa nuevo en Sioux Falls: pida su estatus de dueño ocupante',
-  'desc': 'South Dakota homeowners can lower their property taxes with owner-occupied status. The window is open now through March 15. Here’s how it works and the key dates.',
+  'desc': 'South Dakota homeowners can lower their property taxes with owner-occupied status. You can file from November 1 to March 15 each year. Here’s how it works and the key dates.',
   'desc_es': 'En Dakota del Sur puede bajar sus impuestos de propiedad con el estatus de dueño ocupante. Se solicita del 1 de noviembre al 15 de marzo. Cómo funciona y fechas clave.',
   'body': '''<p>Just bought a home in Sioux Falls, Tea, Harrisburg or Brandon? There’s one form you don’t want to miss. In South Dakota, a home you live in can be classified as <strong>owner-occupied</strong>, and that lowers your property tax bill. It doesn’t happen on its own when you buy. You have to apply, and the window for this season opened on November 1.</p>
 <h2>What is owner-occupied status?</h2>
