@@ -131,7 +131,7 @@ jobs:
           import os, re, subprocess, json, datetime, urllib.request, urllib.error
           site = "https://605homesearch.com"
           event = os.environ["EVENT"]
-          skip = ("tools/", "automation/", "google", "thank-you", "review/", "search-preview/", "lp/", "es/lp/")
+          skip = ("tools/", "automation/", "crm/", "google", "thank-you", "review/", "search-preview/", "lp/", "es/lp/")
           all_urls = re.findall(r"<loc>([^<]+)</loc>", open("sitemap.xml").read())
 
           def listing_urls(days=None):
