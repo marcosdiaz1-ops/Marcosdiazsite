@@ -25,18 +25,20 @@
 // ---------- Settings ----------
 const LEAD_HEADERS = ['ID', 'Added', 'Name', 'Phone', 'Email', 'Source', 'Looking to', 'Timeline', 'Language',
                       'Status', 'Price range', 'Areas', 'Notes', 'Last contact', 'Updated'];
-const SOURCE_HEADERS = ['Source name', 'Google Sheet link', 'Rows imported', 'Last sync', 'Tag with its own Source column? (yes/no)'];
+const SOURCE_HEADERS = ['Source name', 'Google Sheet link', 'Rows imported', 'Last sync', 'Tag with its own Source column? (yes/no)', 'Status for these leads (blank = New)'];
 const STATUSES = ['New', 'Contacted', 'Appointment set', 'Active client', 'Under contract', 'Closed', 'Past client', 'Not a fit'];
 const ADD_SOURCES = ['Realtor.com', 'Open house', 'Referral', 'Sign call', 'Facebook / Instagram', 'Cold call', 'Team round-robin', 'Other'];
 const L = {}; LEAD_HEADERS.forEach(function (h, i) { L[h] = i; });
 
 // Header names in the source sheets that mean the same thing (lower case)
 const ALIASES = {
-  name: ['name', 'full name'],
+  name: ['name', 'full name', 'client name'],
   email: ['email', 'e-mail', 'email address'],
   phone: ['phone', 'phone number', 'cell'],
-  date: ['date', 'signed up', 'added', 'date added', 'timestamp'],
-  looking: ['looking to', 'type of lead', 'lead type'],
+  date: ['date', 'signed up', 'added', 'date added', 'closing date', 'timestamp'],
+  closing: ['closing date'],
+  salePrice: ['purchase/sale price', 'sale price', 'purchase price'],
+  looking: ['looking to', 'type of lead', 'lead type', 'side (buyer/seller)', 'side'],
   source: ['source', 'lead source'],
   address: ['property address', 'address'],
   timeline: ['timeline'],
@@ -85,7 +87,7 @@ function syncSources() {
     const src = ss.getSheetByName('Sources');
     const leads = ss.getSheetByName('Leads');
     if (!src || !leads) return { added: 0, merged: 0 };
-    const sources = src.getLastRow() > 1 ? src.getRange(2, 1, src.getLastRow() - 1, 5).getValues() : [];
+    const sources = src.getLastRow() > 1 ? src.getRange(2, 1, src.getLastRow() - 1, 6).getValues() : [];
     const data = leads.getDataRange().getValues();
     const index = buildIndex_(data);
 
@@ -100,6 +102,7 @@ function syncSources() {
       const map = headerMap_(rows[0]);
       for (let r = Math.max(1, done + 1); r < rows.length; r++) {
         const lead = fromRow_(rows[r], map, label, /^y/i.test(String(s[4] || '')));
+        lead.status = String(s[5] || '').trim();
         if (!lead.name && !lead.email && !lead.phone) continue;
         const hit = find_(index, lead.email, lead.phone);
         if (hit > -1) { mergeInto_(data[hit], lead); merged++; }
@@ -137,8 +140,15 @@ function fromRow_(row, map, label, ownSource) {
     source: (ownSource && get('source')) || label, looking: get('looking'), timeline: get('timeline'),
     language: /espa/i.test(get('language')) ? 'Español' : (get('language') ? 'English' : ''),
     price: price, areas: get('search'),
-    notes: [get('address') ? 'Property: ' + get('address') : '', get('notes')].filter(String).join(' · '),
+    notes: [closed_(row, map), get('address') ? 'Property: ' + get('address') : '', get('notes')].filter(String).join(' · '),
   };
+}
+
+function closed_(row, map) {
+  if (map.closing < 0 && map.salePrice < 0) return '';
+  const d = map.closing > -1 ? row[map.closing] : '', p = map.salePrice > -1 ? row[map.salePrice] : '';
+  const ds = d instanceof Date ? Utilities.formatDate(d, Session.getScriptTimeZone(), 'MMM d, yyyy') : String(d || '');
+  return ['Closed' + (ds ? ' ' + ds : ''), p ? money_(p) : ''].filter(String).join(' · ');
 }
 
 function headerMap_(headers) {
@@ -183,6 +193,7 @@ function mergeInto_(row, lead) {
   if (lead.notes && String(row[L['Notes']]).indexOf(lead.notes) < 0) {
     row[L['Notes']] = (row[L['Notes']] ? row[L['Notes']] + '\n' : '') + '[' + lead.source + '] ' + lead.notes;
   }
+  if (lead.status && (!row[L['Status']] || row[L['Status']] === 'New')) row[L['Status']] = lead.status;
   row[L['Updated']] = new Date();
 }
 
@@ -322,7 +333,7 @@ label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}.two{dis
 <label>Name</label><input name="Name">
 <div class="two"><div><label>Phone</label><input name="Phone" type="tel"></div><div><label>Email</label><input name="Email" type="email"></div></div>
 <div class="two"><div><label>Status</label><select name="Status" id="fStatus"></select></div><div><label>Source</label><input name="Source" id="fSource" list="srcList"><datalist id="srcList"></datalist></div></div>
-<div class="two"><div><label>Looking to</label><select name="Looking to"><option></option><option>Buy</option><option>Sell</option><option>Buy and sell</option><option>Rent</option><option>Invest</option><option>Market updates</option></select></div>
+<div class="two"><div><label>Looking to</label><select name="Looking to"><option></option><option>Buy</option><option>Sell</option><option>Buy and sell</option><option>Rent</option><option>Invest</option><option>Market updates</option><option>Buyer</option><option>Seller</option><option>Buyer &amp; Seller</option></select></div>
 <div><label>Timeline</label><select name="Timeline"><option></option><option>0–3 months</option><option>3–6 months</option><option>6–12 months</option><option>12+ months</option><option>Just looking</option></select></div></div>
 <div class="two"><div><label>Price range</label><input name="Price range"></div><div><label>Areas</label><input name="Areas"></div></div>
 <div class="two"><div><label>Language</label><select name="Language"><option></option><option>English</option><option>Español</option></select></div><div><label>Last contact</label><input name="Last contact" type="date"></div></div>
@@ -353,7 +364,7 @@ return'<div class="card" data-id="'+esc(l.ID)+'"><div class="row1"><span class="
 (m?'<div class="meta">'+esc(m)+'</div>':'')+'<div class="tags"><span class="tag st '+esc((l.Status||'New').replace(/\\s/g,''))+'">'+esc(l.Status||'New')+'</span>'+
 tags(l).map(function(t){return'<span class="tag">'+esc(t)+'</span>'}).join('')+(l.Language==='Español'?'<span class="tag">ES</span>':'')+'</div></div>'}).join(''):'<div class="empty">No leads here yet.</div>'}
 function open(l){S.cur=l||null;var f=$('f');f.reset();$('ptitle').textContent=l?(l.Name||'Lead'):'Add a lead';
-if(l){Object.keys(l).forEach(function(k){if(f.elements[k])f.elements[k].value=k==='Last contact'&&l[k]?String(l[k]).slice(0,10):l[k]})}
+if(l){Object.keys(l).forEach(function(k){var el=f.elements[k];if(!el)return;var v=k==='Last contact'&&l[k]?String(l[k]).slice(0,10):l[k];if(el.tagName==='SELECT'&&v&&![].some.call(el.options,function(o){return o.value===v})){var o=document.createElement('option');o.textContent=v;el.appendChild(o)}el.value=v})}
 else{f.elements['Status'].value='New';f.elements['Source'].value=''}
 var ph=String(l&&l.Phone||'').replace(/[^0-9+]/g,''),em=l&&l.Email||'';
 $('actions').style.display=l?'grid':'none';
