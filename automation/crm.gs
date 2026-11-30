@@ -25,7 +25,7 @@
 // ---------- Settings ----------
 const LEAD_HEADERS = ['ID', 'Added', 'Name', 'Phone', 'Email', 'Source', 'Looking to', 'Timeline', 'Language',
                       'Status', 'Price range', 'Areas', 'Notes', 'Last contact', 'Updated'];
-const SOURCE_HEADERS = ['Source name', 'Google Sheet link', 'Rows imported', 'Last sync'];
+const SOURCE_HEADERS = ['Source name', 'Google Sheet link', 'Rows imported', 'Last sync', 'Tag with its own Source column? (yes/no)'];
 const STATUSES = ['New', 'Contacted', 'Appointment set', 'Active client', 'Under contract', 'Closed', 'Past client', 'Not a fit'];
 const ADD_SOURCES = ['Realtor.com', 'Open house', 'Referral', 'Sign call', 'Facebook / Instagram', 'Cold call', 'Team round-robin', 'Other'];
 const L = {}; LEAD_HEADERS.forEach(function (h, i) { L[h] = i; });
@@ -35,8 +35,10 @@ const ALIASES = {
   name: ['name', 'full name'],
   email: ['email', 'e-mail', 'email address'],
   phone: ['phone', 'phone number', 'cell'],
-  date: ['date', 'signed up', 'added', 'timestamp'],
+  date: ['date', 'signed up', 'added', 'date added', 'timestamp'],
   looking: ['looking to', 'type of lead', 'lead type'],
+  source: ['source', 'lead source'],
+  address: ['property address', 'address'],
   timeline: ['timeline'],
   language: ['language'],
   notes: ['notes', 'message'],
@@ -83,7 +85,7 @@ function syncSources() {
     const src = ss.getSheetByName('Sources');
     const leads = ss.getSheetByName('Leads');
     if (!src || !leads) return { added: 0, merged: 0 };
-    const sources = src.getLastRow() > 1 ? src.getRange(2, 1, src.getLastRow() - 1, 3).getValues() : [];
+    const sources = src.getLastRow() > 1 ? src.getRange(2, 1, src.getLastRow() - 1, 5).getValues() : [];
     const data = leads.getDataRange().getValues();
     const index = buildIndex_(data);
 
@@ -97,7 +99,7 @@ function syncSources() {
       if (rows.length < 2) return;
       const map = headerMap_(rows[0]);
       for (let r = Math.max(1, done + 1); r < rows.length; r++) {
-        const lead = fromRow_(rows[r], map, label);
+        const lead = fromRow_(rows[r], map, label, /^y/i.test(String(s[4] || '')));
         if (!lead.name && !lead.email && !lead.phone) continue;
         const hit = find_(index, lead.email, lead.phone);
         if (hit > -1) { mergeInto_(data[hit], lead); merged++; }
@@ -123,7 +125,7 @@ function syncSources() {
   return { added: added, merged: merged };
 }
 
-function fromRow_(row, map, label) {
+function fromRow_(row, map, label, ownSource) {
   function get(k) { return map[k] > -1 ? String(row[map[k]] == null ? '' : row[map[k]]).trim() : ''; }
   let price = '';
   const lo = get('minPrice'), hi = get('maxPrice');
@@ -132,9 +134,10 @@ function fromRow_(row, map, label) {
   return {
     added: dateVal instanceof Date ? dateVal : (dateVal ? new Date(dateVal) : new Date()),
     name: get('name'), email: get('email').toLowerCase(), phone: get('phone').replace(/^'/, ''),
-    source: label, looking: get('looking'), timeline: get('timeline'),
+    source: (ownSource && get('source')) || label, looking: get('looking'), timeline: get('timeline'),
     language: /espa/i.test(get('language')) ? 'Español' : (get('language') ? 'English' : ''),
-    price: price, areas: get('search'), notes: get('notes'),
+    price: price, areas: get('search'),
+    notes: [get('address') ? 'Property: ' + get('address') : '', get('notes')].filter(String).join(' · '),
   };
 }
 
