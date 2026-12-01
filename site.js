@@ -144,6 +144,45 @@
     show(0);
   })();
 
+  // Ad landing pages for new listings: also sign the person up for listing alerts,
+  // so they get an email right away with homes that match their area and price,
+  // then new matches every morning (same system as the search page's alerts).
+  (function () {
+    const form = document.getElementById('leadForm');
+    if (!form || !/^(ad-new-listings|ad-casas-nuevas)$/.test(form.dataset.kind || '')) return;
+    const ALERTS_URL = 'https://script.google.com/macros/s/AKfycbxklqP-b5JNN1e2hsuwLXQvC0P6_4ZmJBORJLDojLWMwqWiUx5JFn0oiKDVXvu4c-6-/exec';
+    const PRICES = {
+      'Under $250k': ['', '250000'],
+      '$250k–$350k': ['250000', '350000'],
+      '$350k–$500k': ['350000', '500000'],
+      '$500k+': ['500000', ''],
+    };
+    form.addEventListener('wizard:submit', (e) => {
+      try {
+        const fd = e.detail.fd;
+        const email = (fd.get('email') || '').trim();
+        if (!email) return;
+        const uuid = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : '';
+        const d = new URLSearchParams();
+        if (uuid) d.set('id', uuid);
+        d.set('name', (fd.get('Name') || '').trim());
+        d.set('email', email);
+        d.set('phone', (fd.get('Phone') || '').trim());
+        const area = fd.get('Area') || '';
+        if (area && area !== 'Anywhere nearby') d.set('q', area);
+        const p = PRICES[fd.get('Price range')] || ['', ''];
+        if (p[0]) d.set('minprice', p[0]);
+        if (p[1]) d.set('maxprice', p[1]);
+        d.set('freq', 'Daily');
+        d.set('lang', document.documentElement.lang === 'es' ? 'es' : 'en');
+        d.set('consent', 'yes');
+        d.set('source', 'Ad page: ' + location.pathname + (fd.get('Source') ? ' (' + fd.get('Source') + ')' : ''));
+        fetch(ALERTS_URL, { method: 'POST', mode: 'no-cors', body: d, keepalive: true }).catch(() => {});
+        if (uuid) { try { localStorage.setItem('mdAlertId', uuid); } catch (_) {} }
+      } catch (_) { /* never block the lead form */ }
+    });
+  })();
+
   // Mobile: sticky Text / Call bar
   (function () {
     const bar = document.createElement('div');
