@@ -1,0 +1,16 @@
+# Deploys the "listings" Cloudflare Worker (the home search's listings feed).
+# The code lives in tools/simplyrets-worker.js. GitHub deploys it automatically
+# when that file changes (.github/workflows/deploy-listings-worker.yml).
+# SimplyRETS keys stay as secrets in Cloudflare; they are never in this repo.
+name = "listings"
+main = "../../tools/simplyrets-worker.js"
+account_id = "9b24fc1ae73bbd5205e77e3b07563b93"
+compatibility_date = "2025-09-01"
+workers_dev = true
+keep_vars = true
+
+# keep the existing custom domain
+routes = [{ pattern = "listings.605homesearch.com", custom_domain = true }]
+
+[observability]
+enabled = true
