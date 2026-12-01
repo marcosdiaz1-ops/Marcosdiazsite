@@ -215,5 +215,24 @@
    "site": "pixabay",
    "title": "house, flag, american, beautiful flowers, america, usa, flower wallpaper, united states, residence, residential, exterio"
   }
+ },
+ "buying-a-home-self-employed-1099-sioux-falls": {
+  "file": "images/blog-photos/posts/buying-a-home-self-employed-1099-sioux-falls.jpg",
+  "query": "self employed contractor",
+  "author": "borevina",
+  "license": "Pixabay License",
+  "license_url": "https://pixabay.com/service/license-summary/",
+  "source": "https://pixabay.com/photos/architect-plan-construction-3979490/",
+  "site": "pixabay",
+  "title": "architect, plan, construction, protective helmet, engineering, team, occupation, construction, construction, constructio",
+  "inline": {
+   "file": "images/blog-photos/posts/buying-a-home-self-employed-1099-sioux-falls-2.jpg",
+   "author": "jarmoluk",
+   "license": "Pixabay License",
+   "license_url": "https://pixabay.com/service/license-summary/",
+   "source": "https://pixabay.com/photos/architect-man-jump-jumping-1080592/",
+   "site": "pixabay",
+   "title": "architect, man, jump, jumping, building, joy, planning, professional, employee, builder, worker, contractor, male, work,"
+  }
  }
 }
