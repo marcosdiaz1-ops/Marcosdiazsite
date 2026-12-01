@@ -171,6 +171,7 @@ function autoReply_(lead) {
   const first = lead.name.split(' ')[0];
   const es = lead.language === 'Español';
   if (trackFor_(lead.looking, lead.timeline) === 'market') return marketWelcome_(lead, first, es);
+  if (/^open house/i.test(lead.looking)) return openHouseThanks_(lead, first, es);
   const subject = es ? 'Gracias por contactarme, ' + first + ' – Marcos Diaz' : 'Thanks for reaching out, ' + first + ' – Marcos Diaz';
   const lines = es ? [
     'Hola ' + first + ',',
@@ -191,6 +192,30 @@ function autoReply_(lead) {
     lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div>';
   const text = lines.join('\n\n').replace(/<br>/g, '\n');
   GmailApp.sendEmail(lead.email, subject, text, { htmlBody: html, name: OWNER_NAME, replyTo: OWNER_EMAIL });
+}
+
+// Open house sign-in (605homesearch.com/open-house/): a short thank-you instead of the website reply
+function openHouseThanks_(lead, first, es) {
+  const where = String(lead.looking).replace(/^open house:\s*/i, '').replace(/\s+–\s+also selling$/i, '');
+  const subject = es ? 'Gracias por visitar ' + where + ', ' + first : 'Thanks for stopping by ' + where + ', ' + first;
+  const lines = es ? [
+    'Hola ' + first + ',',
+    'Gracias por visitar la casa abierta en ' + where + '. Fue un gusto conocerle.',
+    'Si tiene preguntas sobre esta casa o quiere ver otras, llámeme o envíeme un mensaje de texto al ' + PHONE + '.',
+    'Puede ver todas las casas en venta aquí: ' + SITE + '/es/buscar-casas/',
+    'Saludos,',
+    'Marcos Diaz<br>Broker Associate · REALTOR® · Keller Williams Realty Sioux Falls<br>' + PHONE + ' · ' + OWNER_EMAIL,
+  ] : [
+    'Hi ' + first + ',',
+    'Thanks for stopping by the open house at ' + where + '. It was great to meet you.',
+    'If you have any questions about this home, or want to see others, call or text me at ' + PHONE + '.',
+    'You can browse every home for sale here: ' + SITE + '/search/',
+    'Talk soon,',
+    'Marcos Diaz<br>Broker Associate · REALTOR® · Keller Williams Realty Sioux Falls<br>' + PHONE + ' · ' + OWNER_EMAIL + '<br>Se habla español',
+  ];
+  const html = '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#1a2237">' +
+    lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div>';
+  GmailApp.sendEmail(lead.email, subject, lines.join('\n\n').replace(/<br>/g, '\n'), { htmlBody: html, name: OWNER_NAME, replyTo: OWNER_EMAIL });
 }
 
 // ---------- Weekly summary (Mondays) ----------

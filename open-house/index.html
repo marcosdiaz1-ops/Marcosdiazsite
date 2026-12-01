@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open House Sign-In | Marcos Diaz, Keller Williams Realty Sioux Falls</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/fonts.css?v=BUILD">
+<style>
+:root{--navy:#13203b;--copper:#b98b5c;--ivory:#faf7f2;--line:#e6e0d6;--ink:#1a2237;--muted:#6b7385}
+*{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--ink);font-family:Jost,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px}
+header{background:var(--navy);color:#fff;padding:22px 20px 26px;text-align:center}
+.mono{width:48px;height:48px;border:1.5px solid var(--copper);color:var(--copper);display:grid;place-items:center;margin:0 auto 10px;border-radius:50%;font-family:"Cormorant Garamond",Georgia,serif;font-size:21px}
+.welcome{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;margin:0}.addr{color:#e9d3bd;font-size:18px;margin-top:4px}
+.lang{position:absolute;top:14px;right:14px;background:transparent;border:1px solid #3a4866;color:#fff;border-radius:16px;padding:6px 12px;font-size:14px;cursor:pointer}
+main{max-width:520px;margin:0 auto;padding:20px}
+label{display:block;font-size:15px;color:var(--muted);margin:14px 0 5px}
+input,select{width:100%;font-size:18px;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+.pick{display:flex;gap:8px}.pick button{flex:1;padding:12px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:16px;cursor:pointer;color:var(--ink);font-family:inherit}
+.pick button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.check{display:flex;gap:10px;align-items:center;margin-top:16px;font-size:16px}.check input{width:22px;height:22px}
+.go{width:100%;margin-top:22px;background:var(--copper);color:#fff;border:0;border-radius:10px;padding:16px;font-size:19px;font-weight:600;cursor:pointer;font-family:inherit}
+.fine{font-size:13px;color:var(--muted);margin-top:14px;line-height:1.5}.fine a{color:var(--navy)}
+.err{color:#b3261e;font-size:15px;margin-top:10px;min-height:1em}
+.done{text-align:center;padding:40px 10px}.done h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:32px;margin:0 0 10px}.done a{display:inline-block;margin-top:16px;background:var(--navy);color:#fff;padding:13px 20px;border-radius:10px;text-decoration:none}
+footer{text-align:center;font-size:12px;color:#c9cfdb;background:var(--navy);padding:20px;line-height:1.6;margin-top:30px}footer img{vertical-align:middle;margin:0 4px}
+.hp{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<header style="position:relative">
+  <button class="lang" id="lang" type="button">Español</button>
+  <div class="mono">MD</div>
+  <p class="welcome" data-en="Welcome!" data-es="¡Bienvenido!">Welcome!</p>
+  <div class="addr" id="addr">Open House</div>
+</header>
+<main>
+  <form id="f" novalidate>
+    <label data-en="Your name" data-es="Su nombre">Your name</label>
+    <input name="Name" autocomplete="name" required>
+    <label data-en="Phone" data-es="Teléfono">Phone</label>
+    <input name="Phone" type="tel" autocomplete="tel">
+    <label data-en="Email" data-es="Correo electrónico">Email</label>
+    <input name="email" type="email" autocomplete="email">
+    <label data-en="Are you working with a real estate agent?" data-es="¿Ya trabaja con un agente de bienes raíces?">Are you working with a real estate agent?</label>
+    <div class="pick" id="agent"><button type="button" data-v="No" data-en="No" data-es="No">No</button><button type="button" data-v="Yes" data-en="Yes" data-es="Sí">Yes</button></div>
+    <label data-en="When are you hoping to buy?" data-es="¿Cuándo piensa comprar?">When are you hoping to buy?</label>
+    <select name="Timeline" id="tl">
+      <option value="" data-en="Choose one" data-es="Elija una opción">Choose one</option>
+      <option value="0–3 months" data-en="In the next 3 months" data-es="En los próximos 3 meses">In the next 3 months</option>
+      <option value="3–6 months" data-en="3 to 6 months" data-es="De 3 a 6 meses">3 to 6 months</option>
+      <option value="6–12 months" data-en="6 to 12 months" data-es="De 6 a 12 meses">6 to 12 months</option>
+      <option value="Just looking" data-en="Just looking" data-es="Solo estoy viendo">Just looking</option>
+    </select>
+    <label class="check"><input type="checkbox" id="sell"><span data-en="I also have a home to sell" data-es="También tengo una casa para vender">I also have a home to sell</span></label>
+    <input class="hp" name="botcheck" tabindex="-1" autocomplete="off">
+    <div class="err" id="err"></div>
+    <button class="go" type="submit" id="go" data-en="Sign in" data-es="Registrarme">Sign in</button>
+    <p class="fine" data-en-html='By signing in, you agree that Marcos Diaz may contact you about real estate by phone, text or email. Reply STOP to opt out anytime. <a href="../privacy.html">Privacy</a>' data-es-html='Al registrarse, acepta que Marcos Diaz le contacte sobre bienes raíces por teléfono, mensaje de texto o correo. Responda STOP para no recibir más mensajes. <a href="../es/privacidad.html">Privacidad</a>'>By signing in, you agree that Marcos Diaz may contact you about real estate by phone, text or email. Reply STOP to opt out anytime. <a href="../privacy.html">Privacy</a></p>
+  </form>
+  <div class="done" id="done" hidden>
+    <h2 data-en="Thanks for stopping by!" data-es="¡Gracias por su visita!">Thanks for stopping by!</h2>
+    <p data-en="Enjoy the tour. Questions about this home or others? Call or text me at 605-838-9140." data-es="Disfrute la visita. ¿Preguntas sobre esta casa u otras? Llámeme o envíeme un mensaje al 605-838-9140.">Enjoy the tour. Questions about this home or others? Call or text me at 605-838-9140.</p>
+    <a href="../search/" data-en="Browse homes for sale" data-es="Ver casas en venta">Browse homes for sale</a>
+  </div>
+</main>
+<footer>
+  <img src="/images/equal-housing.svg" alt="Equal Housing Opportunity" width="34" height="34"><img src="/images/realtor-logo.png" alt="REALTOR®" width="29" height="34"><br>
+  Marcos Diaz, Broker Associate · REALTOR® · Keller Williams Realty Sioux Falls, 6300 S Connie Ave, Sioux Falls, SD 57108 · 605-838-9140 · Each office is independently owned and operated. Equal Housing Opportunity.
+</footer>
+<script>
+(function () {
+  var LEADS = 'https://script.google.com/macros/s/AKfycbw5PdoEEaGDAquTmKqO_1SkhtTaJG3G0584Xy4VIqG74FsaaH-tnxYpeIdrqTcCjZ0w/exec';
+  var params = new URLSearchParams(location.search);
+  var addr = (params.get('a') || '').replace(/[<>]/g, '').slice(0, 120);
+  var lang = params.get('lang') === 'es' ? 'es' : 'en', agent = '';
+  var $ = function (id) { return document.getElementById(id); };
+  if (addr) $('addr').textContent = addr;
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-en]').forEach(function (el) { el.textContent = el.getAttribute('data-' + lang); });
+    document.querySelectorAll('[data-en-html]').forEach(function (el) { el.innerHTML = el.getAttribute('data-' + lang + '-html'); });
+    $('lang').textContent = lang === 'es' ? 'English' : 'Español';
+    if (!addr) $('addr').textContent = lang === 'es' ? 'Casa abierta' : 'Open House';
+  }
+  $('lang').onclick = function () { lang = lang === 'es' ? 'en' : 'es'; applyLang(); };
+  $('agent').onclick = function (e) {
+    var b = e.target.closest('button'); if (!b) return; agent = b.getAttribute('data-v');
+    [].forEach.call(this.querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); });
+  };
+  $('f').onsubmit = function (e) {
+    e.preventDefault();
+    var f = e.target, name = f.Name.value.trim(), phone = f.Phone.value.trim(), email = f.email.value.trim();
+    if (!name || (!phone && !email)) { $('err').textContent = lang === 'es' ? 'Escriba su nombre y un teléfono o correo.' : 'Please add your name and a phone or email.'; return; }
+    $('err').textContent = ''; $('go').disabled = true;
+    var where = addr || 'open house';
+    var data = new URLSearchParams({
+      Name: name, Phone: phone, email: email, botcheck: f.botcheck.value,
+      'Looking to': 'Open house: ' + where + ($('sell').checked ? ' – also selling' : ''),
+      Timeline: f.Timeline.value, Language: lang === 'es' ? 'Español' : 'English',
+      message: 'Signed in at the open house at ' + where + '. Working with an agent: ' + (agent || 'not answered') + '.' + ($('sell').checked ? ' Also has a home to sell.' : '')
+    });
+    fetch(LEADS, { method: 'POST', mode: 'no-cors', body: data, keepalive: true }).catch(function () {});
+    f.hidden = true; $('done').hidden = false; window.scrollTo(0, 0);
+    // Tablet at the door: reset for the next guest
+    setTimeout(function () { f.reset(); agent = ''; document.querySelectorAll('#agent button').forEach(function (x) { x.classList.remove('on'); }); $('go').disabled = false; f.hidden = false; $('done').hidden = true; }, 12000);
+  };
+  applyLang();
+})();
+</script>
+</body>
+</html>
