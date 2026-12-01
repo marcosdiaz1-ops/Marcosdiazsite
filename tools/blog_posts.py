@@ -414,4 +414,86 @@ POSTS = [
 <p>Con gusto le ayudo a planear las inspecciones, entender el reporte y decidir qué pedir, en Sioux Falls, Brandon, Hartford, Lennox, Canton o cerca. Llámeme o envíeme un texto al <a href="tel:+16058389140">605-838-9140</a>, o <a href="{book}" target="_blank" rel="noopener">agende una llamada rápida</a>. Se habla español.</p>
 <p class="note">Fuentes (en inglés): formulario HUD 92564-CN, “For Your Protection: Get a Home Inspection”; páginas de licencias de inspectores de la Comisión de Bienes Raíces de Dakota del Sur (dlr.sd.gov); página de radón de DANR (danr.sd.gov); mapa de zonas de radón de la EPA para Dakota del Sur; American Lung Association, “Radon and Home Buying” (actualizado en octubre de 2025). Esto es información general, no consejo profesional. Las reglas, costos y programas pueden cambiar.</p>''',
  },
+ {
+  'slug': 'buying-a-home-self-employed-1099-sioux-falls', 'es_slug': 'comprar-casa-trabajando-por-cuenta-propia-1099',
+  'date': '2026-12-01', 'date_en': 'December 1, 2026', 'date_es': '1 de diciembre de 2026',
+  'tag': 'Buyer Tips', 'tag_es': 'Consejos para compradores',
+  'title': 'Buying a Home When You’re Self-Employed or Paid on a 1099',
+  'title_es': 'Comprar casa trabajando por cuenta propia o con 1099',
+  'desc': 'Self-employed or paid on a 1099 in Sioux Falls? What lenders look at, which documents to gather, how tax write-offs affect your approval, and how to get ready.',
+  'desc_es': '¿Trabaja por cuenta propia o le pagan con 1099? Qué revisa el prestamista, qué documentos preparar y cómo los gastos que descuenta en sus impuestos afectan su préstamo.',
+  'body': '''<p>Lots of people in Sioux Falls work for themselves: contractors, roofers, painters, cleaners, truck drivers, salon owners, food truck owners and more. If you are paid on a 1099 or own your own business, you can buy a home. The process just asks for more paperwork. Here’s how it works and how to get ready.</p>
+<h2>Who counts as self-employed?</h2>
+<p>For most loans, if you own <strong>25% or more of a business</strong>, the lender treats you as self-employed. Many 1099 workers who report income on Schedule C of their tax return are reviewed the same way. Your lender will tell you how your income will be counted.</p>
+<h2>The two-year rule (and when less can work)</h2>
+<ul>
+<li><strong>Two years is the general rule.</strong> Lenders usually want two years of self-employment income on your tax returns.</li>
+<li><strong>Less than two years can work</strong> under Fannie Mae’s guidelines if your returns show at least 12 months of income from your current business, and you earned the same or more before, doing the same kind of work.</li>
+<li><strong>Switched from a paycheck to your own business in the same field?</strong> That past work history can help. Tell your lender about it.</li>
+</ul>
+<h2>Documents to start gathering</h2>
+<ul>
+<li><strong>Personal tax returns</strong> for the last two years, with all schedules, signed.</li>
+<li><strong>Business tax returns</strong> for the last two years if you have a partnership or corporation.</li>
+<li><strong>A year-to-date profit and loss statement</strong> and, if asked, a balance sheet.</li>
+<li><strong>Proof of the business</strong>, like a business license, an EIN letter from the IRS, client letters or a statement from your CPA.</li>
+<li><strong>Bank statements</strong> for your savings and down payment.</li>
+</ul>
+<p>The lender will also have you sign <strong>IRS Form 4506-C</strong>, which lets them get your tax transcripts straight from the IRS. That means the returns you give them must match what you filed.</p>
+<h2>Write-offs lower your taxes and your buying power</h2>
+<p>This is the big one. Lenders usually qualify you on your income <strong>after</strong> business expenses, not on what you billed. Freddie Mac points out that more deductions mean lower taxable income, and that can make it harder to qualify.</p>
+<p>Example: if your 1099s add up to $80,000 but your Schedule C shows $35,000 after expenses, the lender usually starts from the lower number. Lenders also compare your years. If income went down from one year to the next, expect questions.</p>
+<p>If you plan to buy in the next year or two, talk to your tax preparer <strong>before</strong> you file. Ask how your deductions will affect a mortgage.</p>
+<h2>Tips to get ready</h2>
+<ul>
+<li><strong>File your taxes on time</strong> and keep copies of everything.</li>
+<li><strong>Keep business and personal money in separate accounts.</strong> It makes your income much easier to show.</li>
+<li><strong>Deposit your cash income</strong> and report it. Income that isn’t on your tax return usually can’t be counted.</li>
+<li><strong>Keep your credit healthy.</strong> If it needs work, read <a href="{home}buy-a-home-with-low-credit/">how to buy a home with low credit</a>.</li>
+<li><strong>Check for help with the down payment.</strong> See <a href="{home}down-payment-assistance/">down payment assistance</a>, including South Dakota’s <a href="{blog}give-me-five-down-payment-assistance/">Give Me Five program</a>.</li>
+<li><strong>Paid with an ITIN?</strong> See my page on <a href="{home}itin-mortgage-sioux-falls/">ITIN mortgages in Sioux Falls</a>.</li>
+<li><strong>Get pre-approved early</strong>, so there’s time to fix any gaps before you find the right home.</li>
+</ul>
+<p>Want to see a payment? Try the <a href="{home}#calculator">mortgage calculator</a>, or read my <a href="{blog}first-time-home-buyer-guide-sioux-falls/">first-time buyer guide</a> and <a href="{blog}closing-costs-sioux-falls/">closing costs guide</a>.</p>
+<h2>Let’s make a plan</h2>
+<p>If you work for yourself and want to buy in Sioux Falls, Tea, Harrisburg, Brandon, Hartford or nearby, I can connect you with a lender who works with self-employed buyers and help you plan your search. Call or text me at <a href="tel:+16058389140">605-838-9140</a> or <a href="{book}" target="_blank" rel="noopener">book a quick call</a>. Se habla español.</p>
+<p class="note">Sources: Fannie Mae Selling Guide B3-3.2-01, “Underwriting Factors and Documentation for a Self-Employed Borrower,” and B3-3.1-02, “Tax Return and Transcript Documentation Requirements”; Freddie Mac, “Qualifying for a Mortgage When You’re Self-Employed” (myhome.freddiemac.com, last reviewed December 2025). FHA, VA, USDA and other loans have their own rules, and each lender may ask for more. This is general information, not tax or lending advice, and rules can change.</p>''',
+  'body_es': '''<p>En Sioux Falls mucha gente trabaja por su cuenta: contratistas, techeros, pintores, personas que limpian casas u oficinas, choferes, dueños de salones de belleza, de food trucks y más. Si le pagan con un 1099 o tiene su propio negocio, sí puede comprar casa. Solo se necesitan más papeles. Aquí le explico cómo funciona y cómo prepararse.</p>
+<h2>¿Quién se considera trabajador por cuenta propia?</h2>
+<p>En la mayoría de los préstamos, si usted es dueño del <strong>25% o más de un negocio</strong>, el prestamista lo trata como trabajador por cuenta propia (<em>self-employed</em>). Muchas personas que reciben 1099 y reportan su ingreso en el Anexo C (<em>Schedule C</em>) de sus impuestos se revisan de la misma forma. Su prestamista le dirá cómo se va a contar su ingreso.</p>
+<h2>La regla de los dos años (y cuándo puede ser menos)</h2>
+<ul>
+<li><strong>La regla general es de dos años.</strong> Normalmente el prestamista quiere ver dos años de ingreso por cuenta propia en sus declaraciones de impuestos.</li>
+<li><strong>Menos de dos años puede funcionar</strong> según las reglas de Fannie Mae, si sus impuestos muestran por lo menos 12 meses de ingreso de su negocio actual y antes ganaba lo mismo o más haciendo el mismo tipo de trabajo.</li>
+<li><strong>¿Antes trabajaba con cheque de nómina en el mismo oficio?</strong> Esa experiencia le puede ayudar. Cuénteselo a su prestamista.</li>
+</ul>
+<h2>Documentos que debe empezar a juntar</h2>
+<ul>
+<li><strong>Sus declaraciones de impuestos personales</strong> de los últimos dos años, con todos los anexos y firmadas.</li>
+<li><strong>Las declaraciones de impuestos del negocio</strong> de los últimos dos años, si tiene una sociedad o corporación.</li>
+<li><strong>Un estado de ganancias y pérdidas</strong> (<em>profit and loss</em>) del año en curso y, si se lo piden, un balance general.</li>
+<li><strong>Prueba de su negocio</strong>, como licencia de negocio, la carta del IRS con su número EIN, cartas de clientes o una carta de su contador (CPA).</li>
+<li><strong>Estados de cuenta del banco</strong> que muestren sus ahorros y el dinero para el pago inicial.</li>
+</ul>
+<p>El prestamista también le pedirá firmar el <strong>formulario 4506-C del IRS</strong>, que le permite pedir sus transcripciones de impuestos directamente al IRS. Por eso, los impuestos que usted entregue deben ser iguales a los que presentó.</p>
+<h2>Los descuentos bajan sus impuestos… y también lo que puede comprar</h2>
+<p>Esto es lo más importante. Normalmente el prestamista calcula su préstamo con su ingreso <strong>después</strong> de los gastos del negocio, no con lo que usted cobró. Freddie Mac explica que entre más gastos descuente, más bajo sale su ingreso en los impuestos, y eso puede hacer más difícil calificar.</p>
+<p>Ejemplo: si sus 1099 suman $80,000 pero su Anexo C muestra $35,000 después de gastos, el prestamista normalmente empieza con el número más bajo. También compara un año con otro. Si su ingreso bajó, espere preguntas.</p>
+<p>Si piensa comprar casa en uno o dos años, hable con la persona que le prepara los impuestos <strong>antes</strong> de declarar. Pregúntele cómo sus descuentos pueden afectar una hipoteca.</p>
+<h2>Consejos para prepararse</h2>
+<ul>
+<li><strong>Declare sus impuestos a tiempo</strong> y guarde copia de todo.</li>
+<li><strong>Use cuentas separadas</strong> para el dinero del negocio y el personal. Así es mucho más fácil mostrar su ingreso.</li>
+<li><strong>Deposite y reporte el dinero que cobra en efectivo.</strong> El ingreso que no aparece en sus impuestos normalmente no se puede contar.</li>
+<li><strong>Cuide su crédito.</strong> Si necesita mejorarlo, lea <a href="{home}comprar-casa-con-poco-credito/">cómo comprar casa con poco crédito</a>.</li>
+<li><strong>Busque ayuda para el pago inicial.</strong> Vea la <a href="{home}ayuda-pago-inicial/">ayuda para el pago inicial</a>, incluido el programa <a href="{blog}give-me-five-ayuda-pago-inicial/">Give Me Five</a> de Dakota del Sur.</li>
+<li><strong>¿Declara con ITIN?</strong> Vea mi página sobre <a href="{home}prestamo-itin-sioux-falls/">préstamos con ITIN en Sioux Falls</a>.</li>
+<li><strong>Pida su preaprobación con tiempo</strong>, para poder arreglar cualquier detalle antes de encontrar la casa.</li>
+</ul>
+<p>¿Quiere ver cuánto sería su pago? Use la <a href="{home}#calculator">calculadora de hipoteca</a>, o lea mi <a href="{blog}guia-comprar-primera-casa-sioux-falls/">guía para comprar su primera casa</a> y la <a href="{blog}costos-de-cierre-sioux-falls/">guía de costos de cierre</a>.</p>
+<p>Si va a necesitar préstamo, Gisselle Perez de CharterWest Bank también habla español y le puede decir para qué califica.</p>
+<h2>Hagamos un plan</h2>
+<p>Si trabaja por su cuenta y quiere comprar en Sioux Falls, Tea, Harrisburg, Brandon, Hartford o cerca, le ayudo a conectar con un prestamista que trabaje con personas como usted y a planear su búsqueda. Llámeme o envíeme un texto al <a href="tel:+16058389140">605-838-9140</a>, o <a href="{book}" target="_blank" rel="noopener">agende una llamada rápida</a>. Se habla español.</p>
+<p class="note">Fuentes (en inglés): Guía de Venta de Fannie Mae, secciones B3-3.2-01 (prestatarios que trabajan por cuenta propia) y B3-3.1-02 (requisitos de declaraciones y transcripciones de impuestos); Freddie Mac, “Qualifying for a Mortgage When You’re Self-Employed” (myhome.freddiemac.com, revisado en diciembre de 2025). Los préstamos FHA, VA, USDA y otros tienen sus propias reglas, y cada prestamista puede pedir más. Esto es información general, no consejo de impuestos ni de préstamos, y las reglas pueden cambiar.</p>''',
+ },
 ]
