@@ -113,7 +113,7 @@ export default {
         // Feed busy (429) or down (5xx): show the last good list instead of an error
         const backup = (r.status === 429 || r.status >= 500) ? await cache.match(backupKey) : null;
         res = backup
-          ? new Response(backup.body, { status: 200, headers: { ...rh, 'Cache-Control': 'public, max-age=60', 'X-Listings-Backup': '1' } })
+          ? new Response(backup.body, { status: 200, headers: { ...Object.fromEntries(backup.headers), 'Cache-Control': 'public, max-age=60', 'X-Listings-Backup': '1' } })
           : new Response(body, { status: r.status, headers: { ...rh, 'Cache-Control': 'no-store' } });
       }
     }
