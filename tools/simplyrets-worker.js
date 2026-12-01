@@ -103,8 +103,19 @@ export default {
       }
       const rh = { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300' };
       const total = r.headers.get('X-Total-Count'); if (total) rh['X-Total-Count'] = total;  // how many homes match (asked for with count=true)
-      res = new Response(body, { status: r.status, headers: rh });
-      if (r.ok) ctx.waitUntil(cache.put(cacheKey, res.clone()));
+      // Backup copy of each good answer, kept 24 hours, for when SimplyRETS says "too many requests" or is down
+      const backupKey = new Request(url.origin + '/__backup' + url.pathname + url.search, { method: 'GET' });
+      if (r.ok) {
+        res = new Response(body, { status: r.status, headers: rh });
+        ctx.waitUntil(cache.put(cacheKey, res.clone()));
+        ctx.waitUntil(cache.put(backupKey, new Response(body, { status: 200, headers: { ...rh, 'Cache-Control': 'public, max-age=86400' } })));
+      } else {
+        // Feed busy (429) or down (5xx): show the last good list instead of an error
+        const backup = (r.status === 429 || r.status >= 500) ? await cache.match(backupKey) : null;
+        res = backup
+          ? new Response(backup.body, { status: 200, headers: { ...rh, 'Cache-Control': 'public, max-age=60', 'X-Listings-Backup': '1' } })
+          : new Response(body, { status: r.status, headers: { ...rh, 'Cache-Control': 'no-store' } });
+      }
     }
     const out = new Response(res.body, res);
     Object.entries(headers).forEach(([k, v]) => out.headers.set(k, v));
