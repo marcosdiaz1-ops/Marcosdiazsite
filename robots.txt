@@ -1,6 +1,7 @@
 # Search engines and AI assistants are welcome to read this site.
 User-agent: *
 Allow: /
+Disallow: /ad-media/
 
 # AI search and assistant crawlers (listed by name so it's clear they're allowed)
 User-agent: OAI-SearchBot
@@ -15,6 +16,6 @@ User-agent: Google-Extended
 User-agent: Applebot-Extended
 User-agent: Bingbot
 Allow: /
+Disallow: /ad-media/
 
 Sitemap: https://605homesearch.com/sitemap.xml
-Disallow: /ad-media/
