@@ -17,3 +17,4 @@ User-agent: Bingbot
 Allow: /
 
 Sitemap: https://605homesearch.com/sitemap.xml
+Disallow: /ad-media/
