@@ -7,6 +7,7 @@ main = "../../tools/simplyrets-worker.js"
 account_id = "9b24fc1ae73bbd5205e77e3b07563b93"
 compatibility_date = "2025-09-01"
 workers_dev = true
+preview_urls = false
 keep_vars = true
 
 # keep the existing custom domain
