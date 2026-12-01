@@ -332,6 +332,10 @@
     const ES = document.documentElement.lang === 'es';
     const err = form.querySelector('.error');
     const btn = form.querySelector('button[type=submit]');
+    const only = new URLSearchParams(location.search).get('g');
+    if (only && form.querySelector(`[name=guide][value="${only}"]`)) {
+      form.querySelectorAll('[name=guide]').forEach(c => { c.checked = c.value === only; });
+    }
     const NAMES = ES ? { buyer: 'Guía para Compradores', seller: 'Guía para Vendedores', moving: 'Mudarse a Sioux Falls' }
                      : { buyer: "Buyer's Guide", seller: "Seller's Guide", moving: 'Moving to Sioux Falls' };
     form.addEventListener('submit', async (e) => {
