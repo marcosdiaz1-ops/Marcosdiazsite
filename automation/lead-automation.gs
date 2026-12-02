@@ -67,6 +67,8 @@ function doPost(e) {
     timeline: clean_(p['Timeline'], 60),
     language: /espa/i.test(p['Language'] || '') ? 'Español' : 'English',
     message: clean_(p['message'], 600),
+    page: clean_(p['Page'], 80),
+    estimate: clean_(p['Instant estimate'], 120),
   };
   // A name plus a phone or an email is enough (the "ask a question" box on listings allows either one)
   if (!lead.name || (!lead.phone && !validEmail_(lead.email))) return out_({ ok: false, error: 'missing fields' });
@@ -172,6 +174,8 @@ function autoReply_(lead) {
   const es = lead.language === 'Español';
   if (trackFor_(lead.looking, lead.timeline) === 'market') return marketWelcome_(lead, first, es);
   if (/^open house/i.test(lead.looking)) return openHouseThanks_(lead, first, es);
+  if (/\/lp\/(home-value|valor-de-casa)\//.test(lead.page || '')) return homeValueReply_(lead, first, es);
+  if (/\/lp\/(first-home|primera-casa)\//.test(lead.page || '')) return firstHomeReply_(lead, first, es);
   const subject = es ? 'Gracias por contactarme, ' + first + ' – Marcos Diaz' : 'Thanks for reaching out, ' + first + ' – Marcos Diaz';
   const lines = es ? [
     'Hola ' + first + ',',
@@ -191,6 +195,72 @@ function autoReply_(lead) {
   const html = '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#1a2237">' +
     lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div>';
   const text = lines.join('\n\n').replace(/<br>/g, '\n');
+  GmailApp.sendEmail(lead.email, subject, text, { htmlBody: html, name: OWNER_NAME, replyTo: OWNER_EMAIL });
+}
+
+// Ad landing page /lp/home-value/: email the address + instant estimate right away, full report to follow
+function homeValueReply_(lead, first, es) {
+  const m = String(lead.message || '').match(/Address:\s*([^\n]+)/);
+  const address = m ? m[1].trim() : '';
+  const est = String(lead.estimate || '');
+  const range = /^\$/.test(est) ? est.replace(/\s*\(.*$/, '').trim() : '';
+  const n = (est.match(/from (\d+) similar/) || [])[1];
+  const subject = es ? 'Su reporte del valor de su casa' + (address ? ': ' + address : '')
+                     : 'Your home value report' + (address ? ' for ' + address : '');
+  const lines = es ? [
+    'Hola ' + first + ',',
+    'Gracias por pedir el valor de su casa' + (address ? ' en <b>' + address + '</b>' : '') + '.',
+    range ? 'Su cálculo rápido: <b style="font-size:18px;color:#13213c">' + range + '</b>' + (n ? '<br><span style="color:#666">Basado en ' + n + ' casas parecidas en venta cerca de usted.</span>' : '') : '',
+    range ? 'Es solo un punto de partida, no un avalúo. Ahora preparo su reporte completo con ventas reales y recientes cerca de usted, y le contacto personalmente muy pronto.'
+          : 'Ahora preparo su reporte completo con ventas reales y recientes cerca de usted, y le contacto personalmente muy pronto.',
+    'Mientras tanto, aquí está mi guía gratis para vendedores: <a href="' + SITE + '/guides/files/Marcos-Diaz-Guia-para-Vendedores.pdf">Guía para Vendedores</a>',
+    '¿Preguntas? Llámeme o mándeme un texto al ' + PHONE + '.',
+    'Saludos,',
+    'Marcos Diaz<br>Broker Associate · REALTOR® · Keller Williams Realty Sioux Falls<br>' + PHONE + ' · ' + OWNER_EMAIL,
+  ] : [
+    'Hi ' + first + ',',
+    'Thanks for requesting your home value' + (address ? ' for <b>' + address + '</b>' : '') + '.',
+    range ? 'Your instant estimate: <b style="font-size:18px;color:#13213c">' + range + '</b>' + (n ? '<br><span style="color:#666">Based on ' + n + ' similar homes for sale near you.</span>' : '') : '',
+    range ? 'This is a quick starting point, not an appraisal. I\'m putting together your full report from real recent sales near you, and I\'ll reach out personally shortly.'
+          : 'I\'m putting together your full report from real recent sales near you, and I\'ll reach out personally shortly.',
+    'In the meantime, here\'s my free Seller Guide: <a href="' + SITE + '/guides/files/Marcos-Diaz-Sellers-Guide.pdf">Seller Guide (PDF)</a>',
+    'Questions? Call or text me at ' + PHONE + '.',
+    'Talk soon,',
+    'Marcos Diaz<br>Broker Associate · REALTOR® · Keller Williams Realty Sioux Falls<br>' + PHONE + ' · ' + OWNER_EMAIL + '<br>Se habla español',
+  ];
+  sendSimple_(lead, subject, lines.filter(function (l) { return l; }), es);
+}
+
+// Ad landing page /lp/first-home/: email the Buyer Guide + down payment help right away
+function firstHomeReply_(lead, first, es) {
+  const subject = es ? 'Su plan gratis para su primera casa, ' + first : 'Your free first-home plan, ' + first;
+  const lines = es ? [
+    'Hola ' + first + ',',
+    'Gracias por su interés en comprar su primera casa. Aquí tiene dos cosas para empezar:',
+    '<b>1. Mi guía gratis para compradores:</b> todos los pasos, de principio a fin. <a href="' + SITE + '/guides/files/Marcos-Diaz-Guia-para-Compradores.pdf">Guía para Compradores</a>',
+    '<b>2. Ayuda con el pago inicial:</b> vea si califica para Give Me Five y otros programas. <a href="' + SITE + '/es/califica-give-me-five/">Vea si califica</a>',
+    'Le contacto personalmente muy pronto para una llamada corta de 15 minutos. Si prefiere escoger la hora, <a href="' + BOOK_CALL + '">reserve aquí</a>.',
+    '¿Preguntas? Llámeme o mándeme un texto al ' + PHONE + '.',
+    'Saludos,',
+    'Marcos Diaz<br>Broker Associate · REALTOR® · Keller Williams Realty Sioux Falls<br>' + PHONE + ' · ' + OWNER_EMAIL,
+  ] : [
+    'Hi ' + first + ',',
+    'Thanks for your interest in buying your first home. Here are two things to get you started:',
+    '<b>1. My free Buyer Guide:</b> every step from first meeting to keys. <a href="' + SITE + '/guides/files/Marcos-Diaz-Buyers-Guide.pdf">Buyer Guide (PDF)</a>',
+    '<b>2. Down payment help:</b> see if you may qualify for Give Me Five and other programs. <a href="' + SITE + '/give-me-five/">Check if you qualify</a>',
+    'I\'ll reach out personally shortly to set up a quick 15-minute call. If you\'d rather pick a time, <a href="' + BOOK_CALL + '">book it here</a>.',
+    'Questions? Call or text me at ' + PHONE + '.',
+    'Talk soon,',
+    'Marcos Diaz<br>Broker Associate · REALTOR® · Keller Williams Realty Sioux Falls<br>' + PHONE + ' · ' + OWNER_EMAIL + '<br>Se habla español',
+  ];
+  sendSimple_(lead, subject, lines, es);
+}
+
+function sendSimple_(lead, subject, lines, es) {
+  const foot = '<p style="font-size:12px;color:#888">' + OFFICE_ADDRESS + '. ' + (es ? 'Cada oficina es de propiedad y operación independiente.' : 'Each office is independently owned and operated.') + '</p>';
+  const html = '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#1a2237">' +
+    lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + foot + '</div>';
+  const text = lines.join('\n\n').replace(/<br>/g, '\n').replace(/<a href="([^"]+)">([^<]+)<\/a>/g, '$2: $1').replace(/<[^>]+>/g, '');
   GmailApp.sendEmail(lead.email, subject, text, { htmlBody: html, name: OWNER_NAME, replyTo: OWNER_EMAIL });
 }
 
