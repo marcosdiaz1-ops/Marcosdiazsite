@@ -153,6 +153,9 @@
     const ALERTS_URL = 'https://script.google.com/macros/s/AKfycbxklqP-b5JNN1e2hsuwLXQvC0P6_4ZmJBORJLDojLWMwqWiUx5JFn0oiKDVXvu4c-6-/exec';
     const PRICES = {
       'Under $250k': ['', '250000'],
+      'Under $300k': ['', '300000'],
+      '$300k–$400k': ['300000', '400000'],
+      '$400k–$500k': ['400000', '500000'],
       '$250k–$350k': ['250000', '350000'],
       '$350k–$500k': ['350000', '500000'],
       '$500k+': ['500000', ''],
