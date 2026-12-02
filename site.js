@@ -1,5 +1,15 @@
 // Shared site behavior for 605homesearch.com (English + Spanish pages)
 // Visitor tracking (Google Analytics + Meta Pixel): IDs live in /analytics.js
+// Spam guard for lead forms: a signup is treated as a bot (not saved to the lead sheet, so no auto-emails go out)
+// when the hidden "botcheck" box is ticked, the form is sent within 3 seconds of the page opening,
+// or the email uses a throwaway inbox service. Real visitors still see the normal "you're signed up" message.
+var LEAD_T0 = Date.now();
+var THROWAWAY = /@(mailchuwee\.com|mailinator\.|guerrillamail\.|sharklasers\.com|grr\.la|yopmail\.|10minutemail\.|temp-?mail\.|tempmail\.|tempr\.email|dispostable\.com|trashmail\.|getnada\.com|maildrop\.cc|mohmal\.com|emailondeck\.com|fakeinbox\.com|throwawaymail\.com|mailnesia\.com|burnermail\.io|spamgourmet\.com|mintemail\.com|mailpoof\.com|emailfake\.com|tmpmail\.|moakt\.)/i;
+function looksLikeSpam(form, fd) {
+  if (fd.get('botcheck')) return true;
+  if (Date.now() - LEAD_T0 < 3000) return true;
+  return THROWAWAY.test(String(fd.get('email') || '').trim());
+}
 // Accessibility: "Skip to main content" link for keyboard and screen-reader users (EN + ES)
 (function () {
   function add() {
@@ -117,7 +127,7 @@
       form.dispatchEvent(new CustomEvent('wizard:submit', { detail: { fd } }));
       // Lead tracker + instant alert + auto-reply (Google Apps Script), sent alongside the email
       const sheetUrl = form.dataset.sheet;
-      if (sheetUrl) {
+      if (sheetUrl && !looksLikeSpam(form, fd)) {
         fetch(sheetUrl, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(fd), keepalive: true }).catch(() => {});
       }
       try {
@@ -399,7 +409,7 @@
       fd.set('Timeline', 'Guide download');
       fd.set('Language', ES ? 'Español' : 'English');
       fd.set('message', 'Downloaded free guide(s): ' + list);
-      if (form.dataset.sheet) {
+      if (form.dataset.sheet && !looksLikeSpam(form, fd)) {
         fetch(form.dataset.sheet, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(fd), keepalive: true }).catch(() => {});
       }
       const ctrl = new AbortController();
@@ -437,10 +447,12 @@
       fd.set('Timeline', form.dataset.timeline || 'Newsletter signup');
       fd.set('Language', ES ? 'Español' : 'English');
       fd.set('message', (form.dataset.looking || 'Signed up for the monthly Sioux Falls market update') + ' — from ' + location.pathname);
-      if (form.dataset.sheet) fetch(form.dataset.sheet, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(fd), keepalive: true }).catch(() => {});
-      const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 10000);
-      try { await fetch(form.action, { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd, signal: ctrl.signal }); } catch (_) {}
-      clearTimeout(timer);
+      if (!looksLikeSpam(form, fd)) {
+        if (form.dataset.sheet) fetch(form.dataset.sheet, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(fd), keepalive: true }).catch(() => {});
+        const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 10000);
+        try { await fetch(form.action, { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd, signal: ctrl.signal }); } catch (_) {}
+        clearTimeout(timer);
+      }
       const first = (fd.get('Name') || '').trim().split(' ')[0];
       form.classList.add('done');
       btn.textContent = btnText;
