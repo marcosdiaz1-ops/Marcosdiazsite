@@ -234,5 +234,24 @@
    "site": "pixabay",
    "title": "architect, man, jump, jumping, building, joy, planning, professional, employee, builder, worker, contractor, male, work,"
   }
+ },
+ "sioux-falls-news-week-of-nov-30-2026": {
+  "file": "images/blog-photos/posts/sioux-falls-news-week-of-nov-30-2026.jpg",
+  "query": "lakefront homes",
+  "author": "Canadian-Nature-Visions",
+  "license": "Pixabay License",
+  "license_url": "https://pixabay.com/service/license-summary/",
+  "source": "https://pixabay.com/photos/halifax-luxury-home-oceanside-6977818/",
+  "site": "pixabay",
+  "title": "halifax luxury home, oceanside, elegant, excessive",
+  "inline": {
+   "file": "images/blog-photos/posts/sioux-falls-news-week-of-nov-30-2026-2.jpg",
+   "author": "Majaranda",
+   "license": "Pixabay License",
+   "license_url": "https://pixabay.com/service/license-summary/",
+   "source": "https://pixabay.com/photos/house-lake-landscape-nature-water-4695802/",
+   "site": "pixabay",
+   "title": "house, lake, landscape, nature, water, heaven, holiday home, hut, quiet, blue, summer, lonliness, vacations, to travel, "
+  }
  }
 }
