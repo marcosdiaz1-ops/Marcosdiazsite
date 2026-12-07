@@ -45,7 +45,7 @@ def sub_name(s):
     n = L.nice_sub(s)
     n = re.sub(r'\s+\d+(st|nd|rd|th)$', '', n, flags=re.I)          # "High Pointe Estates 3rd" joins "High Pointe Estates"
     if re.fullmatch(r'original(\s+(town|city|plat))?', n, re.I): return ''
-    if not n or re.match(r'^(no|none)\b', n, re.I) or re.search(r'\btwp\b|township|\d+-\d+-\d+', n, re.I): return ''
+    if not n or re.match(r'^(no|none)\b', n, re.I) or re.search(r'\btwp\b|township|out\s*lot|^lots?\b|^tract\b|\d+-\d+-\d+', n, re.I): return ''
     if n.isupper() or n.islower() or sum(w.isupper() and len(w) > 3 for w in n.split()) >= 1:
         n = L.nice_case(n)
     return n
