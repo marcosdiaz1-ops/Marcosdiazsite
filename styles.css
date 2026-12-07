@@ -1254,3 +1254,19 @@ html[lang="es"] .blog-hero + .page-body .post-list > .post-card:first-child .pos
 .post-inline-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .post-inline-photo figcaption { font-size: .72rem; color: #8a857c; margin-top: 8px; }
 .post-inline-photo figcaption a { color: inherit; }
+
+/* Town pages: live "market right now" section (tools/build_town_market.py) */
+.tp-market { background: #fff; border-bottom: 1px solid var(--line); }
+.tp-mgrid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; margin-top: 40px; align-items: start; }
+.tp-mgrid .prose p { margin-bottom: 14px; }
+.tp-mgrid .btn { margin-right: 18px; margin-top: 8px; }
+.tp-mlink { color: var(--gold-ink); font-size: .95rem; white-space: nowrap; }
+.tp-msubs { background: var(--ivory); border: 1px solid var(--line); padding: 26px 28px; }
+.tp-msubs h3 { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; margin-bottom: 14px; color: var(--ink); }
+.tp-msubs ul { list-style: none; padding: 0; margin: 0; }
+.tp-msubs li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.tp-msubs li span { color: #6b665b; font-size: .9rem; white-space: nowrap; }
+@media (max-width: 900px) {
+  .tp-mgrid { grid-template-columns: 1fr; gap: 30px; }
+  .tp-mlink { display: inline-block; margin-top: 12px; white-space: normal; }
+}
