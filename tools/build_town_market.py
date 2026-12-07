@@ -39,7 +39,12 @@ def sub_name(s):
     s = re.sub(rf'^\s*{TOWN_WORDS}\s*-\s*', '', str(s or ''), flags=re.I)       # "TEA - HERITAGE", "HSBG- MYDLAND"
     s = re.sub(rf'\s*-\s*{TOWN_WORDS}\s*$', '', s, flags=re.I)                  # "PINNACLE ESTATES - Tea"
     s = re.sub(r'\bADD\b\.?', '', s, flags=re.I)
+    s = re.sub(rf'\s+(an\s+|a\s+)?(to|of|in)?\s*(the\s+)?(city\s+of\s+)?({TOWN_WORDS}|lincoln county|minnehaha county)\s*$', '', s, flags=re.I)
+    s = re.sub(r'\s+(to|of)\s*$', '', s, flags=re.I)
+    if re.fullmatch(rf'\s*(original\s+)?(town\s+of\s+|city\s+of\s+)?{TOWN_WORDS}(\s+original)?(\s+(town|city))?\s*', s, flags=re.I): return ''
     n = L.nice_sub(s)
+    n = re.sub(r'\s+\d+(st|nd|rd|th)$', '', n, flags=re.I)          # "High Pointe Estates 3rd" joins "High Pointe Estates"
+    if re.fullmatch(r'original(\s+(town|city|plat))?', n, re.I): return ''
     if not n or re.match(r'^(no|none)\b', n, re.I) or re.search(r'\btwp\b|township|\d+-\d+-\d+', n, re.I): return ''
     if n.isupper() or n.islower() or sum(w.isupper() and len(w) > 3 for w in n.split()) >= 1:
         n = L.nice_case(n)
