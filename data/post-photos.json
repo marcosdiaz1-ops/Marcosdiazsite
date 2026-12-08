@@ -253,5 +253,24 @@
    "site": "pixabay",
    "title": "house, lake, landscape, nature, water, heaven, holiday home, hut, quiet, blue, summer, lonliness, vacations, to travel, "
   }
+ },
+ "homeowners-insurance-south-dakota": {
+  "file": "images/blog-photos/posts/homeowners-insurance-south-dakota.jpg",
+  "query": "house roof hail",
+  "author": "fliingaard0",
+  "license": "Pixabay License",
+  "license_url": "https://pixabay.com/service/license-summary/",
+  "source": "https://pixabay.com/photos/hail-astrup-thunder-rain-storm-844337/",
+  "site": "pixabay",
+  "title": "hail, astrup, thunder, rain, storm, hail, hail, hail, hail, hail",
+  "inline": {
+   "file": "images/blog-photos/posts/homeowners-insurance-south-dakota-2.jpg",
+   "author": "H031175",
+   "license": "Pixabay License",
+   "license_url": "https://pixabay.com/service/license-summary/",
+   "source": "https://pixabay.com/photos/house-homeland-architecture-7313645/",
+   "site": "pixabay",
+   "title": "house, homeland, architecture, property, woodhouse, sweden house, scandinavia, norway, country house, house, house, hous"
+  }
  }
 }
