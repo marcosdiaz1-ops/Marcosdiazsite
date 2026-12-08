@@ -594,4 +594,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://605homesearch.com/blog/sioux-falls-news-week-of-nov-30-2026/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://605homesearch.com/es/blog/noticias-sioux-falls-semana-30-nov-2026/"/>
   </url>
+  <url>
+    <loc>https://605homesearch.com/blog/homeowners-insurance-south-dakota/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://605homesearch.com/blog/homeowners-insurance-south-dakota/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://605homesearch.com/es/blog/seguro-de-casa-dakota-del-sur/"/>
+  </url>
+  <url>
+    <loc>https://605homesearch.com/es/blog/seguro-de-casa-dakota-del-sur/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://605homesearch.com/blog/homeowners-insurance-south-dakota/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://605homesearch.com/es/blog/seguro-de-casa-dakota-del-sur/"/>
+  </url>
 </urlset>
