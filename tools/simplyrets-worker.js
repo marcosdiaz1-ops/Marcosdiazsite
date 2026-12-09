@@ -16,11 +16,61 @@ const UPSTREAM = 'https://api.simplyrets.com';
 const PRIVATE = ['privateRemarks', 'showingInstructions', 'showingContactName', 'showingContactPhone'];
 const ALLOWED_ORIGINS = ['https://605homesearch.com', 'https://www.605homesearch.com'];
 
+// Meta Conversions API: the website also reports leads to Meta from here (server side), so leads still count
+// when a browser blocks the Pixel. Needs one Cloudflare *Secret* on this Worker: META_CAPI_TOKEN
+// (Events Manager → your dataset → Settings → Conversions API → Generate access token).
+// Optional secret META_TEST_CODE: while set, events show only under Events Manager → Test events.
+// With no token set, /capi quietly does nothing. Email/phone/name are SHA-256 hashed before they leave here.
+const META_PIXEL_ID = '1122392776904091';
+const META_API = 'https://graph.facebook.com/v24.0/';
+const CAPI_EVENTS = ['Lead', 'Schedule', 'Contact'];
+
+async function sha256(s) {
+  if (!s) return undefined;
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function sendCapi(body, request, env) {
+  const clean = v => String(v || '').trim().toLowerCase();
+  const email = clean(body.em);
+  let phone = String(body.ph || '').replace(/\D/g, '');
+  if (phone.length === 10) phone = '1' + phone;
+  const names = clean(body.name).split(/\s+/).filter(Boolean);
+  const user_data = {
+    client_ip_address: request.headers.get('CF-Connecting-IP') || undefined,
+    client_user_agent: request.headers.get('User-Agent') || undefined,
+    fbp: body.fbp || undefined,
+    fbc: body.fbc || undefined,
+    em: /@/.test(email) ? [await sha256(email)] : undefined,
+    ph: phone.length >= 11 ? [await sha256(phone)] : undefined,
+    fn: names[0] ? [await sha256(names[0])] : undefined,
+    ln: names.length > 1 ? [await sha256(names[names.length - 1])] : undefined,
+    country: [await sha256('us')],
+  };
+  const payload = {
+    data: [{
+      event_name: body.event_name,
+      event_time: Math.floor(Date.now() / 1000),
+      event_id: String(body.event_id || '').slice(0, 64) || undefined,
+      event_source_url: String(body.url || '').slice(0, 500) || undefined,
+      action_source: 'website',
+      user_data,
+      custom_data: body.content_name ? { content_name: String(body.content_name).slice(0, 80) } : undefined,
+    }],
+  };
+  if (env.META_TEST_CODE) payload.test_event_code = env.META_TEST_CODE;
+  const res = await fetch(META_API + META_PIXEL_ID + '/events?access_token=' + encodeURIComponent(env.META_CAPI_TOKEN), {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
+  });
+  if (!res.ok) console.log('CAPI error', res.status, (await res.text()).slice(0, 300));
+}
+
 function cors(origin) {
   const ok = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
   return {
     'Access-Control-Allow-Origin': ok,
-    'Access-Control-Allow-Methods': 'GET, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Expose-Headers': 'X-Total-Count',
     'Vary': 'Origin',
@@ -32,10 +82,21 @@ export default {
     const origin = request.headers.get('Origin') || '';
     const headers = cors(origin);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
+    const url = new URL(request.url);
+
+    // Lead tracking for Meta (website → here → Meta). Only from the website, never blocks the visitor.
+    if (url.pathname === '/capi' && request.method === 'POST') {
+      if (!ALLOWED_ORIGINS.includes(origin)) return new Response('Forbidden', { status: 403, headers });
+      let body = {};
+      try { body = JSON.parse(await request.text()); } catch (_) {}
+      if (env.META_CAPI_TOKEN && CAPI_EVENTS.includes(body.event_name)) {
+        ctx.waitUntil(sendCapi(body, request, env).catch(e => console.log('CAPI failed', String(e))));
+      }
+      return new Response(null, { status: 204, headers });
+    }
+
     if (request.method !== 'GET') return new Response('Method not allowed', { status: 405, headers });
     if (origin && !ALLOWED_ORIGINS.includes(origin)) return new Response('Forbidden', { status: 403, headers });
-
-    const url = new URL(request.url);
 
     // This address is only for the website's search. Anyone (or Google) who opens it directly goes to the search page.
     if (url.pathname === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n', { headers: { 'Content-Type': 'text/plain' } });

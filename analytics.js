@@ -4,6 +4,8 @@
 //   GA_ID:    Google Analytics → Admin → Data streams → your site → "Measurement ID" (looks like G-AB12CD34EF)
 //   PIXEL_ID: Meta Events Manager → Data sources → your Pixel/dataset → "ID" (15–16 digits)
 //
+// Meta events are also sent server side through the Conversions API (see sendMeta below and tools/simplyrets-worker.js).
+//
 // Lead events sent to both tools:
 //   generate_lead / Lead       → contact form, home value form, guide download, market update signup,
 //                                listing alert signup, "ask about this home", ad landing pages
@@ -38,6 +40,31 @@
     window.fbq('track', 'PageView');
   }
 
+  // Meta Conversions API: each Meta event is also sent to Meta from the listings Worker (/capi) with the same
+  // event ID, so Meta counts it once even when the Pixel is blocked. The contact details from the form just sent
+  // go along and are hashed in the Worker before they reach Meta.
+  var CAPI_URL = 'https://listings.605homesearch.com/capi';
+  var contact = {};
+  document.addEventListener('submit', function (e) {
+    var f = e.target, get = function (sel) { var el = f.querySelector && f.querySelector(sel); return el ? String(el.value || '').trim() : ''; };
+    var em = get('input[type="email"]'), ph = get('input[type="tel"]'), nm = get('[name="Name"],[name="name"],[name="First name"],[name="first_name"]');
+    if (em || ph) contact = { em: em, ph: ph, name: nm };
+  }, true);
+  function cookie(n) { var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; }
+  function fbc() {
+    var c = cookie('_fbc'); if (c) return c;
+    var id = new URLSearchParams(location.search).get('fbclid');
+    return id ? 'fb.1.' + Date.now() + '.' + id : '';
+  }
+  function sendMeta(eventName, contentName) {
+    var id = eventName.toLowerCase() + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+    if (window.fbq) window.fbq('track', eventName, { content_name: contentName }, { eventID: id });
+    if (!PIXEL_ID) return;
+    var body = { event_name: eventName, event_id: id, content_name: contentName, url: location.href, fbp: cookie('_fbp'), fbc: fbc() };
+    if (eventName === 'Lead' || eventName === 'Schedule') { body.em = contact.em; body.ph = contact.ph; body.name = contact.name; }
+    try { fetch(CAPI_URL, { method: 'POST', body: JSON.stringify(body), keepalive: true, mode: 'cors', headers: { 'Content-Type': 'text/plain' } }).catch(function () {}); } catch (_) {}
+  }
+
   // One gtag() for the whole site: sends to Google, and copies lead events to Meta
   var last = {};
   window.gtag = function () {
@@ -46,7 +73,7 @@
       var key = a[1] + '|' + ((a[2] && a[2].method) || '');
       if (last[key] && Date.now() - last[key] < 3000) return; // ignore double fires
       last[key] = Date.now();
-      if (META[a[1]] && window.fbq) window.fbq('track', META[a[1]], { content_name: (a[2] && a[2].method) || a[1] });
+      if (META[a[1]]) sendMeta(META[a[1]], (a[2] && a[2].method) || a[1]);
     }
     if (GA_ID) ga.apply(null, a);
   };
