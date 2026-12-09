@@ -50,6 +50,10 @@
         <p class="eyebrow light">Free home list</p>
         <h1>Sioux Falls area homes under $300K. Get the free list.</h1>
         <p class="hv-sub">Good homes can go fast. Tell me what you want and I&rsquo;ll send you the homes that match as soon as they hit the market, plus a heads-up on homes coming soon.</p>
+        <div class="lp-gm5" id="gm5Note" hidden style="background:rgba(192,138,91,.16);border-left:4px solid #C08A5B;border-radius:8px;padding:12px 14px;margin:0 0 16px">
+          <p style="margin:0"><strong>Plus: 5% down payment help.</strong> South Dakota&rsquo;s new Give Me Five program may give first-time buyers a down payment loan equal to 5% of the mortgage, forgiven after 5 years.* I&rsquo;ll help you see if you qualify.</p>
+          <p class="fine" style="margin:6px 0 0;opacity:.85">*SD Housing program. Must qualify; income and price limits apply.</p>
+        </div>
         <ul class="hv-points"><li>New homes for sale, picked for you</li><li>Price drops and homes coming soon</li><li>Help setting up showings any day</li><li>Free, and you can stop anytime</li></ul>
         <ul class="lp-trust"><li>5.0 on Google</li><li>Keller Williams Realty Sioux Falls</li><li>English &amp; Español</li></ul>
         <p class="hv-lang"><a href="/es/lp/casas-nuevas/" lang="es">Ver en español</a></p>
@@ -116,11 +120,15 @@
   </div>
 </footer>
 <script>
+// Visitors from the Give Me Five ad (utm_content=...givemefive) see the 5% down payment note
+var gm5 = /givemefive/i.test(new URLSearchParams(location.search).get('utm_content') || '');
+if (gm5) document.getElementById('gm5Note').hidden = false;
 // Put the extra answers into the lead sheet's Notes column (the sheet only has Looking to / Timeline / Notes)
 document.getElementById('leadForm').addEventListener('wizard:submit', function (e) {
   var fd = e.detail.fd, bits = ['Ad page ' + fd.get('Page')];
   ['Area', 'Price range', 'Pre-approved', 'Address'].forEach(function (k) { if (fd.get(k)) bits.push(k + ': ' + fd.get(k)); });
   var c = new URLSearchParams(location.search).get('utm_campaign'); if (c) bits.push('Campaign: ' + c.slice(0, 40));
+  if (gm5) bits.push('Came from Give Me Five ad: ask about 5% down payment help');
   fd.set('message', bits.join(' · '));
   if (!fd.get('Timeline') && fd.get('Price range')) fd.set('Timeline', 'Price: ' + fd.get('Price range'));
 });
