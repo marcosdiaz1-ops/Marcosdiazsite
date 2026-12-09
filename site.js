@@ -485,3 +485,59 @@ function looksLikeSpam(form, fd) {
   })();
 
 })();
+
+// Language switch (EN <-> ES): a clear "Español" / "English" button in the header on every page,
+// including phones (outside the menu), plus a one-time offer to switch for visitors whose
+// phone or browser is set to the other language. Remembers the visitor's choice.
+(function () {
+  function run() {
+    var ES = (document.documentElement.lang || 'en').toLowerCase().indexOf('es') === 0;
+    var other = ES ? 'en' : 'es';
+    var href = '';
+    var old = document.querySelector('.links .lang');
+    if (old) href = old.getAttribute('href');
+    if (!href) { var alt = document.querySelector('link[rel="alternate"][hreflang="' + other + '"]'); if (alt) href = alt.getAttribute('href'); }
+    if (!href) { var lp = document.querySelector('.hv-lang a'); if (lp) href = lp.getAttribute('href'); }
+    if (!href) return;
+    try { var u = new URL(href, location.href); if (u.origin === location.origin || /605homesearch\.com$/.test(u.hostname)) href = u.pathname + location.search + location.hash; } catch (e) {}
+    var label = ES ? 'English' : 'Español';
+    function remember(l) { try { localStorage.setItem('md-lang', l); } catch (e) {} }
+
+    var globe = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5"/></svg>';
+    var pill = document.createElement('a');
+    pill.className = 'lang-pill';
+    pill.href = href;
+    pill.lang = other; pill.hreflang = other;
+    pill.innerHTML = globe + '<span>' + label + '</span>';
+    pill.setAttribute('aria-label', ES ? 'View this page in English' : 'Ver esta página en español');
+    pill.addEventListener('click', function () { remember(other); });
+    var nav = document.querySelector('#header .nav') || document.querySelector('.lp-header .wrap');
+    if (nav) {
+      var call = nav.querySelector('.lp-call');
+      if (call) nav.insertBefore(pill, call); else nav.appendChild(pill);
+      document.body.classList.add('has-lang-pill');
+    }
+
+    // Offer to switch if the visitor's saved choice or device language is the other language
+    var saved = ''; try { saved = localStorage.getItem('md-lang') || ''; } catch (e) {}
+    var device = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase().slice(0, 2);
+    var wants = saved || device;
+    var dismissed = false; try { dismissed = !!sessionStorage.getItem('md-lang-dismissed'); } catch (e) {}
+    if (wants !== other || dismissed) return;
+    var bar = document.createElement('div');
+    bar.className = 'lang-offer';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', ES ? 'Language' : 'Idioma');
+    bar.lang = other;
+    bar.innerHTML = '<span>' + (ES ? 'Prefer English?' : '¿Prefiere español?') + '</span>' +
+      '<a class="lang-offer-go" href="' + href + '">' + (ES ? 'View in English' : 'Ver en español') + '</a>' +
+      '<button type="button" class="lang-offer-x" aria-label="' + (ES ? 'Close' : 'Cerrar') + '">&times;</button>';
+    bar.querySelector('.lang-offer-go').addEventListener('click', function () { remember(other); });
+    bar.querySelector('.lang-offer-x').addEventListener('click', function () {
+      bar.remove(); remember(ES ? 'es' : 'en');
+      try { sessionStorage.setItem('md-lang-dismissed', '1'); } catch (e) {}
+    });
+    document.body.appendChild(bar);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();

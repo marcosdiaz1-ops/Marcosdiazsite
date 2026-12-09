@@ -1270,3 +1270,22 @@ html[lang="es"] .blog-hero + .page-body .post-list > .post-card:first-child .pos
   .tp-mgrid { grid-template-columns: 1fr; gap: 30px; }
   .tp-mlink { display: inline-block; margin-top: 12px; white-space: normal; }
 }
+
+/* Language switch button (Español / English) and the one-time switch offer */
+.lang-pill { display: inline-flex; align-items: center; gap: 7px; margin-left: 28px; padding: 7px 14px; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; color: #fff; text-decoration: none; font-size: .78rem; letter-spacing: .08em; white-space: nowrap; transition: color .3s, border-color .3s; }
+.lang-pill:hover { border-color: var(--gold-soft); color: var(--gold-soft); }
+.scrolled .lang-pill, .menu-open .lang-pill { color: var(--ink); border-color: var(--gold); }
+.has-lang-pill .links .lang { display: none; }
+.lp-header .lang-pill { margin-left: auto; padding: 8px 14px; font-size: .9rem; letter-spacing: 0; }
+.lang-offer { position: fixed; left: 50%; top: 92px; transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 12px; width: min(560px, 94%); padding: 12px 12px 12px 18px; background: var(--navy, #13203b); color: #fff; border: 1px solid var(--gold); border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.25); font-size: .95rem; }
+.lang-offer span { flex: 1; }
+.lang-offer-go { background: var(--gold); color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 6px; white-space: nowrap; font-size: .9rem; }
+.lang-offer-x { background: none; border: 0; color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; padding: 0 4px; }
+@media (max-width: 960px) {
+  .nav .brand { order: 0; }
+  .nav .lang-pill { order: 1; margin-left: auto; margin-right: 14px; padding: 5px 10px; font-size: .74rem; letter-spacing: .02em; gap: 5px; }
+  .nav .brand-text small { letter-spacing: .22em; }
+  .nav .menu-btn { order: 2; }
+  .nav .links { order: 3; }
+}
+@media (max-width: 420px) { .lp-header .brand-text { font-size: .8rem; letter-spacing: .18em; } .lang-offer { font-size: .88rem; } }
