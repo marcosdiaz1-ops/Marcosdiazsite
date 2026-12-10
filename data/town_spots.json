@@ -465,5 +465,37 @@
    "Summer town celebration in July, plus a Christmas parade in December.",
    "Fiesta del pueblo en julio y desfile de Navidad en diciembre."
   ]
+ ],
+ "dell-rapids": [
+  [
+   "out",
+   "City Park & the Big Sioux River",
+   "Riverside park and campground, linked to Main Street by the old bridge over the Big Sioux.",
+   "Parque y campamento junto al río, unido a Main Street por el puente viejo sobre el Big Sioux."
+  ],
+  [
+   "out",
+   "Prentis Park",
+   "Ball diamond, disc golf course and the city swimming pool.",
+   "Campo de béisbol, disc golf y la alberca de la ciudad."
+  ],
+  [
+   "life",
+   "Historic Main Street",
+   "Downtown buildings made of local pink quartzite, part of a National Register historic district.",
+   "Edificios del centro hechos de cuarcita rosa local, parte de un distrito histórico nacional."
+  ],
+  [
+   "life",
+   "Dells Theatre",
+   "Downtown movie theater in an art deco building from 1938.",
+   "Cine del centro en un edificio art deco de 1938."
+  ],
+  [
+   "life",
+   "Quarry Days",
+   "The town festival each June, with a parade, golf tournament and street dance.",
+   "La fiesta del pueblo cada junio, con desfile, torneo de golf y baile en la calle."
+  ]
  ]
 }

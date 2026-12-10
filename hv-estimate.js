@@ -13,7 +13,7 @@
   var GEO = 'https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates';
   // Town centers, used if the map lookup can't find the exact address
   var TOWNS = { 'sioux falls': [43.5446, -96.7311], tea: [43.4464, -96.8359], harrisburg: [43.4314, -96.6975], brandon: [43.5947, -96.5717],
-    hartford: [43.6233, -96.9428], crooks: [43.6647, -96.8112], lennox: [43.3542, -96.8928], canton: [43.3008, -96.5928], garretson: [43.7172, -96.5028],
+    hartford: [43.6233, -96.9428], crooks: [43.6647, -96.8112], lennox: [43.3542, -96.8928], canton: [43.3008, -96.5928], garretson: [43.7172, -96.5028], 'dell-rapids': [43.8244, -96.7144],
     worthing: [43.3300, -96.7670], 'dell rapids': [43.8261, -96.7128], baltic: [43.7611, -96.7406], renner: [43.6280, -96.7240] };
 
   // ---------- the new step ----------

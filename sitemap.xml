@@ -206,6 +206,13 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://605homesearch.com/es/areas/garretson.html"/>
   </url>
   <url>
+    <loc>https://605homesearch.com/areas/dell-rapids.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://605homesearch.com/areas/dell-rapids.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://605homesearch.com/es/areas/dell-rapids.html"/>
+  </url>
+  <url>
     <loc>https://605homesearch.com/areas/hartford.html</loc>
     <lastmod>2026-11-05</lastmod>
     <priority>0.8</priority>
@@ -379,6 +386,13 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://605homesearch.com/areas/garretson.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://605homesearch.com/es/areas/garretson.html"/>
+  </url>
+  <url>
+    <loc>https://605homesearch.com/es/areas/dell-rapids.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://605homesearch.com/areas/dell-rapids.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://605homesearch.com/es/areas/dell-rapids.html"/>
   </url>
   <url>
     <loc>https://605homesearch.com/es/areas/hartford.html</loc>

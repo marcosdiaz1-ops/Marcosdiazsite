@@ -70,11 +70,11 @@ money = lambda n: '${:,.0f}'.format(n) if n else ''
 # Towns with an area page on the site: feed city name -> (page slug, area page slug)
 TOWNS = {
     'Sioux Falls': ('sioux-falls-sd', 'sioux-falls'), 'Tea': ('tea-sd', 'tea'), 'Harrisburg': ('harrisburg-sd', 'harrisburg'),
-    'Brandon': ('brandon-sd', 'brandon'), 'Garretson': ('garretson-sd', 'garretson'), 'Hartford': ('hartford-sd', 'hartford'),
+    'Brandon': ('brandon-sd', 'brandon'), 'Dell Rapids': ('dell-rapids-sd', 'dell-rapids'), 'Garretson': ('garretson-sd', 'garretson'), 'Hartford': ('hartford-sd', 'hartford'),
     'Crooks': ('crooks-sd', 'crooks'), 'Lennox': ('lennox-sd', 'lennox'), 'Canton': ('canton-sd', 'canton'),
 }
 AREA_TO_TOWN = {'sioux-falls': 'sioux-falls-sd', 'southwest-sioux-falls': 'sioux-falls-sd', 'southeast-sioux-falls': 'sioux-falls-sd',
-                'tea': 'tea-sd', 'harrisburg': 'harrisburg-sd', 'brandon': 'brandon-sd', 'garretson': 'garretson-sd',
+                'tea': 'tea-sd', 'harrisburg': 'harrisburg-sd', 'brandon': 'brandon-sd', 'dell-rapids': 'dell-rapids-sd', 'garretson': 'garretson-sd',
                 'hartford': 'hartford-sd', 'crooks': 'crooks-sd', 'lennox': 'lennox-sd', 'canton': 'canton-sd'}
 
 SUFFIX = {'rd': 'road', 'dr': 'drive', 'st': 'street', 'ave': 'avenue', 'av': 'avenue', 'ln': 'lane', 'ct': 'court', 'cir': 'circle',

@@ -17,6 +17,7 @@ TOWNS = {
  'tea':                   ('Tea',         'Tea',         'Tea Area',       (43.430, -96.865, 43.475, -96.800)),
  'harrisburg':            ('Harrisburg',  'Harrisburg',  'Harrisburg',     (43.410, -96.730, 43.455, -96.665)),
  'brandon':               ('Brandon',     'Brandon',     'Brandon Valley', (43.575, -96.610, 43.615, -96.540)),
+ 'dell-rapids':           ('Dell Rapids', 'Dell Rapids', 'Dell Rapids',    (43.810, -96.740, 43.842, -96.690)),
  'garretson':             ('Garretson',   'Garretson',   'Garretson',      (43.705, -96.520, 43.730, -96.485)),
  'hartford':              ('Hartford',    'Hartford',    'West Central',   (43.610, -96.965, 43.637, -96.920)),
  'crooks':                ('Crooks',      'Crooks',      'Tri-Valley',     (43.652, -96.830, 43.677, -96.792)),
@@ -24,8 +25,8 @@ TOWNS = {
  'canton':                ('Canton',      'Canton',      'Canton',         (43.287, -96.615, 43.315, -96.570)),
 }
 # Shown in the "Explore other towns" strip (SW/SE Sioux Falls pages still exist but aren't listed here)
-STRIP = ['sioux-falls', 'tea', 'harrisburg', 'brandon', 'garretson', 'hartford', 'crooks', 'lennox', 'canton']
-NAMES = {'sioux-falls': 'Sioux Falls', 'tea': 'Tea', 'harrisburg': 'Harrisburg', 'brandon': 'Brandon', 'garretson': 'Garretson',
+STRIP = ['sioux-falls', 'tea', 'harrisburg', 'brandon', 'dell-rapids', 'garretson', 'hartford', 'crooks', 'lennox', 'canton']
+NAMES = {'sioux-falls': 'Sioux Falls', 'tea': 'Tea', 'harrisburg': 'Harrisburg', 'brandon': 'Brandon', 'dell-rapids': 'Dell Rapids', 'garretson': 'Garretson',
          'hartford': 'Hartford', 'crooks': 'Crooks', 'lennox': 'Lennox', 'canton': 'Canton',
          'southwest-sioux-falls': 'Southwest Sioux Falls', 'southeast-sioux-falls': 'Southeast Sioux Falls'}
 NAMES_ES = dict(NAMES, **{'southwest-sioux-falls': 'Suroeste de Sioux Falls', 'southeast-sioux-falls': 'Sureste de Sioux Falls'})
@@ -37,6 +38,7 @@ CENSUS = {
  'Tea':         dict(pop=6786, age=30.6, inc=120139, val=351100, own=79.7, hh=2171, rent=1220, yr=2004, ba=47.1),
  'Harrisburg':  dict(pop=8519, age=31.1, inc=108724, val=312200, own=78.4, hh=3008, rent=1362, yr=2008, ba=43.8),
  'Brandon':     dict(pop=10996, age=36.7, inc=110806, val=336600, own=80.1, hh=4072, rent=976, yr=2001, ba=41.9),
+ 'Dell Rapids': dict(pop=3905, age=39.3, inc=100170, val=301700, own=82.3, hh=1551, rent=None, yr=None, ba=38.9),
  'Garretson':   dict(pop=1176, age=48.5, inc=59741, val=203800, own=62.7, hh=568, rent=697, yr=1973, ba=28.2),
  'Hartford':    dict(pop=3478, age=39.5, inc=99893, val=257700, own=76.8, hh=1373, rent=938, yr=1997, ba=34.3),
  'Crooks':      dict(pop=1268, age=43.6, inc=98984, val=295400, own=83.2, hh=501, rent=1135, yr=1991, ba=36.5),
@@ -52,6 +54,7 @@ PHOTOS = {
  'tea': ('/images/towns/tea.jpg', '', '', ''),  # Marcos's own photo
  'harrisburg': ('/images/towns/harrisburg.jpg', '', '', ''),  # Marcos's own photo
  'brandon': ('/images/towns/brandon.jpg', '', '', ''),  # Marcos's own photo
+ 'dell-rapids': ('/images/towns/dell-rapids.jpg', '', '', ''),  # Marcos's own photo
  'garretson': ('/images/towns/garretson.jpg', '', '', ''),  # Marcos's own photo
  'hartford': ('/images/towns/hartford.jpg', '', '', ''),  # Marcos's own photo
  'crooks': ('/images/towns/crooks.jpg', '', '', ''),  # Marcos's own photo
@@ -115,10 +118,10 @@ def stats(es, d):
         (money(d['val']), T(es, 'Median home value', 'Valor medio de las casas')),
         (f"{d['own']:g}%", T(es, 'Own their home', 'Son dueños de su casa')),
         (num(d['hh']), T(es, 'Households', 'Hogares')),
-        (money(d['rent']) + T(es, '/mo', '/mes'), T(es, 'Median rent', 'Renta media')),
-        (str(d['yr']), T(es, 'Typical year built', 'Año típico de construcción')),
+        (money(d['rent']) + T(es, '/mo', '/mes') if d.get('rent') else None, T(es, 'Median rent', 'Renta media')),
+        (str(d['yr']) if d.get('yr') else None, T(es, 'Typical year built', 'Año típico de construcción')),
     ]
-    return ''.join(f'<div class="tp-stat"><b>{v}</b><span>{l}</span></div>' for v, l in items)
+    return ''.join(f'<div class="tp-stat"><b>{v}</b><span>{l}</span></div>' for v, l in items if v is not None)
 
 def schools_html(es, district):
     lists = [[], [], []]

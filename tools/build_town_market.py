@@ -34,7 +34,7 @@ def days_listed(h):
     try: return max(0, (TODAY - datetime.date.fromisoformat(ld)).days)
     except ValueError: return (h.get('mls') or {}).get('daysOnMarket')
 
-TOWN_WORDS = r'(tea|hsbg|harrisburg|brandon|sioux falls|sf|crooks|hartford|lennox|canton|garretson)'
+TOWN_WORDS = r'(tea|hsbg|harrisburg|brandon|sioux falls|sf|crooks|hartford|lennox|canton|garretson|dell rapids)'
 def sub_name(s):
     s = re.sub(rf'^\s*{TOWN_WORDS}\s*-\s*', '', str(s or ''), flags=re.I)       # "TEA - HERITAGE", "HSBG- MYDLAND"
     s = re.sub(rf'\s*-\s*{TOWN_WORDS}\s*$', '', s, flags=re.I)                  # "PINNACLE ESTATES - Tea"
