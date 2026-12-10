@@ -81,6 +81,7 @@ jobs:
           pip install --quiet pillow
           python3 tools/build_blog_photos.py
           python3 tools/build_social_images.py
+          python3 tools/build_home_blog.py
           rm -f data/_post-photos.json
       - name: Build the blog RSS feeds (new posts get shared to Facebook from these)
         continue-on-error: true
