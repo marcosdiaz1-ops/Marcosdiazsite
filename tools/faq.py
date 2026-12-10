@@ -4,7 +4,7 @@ FAQ = [
  ("Do you work with Spanish-speaking buyers and sellers?",
   "Yes. I'm bilingual and can guide you through the whole process in English or Spanish, from the first call to closing day.",
   "¿Trabaja con compradores y vendedores que hablan español?",
-  "Sí. Soy bilingüe y le puedo guiar en todo el proceso en español o en inglés, desde la primera llamada hasta el día del cierre."),
+  "Sí. Hablo español y le explico cada paso con palabras sencillas, desde la primera llamada hasta el día del cierre."),
  ("How much do I need for a down payment in Sioux Falls?",
   "Less than many people think. Some loans need 3% to 3.5% down, VA loans can be $0 down for eligible veterans, and South Dakota Housing has programs that help first-time buyers with the down payment. A lender can tell you exactly what you qualify for.",
   "¿Cuánto necesito para el pago inicial en Sioux Falls?",

@@ -218,7 +218,7 @@ PAGES = [
             last_q='¿A dónde le envío su plan gratis?', button='Recibir mi plan gratis',
             subject='New first-time buyer lead (ad page, ESPAÑOL)', hidden={'Looking to': 'Buy: first home'},
             thanks='Voy a revisar sus respuestas y le contacto personalmente, casi siempre en un día hábil, con sus próximos pasos.',
-            how=[('Conteste 3 preguntas', 'Toma menos de un minuto.'), ('Hablamos un rato', 'Conozco lo que busca y lo que puede pagar.'),
+            how=[('Conteste 3 preguntas', 'Toma menos de un minuto.'), ('Hablamos un rato', 'Aprendo qué busca y cuánto puede pagar.'),
                  ('Recibe su plan', 'Ayuda para el pago inicial, un prestamista y casas para usted. Todo gratis.')]),
     }),
     ('home-value', 'valor-de-casa', {

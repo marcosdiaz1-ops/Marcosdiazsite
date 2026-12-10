@@ -17,7 +17,7 @@
     ['¿Cuánto necesito para el pago inicial?', 'Menos de lo que mucha gente cree. Algunos préstamos piden de 3% a 3.5%, los préstamos VA pueden ser con $0 para veteranos que califiquen, y hay programas de ayuda como Give Me Five. Vea /es/ayuda-pago-inicial/ y un prestamista le confirma para qué califica.'],
     ['¿Cuánto vale mi casa?', 'Puede ver un cálculo al instante en /es/valor-de-casa/. Marcos también le prepara un reporte gratis con ventas reales y recientes cerca de usted.'],
     ['Quiero ver una casa', 'Busque casas en /es/buscar-casas/ y toque "Pedir una visita" en la casa que le guste. O mándele un texto a Marcos al 605-838-9140.'],
-    ['¿Habla español?', 'Sí. Marcos es bilingüe y le ayuda en todo el proceso en español o en inglés, desde la primera llamada hasta el cierre.']
+    ['¿Habla español?', 'Sí. Marcos habla español y le explica cada paso con palabras sencillas, desde la primera llamada hasta el cierre.']
   ] : [
     ['How much do I need down?', 'Less than many people think. Some loans need 3% to 3.5% down, VA loans can be $0 down for eligible veterans, and programs like Give Me Five help first-time buyers. See /down-payment-assistance/ and a lender can confirm what you qualify for.'],
     ["What's my home worth?", 'You can get an instant estimate at /home-value/. Marcos can also put together a free report based on real recent sales near you.'],

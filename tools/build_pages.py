@@ -561,7 +561,7 @@ for slug, name in AREAS:
         <h2>Escuelas</h2>
         <p>{e['schools']}</p>
         <h2>¿Piensa comprar o vender en {en_name}?</h2>
-        <p>Le ayudo a entender los precios actuales, qué se está vendiendo y qué vecindarios se ajustan a sus metas. Si la casa ideal no está a la venta, también puedo buscar fuera del mercado. Le atiendo en español de principio a fin.</p>
+        <p>Le ayudo a entender los precios actuales, qué se está vendiendo y qué vecindarios se ajustan a sus metas. Si la casa ideal no está a la venta, también puedo buscar fuera del mercado. Hablo español, así que con gusto le ayudo en español.</p>
         <h3 class="sub" style="margin-top:40px">Explore otras áreas</h3>
         <div class="other-areas">
 {others}

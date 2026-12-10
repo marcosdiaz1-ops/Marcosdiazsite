@@ -80,7 +80,7 @@ def build(es):
             f'<link rel="alternate" hreflang="x-default" href="{SITE}/guides/">\n')
     page(path, T(es, "Free Sioux Falls Home Buyer's, Seller's & Moving Guides | Marcos Diaz", 'Guías gratis para comprar, vender y mudarse a Sioux Falls | Marcos Diaz'),
          T(es, "Download free guides for buying a home, selling a home, and moving to Sioux Falls, SD. In English and Spanish, from bilingual real estate agent Marcos Diaz.",
-              'Descargue guías gratis para comprar casa, vender casa y mudarse a Sioux Falls, SD. En español e inglés, de Marcos Diaz, agente bilingüe.'),
+              'Descargue guías gratis para comprar casa, vender casa y mudarse a Sioux Falls, SD. En español e inglés, de Marcos Diaz, agente que habla español.'),
          body, lang='es' if es else 'en', canonical=f'{SITE}/{path[:-10]}',
          alt_es=None if es else other, alt_en=other if es else None, head_extra=alts, news=False)
 
