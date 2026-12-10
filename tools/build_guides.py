@@ -69,7 +69,7 @@ def build(key, lang):
     <div>
       <p class="eyebrow">{'¿Listo para el siguiente paso?' if es else 'Ready for the next step?'}</p>
       <h2>{'Hablemos.' if es else "Let's talk."}</h2>
-      <p>{'Soy Marcos Diaz, agente de bienes raíces que habla español, con Keller Williams Realty Sioux Falls. Le ayudo a comprar o vender con confianza, en inglés o en español.' if es else "I'm Marcos Diaz, a bilingual Broker Associate with Keller Williams Realty Sioux Falls. I help buyers and sellers move with confidence, in English or Spanish."}</p>
+      <p>{'Soy Marcos Diaz, agente de bienes raíces que habla español, con Keller Williams Realty Sioux Falls. Le ayudo a comprar o vender con confianza, en inglés o en español.' if es else "I'm Marcos Diaz, a Broker Associate with Keller Williams Realty Sioux Falls. I help buyers and sellers move with confidence, in English or Spanish."}</p>
       <div class="contact">
         <b>{'Llame o envíe texto' if es else 'Call or text'}:</b> 605-838-9140<br>
         <b>Email:</b> marcosdiaz1@kw.com<br>

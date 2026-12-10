@@ -422,7 +422,7 @@ def home_page(h, same_town, updated, es, links):
                  f'Casas nuevas en {e(town)} cerca de {money(lp)}' + (f' con {bd} recámaras o más' if bd else '') + ', apenas salgan a la venta. Es gratis y puede parar cuando quiera.')
     alert_html = alert_box(es, town, int(round(lp * 0.8, -4)), int(round(lp * 1.2, -4)), bd or '', 'condominium' if condo else 'residential', h['mlsId'], lead)
     crumbs = (f'<a href="{T(es, "/", "/es/")}">{T(es, "Home", "Inicio")}</a> / <a href="{T(es, "/homes-for-sale/", "/es/casas-en-venta/")}">{T(es, "Homes for sale", "Casas en venta")}</a> / <a href="{tlink}">{e(town)}</a>')
-    about_me = T(es, "I'm Marcos Diaz, a Broker Associate with Keller Williams Realty Sioux Falls. I can tell you what's around it, what similar homes sold for, and whether it's priced right. I'm bilingual, so we can talk in English or Spanish.",
+    about_me = T(es, "I'm Marcos Diaz, a Broker Associate with Keller Williams Realty Sioux Falls. I can tell you what's around it, what similar homes sold for, and whether it's priced right. I speak Spanish too, so se habla español.",
                      'Soy Marcos Diaz, Broker Associate con Keller Williams Realty Sioux Falls. Le puedo decir qué hay cerca, en cuánto se vendieron casas parecidas y si el precio es justo. Hablo español e inglés.')
     body = f'''  <section class="lp-hero"><div class="lp-wrap">
     <p class="lp-crumbs">{crumbs}</p>

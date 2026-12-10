@@ -2,7 +2,7 @@
 import json, html, re
 FAQ = [
  ("Do you work with Spanish-speaking buyers and sellers?",
-  "Yes. I'm bilingual and can guide you through the whole process in English or Spanish, from the first call to closing day.",
+  "Yes. I speak Spanish and will explain every step in plain words, from the first call to closing day.",
   "¿Trabaja con compradores y vendedores que hablan español?",
   "Sí. Hablo español y le explico cada paso con palabras sencillas, desde la primera llamada hasta el día del cierre."),
  ("How much do I need for a down payment in Sioux Falls?",

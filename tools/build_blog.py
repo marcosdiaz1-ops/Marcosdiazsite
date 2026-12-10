@@ -27,7 +27,7 @@ def side(es, p):
     return f'''        <aside class="side-card">
           <p class="eyebrow">Ready to talk?</p>
           <h3>Work with Marcos</h3>
-          <p class="muted" style="font-size:.95rem">Bilingual Broker Associate with Keller Williams Realty Sioux Falls, helping buyers and sellers move with confidence.</p>
+          <p class="muted" style="font-size:.95rem">Broker Associate with Keller Williams Realty Sioux Falls, helping buyers and sellers move with confidence.</p>
           <a href="{BOOK}" target="_blank" rel="noopener" class="btn btn-gold">Book a 15-Min Call</a>
           <a href="{SEARCH}" class="btn btn-navy">Search Homes</a>
           <a href="{hv}" class="btn btn-navy">What's My Home Worth?</a>

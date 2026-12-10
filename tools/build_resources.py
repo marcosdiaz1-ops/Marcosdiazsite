@@ -86,7 +86,7 @@ ITIN = dict(en_path='itin-mortgage-sioux-falls/', es_path='es/prestamo-itin-siou
  ),
  en=dict(
   title='ITIN Mortgage in Sioux Falls: Buying a Home Without a Social Security Number | Marcos Diaz',
-  desc='Can you buy a home in Sioux Falls with an ITIN? Yes. Requirements, documents, down payment and local lenders, explained by bilingual real estate agent Marcos Diaz.',
+  desc='Can you buy a home in Sioux Falls with an ITIN? Yes. Requirements, documents, down payment and local lenders, explained by Marcos Diaz, a real estate agent who speaks Spanish.',
   crumb='ITIN Mortgage', h1='Buying a Home in Sioux Falls with an ITIN',
   lead='Yes, you can buy a home without a Social Security number. Here is how an ITIN mortgage works, step by step.',
   intro='<p>An <b>ITIN</b> (Individual Taxpayer Identification Number) is issued by the IRS to people who pay taxes but don\'t have a Social Security number. Some banks offer mortgages to ITIN holders. These are not government loans (FHA, VA or USDA): each bank sets its own rules, rates and requirements.</p><p>In the Sioux Falls area, at least one local bank, <b>Sunrise Banks</b>, advertises ITIN mortgages for Sioux Falls and the surrounding area, with bilingual loan officers. I\'ll help you find the right lender and shop with confidence.</p>',
@@ -156,7 +156,7 @@ CREDIT = dict(en_path='buy-a-home-with-low-credit/', es_path='es/comprar-casa-co
   faq=[('What is the minimum credit score to buy a house?','FHA rules allow from 500 with 10% down, or 580 with 3.5% down. Many lenders ask for more, such as 620.'),
        ('Can I buy a house with no credit history?','Sometimes. Some lenders accept rent, utility or phone payments as history.'),
        ('How long does it take to raise my credit score?','It depends. Many people see changes within a few months by paying on time and lowering balances.'),
-       ('Can you help in Spanish?','Yes. I work in English and Spanish and can introduce you to a bilingual lender.')],
+       ('Can you help in Spanish?','Yes. I speak Spanish and can introduce you to a bilingual lender.')],
   src='Sources: FHA/HUD credit score guidelines (HUD Handbook 4000.1); annualcreditreport.com. Updated November 2026. General information; each lender sets its own requirements.',
  ))
 
