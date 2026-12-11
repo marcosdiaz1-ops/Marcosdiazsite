@@ -6,6 +6,24 @@ def short_title(title, seo_title=None):
     assert len(s) <= 60, f'page title over 60 characters, add a shorter "seo_title": {s}'
     return s
 
+# Internal links: every weekly post points readers (and Google) to the in-depth guides
+GUIDES_EN = ('<div class="post-guides"><h2>Helpful guides for Sioux Falls buyers and sellers</h2><ul>'
+  '<li><a href="/new-construction-sioux-falls/">Buying a new construction home in Sioux Falls</a></li>'
+  '<li><a href="/blog/first-time-home-buyer-guide-sioux-falls/">First-time home buyer guide</a></li>'
+  '<li><a href="/blog/va-home-loans-sioux-falls/">VA home loans in Sioux Falls</a></li>'
+  '<li><a href="/blog/homeowners-insurance-south-dakota/">Homeowners insurance in South Dakota</a></li>'
+  '<li><a href="/home-value/">What is my home worth?</a></li></ul></div>')
+GUIDES_ES = ('<div class="post-guides"><h2>Guías útiles para comprar o vender en Sioux Falls</h2><ul>'
+  '<li><a href="/es/construccion-nueva-sioux-falls/">Comprar una casa nueva en Sioux Falls</a></li>'
+  '<li><a href="/es/blog/guia-comprar-primera-casa-sioux-falls/">Guía para comprar su primera casa</a></li>'
+  '<li><a href="/es/blog/prestamos-va-sioux-falls/">Préstamos VA en Sioux Falls</a></li>'
+  '<li><a href="/es/blog/seguro-de-casa-dakota-del-sur/">Seguro de casa en Dakota del Sur</a></li>'
+  '<li><a href="/es/valor-de-casa/">¿Cuánto vale mi casa?</a></li></ul></div>')
+
+def add_guides(article_html, lang):
+    if 'post-guides' in article_html: return article_html
+    return article_html.rstrip() + '\n' + (GUIDES_ES if lang == 'es' else GUIDES_EN)
+
 def build(template, out, slug_url, alt_en, alt_es, title, desc, date_iso, date_human, tag, crumbs_blog, other_link_html, article_html, lang, seo_title=None, photo_query=None):
     t = pathlib.Path(template).read_text()
     page_title = short_title(title, seo_title)
@@ -34,6 +52,7 @@ def build(template, out, slug_url, alt_en, alt_es, title, desc, date_iso, date_h
     t = re.sub(r'<h1 class="post-title">.*?</h1>', f'<h1 class="post-title">{title}</h1>', t, count=1, flags=re.S)
     t = re.sub(r'<p class="post-meta">.*?</p>', f'<p class="post-meta">{other_link_html.format(date=date_human)}</p>', t, count=1, flags=re.S)
     # article
+    article_html = add_guides(article_html, lang)
     t = re.sub(r'<article class="prose post">.*?</article>', lambda m: '<article class="prose post">\n'+article_html.strip()+'\n        </article>', t, count=1, flags=re.S)
     pathlib.Path(out).parent.mkdir(parents=True, exist_ok=True)
     pathlib.Path(out).write_text(t)

@@ -464,6 +464,24 @@ class Coll:
         self.en_url, self.es_url, self.h1, self.title, self.desc_kw = en_url, es_url, h1, title, desc_kw
         self.homes, self.crumbs, self.area, self.q, self.alert, self.sub = homes, list(crumbs), area, q, alert or {}, list(sub)
 
+# Guide pages linked from matching list pages (internal links: list page -> in-depth guide)
+GUIDES = {
+    '/homes-for-sale/new-construction/': (('New construction buyer guide', '/new-construction-sioux-falls/'), ('Guía de casas nuevas', '/es/construccion-nueva-sioux-falls/')),
+    '/homes-for-sale/condos-townhomes/': (('First-time buyer guide', '/blog/first-time-home-buyer-guide-sioux-falls/'), ('Guía para comprar su primera casa', '/es/blog/guia-comprar-primera-casa-sioux-falls/')),
+    '/homes-for-sale/acreage/': (('Contract for deed vs. mortgage', '/blog/contract-for-deed-vs-mortgage-sioux-falls/'), ('Contrato por escritura vs. hipoteca', '/es/blog/contrato-por-escritura-vs-hipoteca/')),
+}
+def guide_btn(c, es):
+    g = GUIDES.get(c.en_url)
+    if not g and '/under-' in c.en_url:
+        try:
+            if int(c.en_url.rstrip('/').rsplit('under-', 1)[1].rstrip('kK')) <= 300:
+                g = (('Give Me Five down payment help', '/blog/give-me-five-down-payment-assistance/'), ('Ayuda Give Me Five para el pago inicial', '/es/blog/give-me-five-ayuda-pago-inicial/'))
+        except ValueError:
+            g = None
+    if not g: return ''
+    lab, u = g[1] if es else g[0]
+    return f'<a class="lp-btn" href="{u}">{e(lab)} →</a>'
+
 def coll_page(c, updated, es):
     homes = sorted(c.homes, key=lambda x: (x.get('listDate') or ''), reverse=True)
     n = len(homes)
@@ -498,7 +516,7 @@ def coll_page(c, updated, es):
     <h1>{e(h1)}</h1><p>{lead}</p>
   </div></section>
   <section class="lp-body-sec"><div class="lp-wrap">
-    <div class="lp-btns"><a class="lp-btn gold" href="{e(search)}">{T(es, "See them on the map", "Verlas en el mapa")}</a>{area_btn}<a class="lp-btn" href="tel:+16058389140">{T(es, "Call or text", "Llame o mande texto:")} 605-838-9140</a></div>
+    <div class="lp-btns"><a class="lp-btn gold" href="{e(search)}">{T(es, "See them on the map", "Verlas en el mapa")}</a>{area_btn}{guide_btn(c, es)}<a class="lp-btn" href="tel:+16058389140">{T(es, "Call or text", "Llame o mande texto:")} 605-838-9140</a></div>
     {quick_html}
     {f'<div class="lp-grid">{cards}</div>' if cards else f'<p>{empty}</p>'}
     {f'<p><a href="{e(search)}">{T(es, f"See all {n} homes on the map →", f"Ver las {n} casas en el mapa →")}</a></p>' if n > MAX_TOWN_CARDS else ''}
