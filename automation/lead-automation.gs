@@ -143,7 +143,7 @@ function testPhoneAlert() {
 
 function alertOwner_(lead) {
   const first = lead.name.split(' ')[0];
-  const subject = '🔔 NEW LEAD: ' + lead.name + ' – ' + (lead.looking || 'Website inquiry') + (lead.timeline ? ' (' + lead.timeline + ')' : '');
+  const subject = 'NEW LEAD: ' + lead.name + ' – ' + (lead.looking || 'Website inquiry') + (lead.timeline ? ' (' + lead.timeline + ')' : '');
   const telDigits = lead.phone.replace(/[^0-9+]/g, '');
   const html =
     '<div style="font-family:Arial,sans-serif;font-size:15px;color:#1a2237">' +

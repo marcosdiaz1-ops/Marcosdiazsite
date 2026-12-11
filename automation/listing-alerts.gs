@@ -309,7 +309,7 @@ function hotLead_(r, id, mlsId, mine, h, addr) {
   const name = String(r[C.Name]), first = name.split(' ')[0];
   const tel = String(r[C.Phone] || '').replace(/[^0-9+]/g, '');
   const where = (addr ? addr + ', ' : '') + ((h.address || {}).city || '');
-  const subject = '🔥 HOT LEAD: ' + name + ' keeps looking at ' + where;
+  const subject = 'HOT LEAD: ' + name + ' keeps looking at ' + where;
   const html = '<div style="font-family:Arial,sans-serif;font-size:15px;color:#1a2237">' +
     '<h2 style="margin:0 0 12px;color:#13203b">' + esc_(name) + ' has opened this home ' + n + ' times</h2>' +
     '<p><b>' + esc_(money_(h.listPrice)) + '</b> · ' + esc_(where) + ' · MLS #' + esc_(listingId) + '<br>' +
@@ -425,7 +425,7 @@ function pushOwner_(a) {
 
 function notifyOwner_(a) {
   const first = a.name.split(' ')[0];
-  const subject = '🔔 NEW ALERT LEAD: ' + a.name + ' – ' + describe_(a, false);
+  const subject = 'NEW ALERT LEAD: ' + a.name + ' – ' + describe_(a, false);
   const tel = (a.phone || '').replace(/[^0-9+]/g, '');
   const html = '<div style="font-family:Arial,sans-serif;font-size:15px;color:#1a2237">' +
     '<h2 style="margin:0 0 12px;color:#13203b">New listing alert sign-up' + (a.lang === 'Español' ? ' (Español)' : '') + '</h2>' +
@@ -762,7 +762,7 @@ function activityNotice_(r, what, detail, mlsId) {
   const tel = String(r[C.Phone] || '').replace(/[^0-9+]/g, '');
   const email = String(r[C.Email] || '');
   const search = [r[C.Search], (r[C['Min price']] || r[C['Max price']]) ? money_(r[C['Min price']]) + '–' + money_(r[C['Max price']]) : '', r[C.Beds] ? r[C.Beds] + '+ beds' : ''].filter(String).join(' · ');
-  const subject = '📈 CALL NOW: ' + name + ' ' + what;
+  const subject = 'CALL NOW: ' + name + ' ' + what;
   const home = mlsId ? SEARCH_PAGE + '#home=' + encodeURIComponent(String(mlsId).replace(/[^0-9]/g, '')) : '';
   const html = '<div style="font-family:Arial,sans-serif;font-size:15px;color:#1a2237">' +
     '<h2 style="margin:0 0 12px;color:#13203b">' + esc_(name) + ' ' + esc_(what) + '</h2>' +
