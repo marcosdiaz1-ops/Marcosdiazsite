@@ -741,6 +741,16 @@ def hub_fix(c, n):
         s = re.sub(r'<p>(No homes like this are for sale right now|Ahora no hay casas así en venta)[^<]*</p>', '', s)
         open(fp, 'w').write(s)
 
+def utc_stamp(m):
+    """Listing 'modified' time as YYYY-MM-DDTHH:MM:SSZ in UTC ('' if missing)."""
+    m = str(m or '')
+    try:
+        t = datetime.datetime.fromisoformat(m.replace('Z', '+00:00'))
+        if t.tzinfo: t = t.astimezone(datetime.timezone.utc)
+        return t.strftime('%Y-%m-%dT%H:%M:%SZ')
+    except ValueError:
+        return m[:10]
+
 # ---------- Main ----------
 def main():
     raw = fetch_listings()
@@ -756,7 +766,7 @@ def main():
     urls = []
     for t, hs in by_town.items():
         for h in hs:
-            d = (h.get('modified') or '')[:10]
+            d = utc_stamp(h.get('modified'))  # full UTC time, so IndexNow can send only what changed since the last run
             urls += [(home_page(h, hs, updated, False, links[h['mlsId']]), d), (home_page(h, hs, updated, True, links[h['mlsId']]), d)]
     for c in colls:
         urls += [(coll_page(c, updated, False), ''), (coll_page(c, updated, True), '')]

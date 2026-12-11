@@ -117,11 +117,14 @@ jobs:
   indexnow:
     # Tell Bing (and other IndexNow search engines: Yandex, Seznam, Naver...) which pages are new or changed.
     #  - push: the site pages changed in that commit
-    #  - schedule: once a day (the 12:17 UTC run), every listing page added or changed in the last 2 days
+    #  - schedule: every listing page added or changed since the last scheduled run
     #  - manual run (workflow_dispatch): every page on the site, including all listing pages
     needs: deploy
     runs-on: ubuntu-latest
     continue-on-error: true
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -130,6 +133,9 @@ jobs:
         env:
           KEY: b53b2d172794472fa3604e6999f0cc64
           EVENT: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
         run: |
           sleep 30
           python3 - <<'PY'
@@ -139,17 +145,29 @@ jobs:
           skip = ("tools/", "automation/", "crm/", "open-house/", "google", "thank-you", "review/", "search-preview/", "lp/", "es/lp/")
           all_urls = re.findall(r"<loc>([^<]+)</loc>", open("sitemap.xml").read())
 
-          def listing_urls(days=None):
-              """Listing pages from the live homes-sitemap.xml (built during publish, not in the repo)."""
+          def listing_urls(since=None):
+              """Listing pages from the live homes-sitemap.xml (built during publish, not in the repo).
+              since: only pages whose lastmod is at or after this UTC time (ISO text)."""
               try:
                   sm = urllib.request.urlopen(site + "/homes-sitemap.xml?n=" + os.environ.get("GITHUB_RUN_ID", ""), timeout=60).read().decode()
               except Exception as e:
                   print("Couldn't read homes-sitemap.xml:", e); return []
               rows = re.findall(r"<loc>([^<]+)</loc>(?:<lastmod>([^<]+)</lastmod>)?", sm)
-              if days is None:
+              if since is None:
                   return [u for u, _ in rows]
-              since = (datetime.datetime.utcnow().date() - datetime.timedelta(days=days)).isoformat()
-              return [u for u, d in rows if d and d[:10] >= since]
+              # Only listing detail pages carry a full time; collection pages (date only) are covered by the sitemap ping
+              return [u for u, d in rows if d and len(d) > 10 and d[:19] >= since[:19]]
+
+          def last_scheduled_run():
+              """Start time of the previous successful scheduled publish (GitHub's 4-hour runs drift, so use the real gap)."""
+              try:
+                  out = subprocess.check_output(["gh", "api", f"repos/{os.environ['REPO']}/actions/workflows/deploy.yml/runs?event=schedule&status=success&per_page=5"], text=True)
+                  for r in json.loads(out)["workflow_runs"]:
+                      if str(r["id"]) != os.environ["RUN_ID"]:
+                          return r["run_started_at"]
+              except Exception as e:
+                  print("Couldn't read the last run time:", e)
+              return None
 
           urls = []
           if event == "push":
@@ -164,9 +182,11 @@ jobs:
               if "sitemap.xml" in files:
                   urls.append(site + "/sitemap.xml")
           elif event == "schedule":
-              if datetime.datetime.utcnow().hour != 12:
-                  print("Listing pages go to IndexNow once a day (12:17 UTC run); nothing to do now."); raise SystemExit(0)
-              urls = listing_urls(days=2) + [site + "/homes-sitemap.xml"]
+              since = last_scheduled_run() or (datetime.datetime.utcnow() - datetime.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
+              # back up 30 minutes so a listing changed while the last run was building isn't missed
+              since = (datetime.datetime.strptime(since[:19], "%Y-%m-%dT%H:%M:%S") - datetime.timedelta(minutes=30)).strftime("%Y-%m-%dT%H:%M:%S")
+              print("Listing pages changed since", since, "UTC")
+              urls = listing_urls(since=since) + [site + "/homes-sitemap.xml"]
           else:
               urls = all_urls + listing_urls() + [site + "/sitemap.xml", site + "/homes-sitemap.xml"]
 
