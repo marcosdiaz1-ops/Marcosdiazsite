@@ -24,7 +24,8 @@
 <link rel="stylesheet" href="/styles.css?v=BUILD">
 <link rel="preconnect" href="https://listings.605homesearch.com" crossorigin>
 <link rel="preconnect" href="https://zimg.paragon.ice.com">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css">
+<link rel="preconnect" href="https://zimg.paragon.ice.com">
 <style>
   .demo-banner { background: #b3261e; color: #fff; text-align: center; font-size: 14px; padding: 8px 12px; font-weight: 500; letter-spacing: .02em; }
   /* Top band: sits below the fixed menu so the heading is never hidden */
@@ -659,7 +660,7 @@
 
 <script src="/site.js?v=BUILD" defer></script>
 <script src="/gsi.js?v=BUILD" defer></script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script>
 (function () {
   // LIVE_API: the Cloudflare Worker URL that holds the real SimplyRETS keys (see tools/simplyrets-worker.js),
@@ -1026,9 +1027,13 @@
     if (on) { loadbar.className = 'sp-loadbar'; void loadbar.offsetWidth; loadbar.className = 'sp-loadbar on'; }
     else loadbar.className = 'sp-loadbar done';
   }
+  // On the first visit, the homes list loads alone first (fastest first photo on slow phones);
+  // the map pins and "recently viewed" homes load right after it.
+  var firstList = true, afterFirst = [];
+  function runAfterFirst() { if (!firstList) return; firstList = false; var f = afterFirst; afterFirst = []; f.forEach(function (fn) { try { fn(); } catch (e) {} }); }
   function load(more) {
     if (!more && savedMode) { savedMode = false; cmpSel = []; $('sp-saved').classList.remove('on'); $('sp-cmpbar').classList.remove('on'); }
-    if (!more) { offset = 0; results = []; $('sp-count').textContent = t('Loading homes…', 'Cargando casas…'); if (LIVE) loadPins(); syncUrl(); }
+    if (!more) { offset = 0; results = []; $('sp-count').textContent = t('Loading homes…', 'Cargando casas…'); if (LIVE) { if (firstList) afterFirst.push(loadPins); else loadPins(); } syncUrl(); }
     busy(true);
     lfetch(query(more), { headers: HEADERS })
       .then(function (r) { if (!r.ok) throw new Error(r.status); if (!more) { var tc = parseInt(r.headers.get('X-Total-Count'), 10); totalCount = isFinite(tc) ? tc : null; } return r.json(); })
@@ -1039,9 +1044,11 @@
         render(!more && $('f-q').value.trim());
         $('sp-more').hidden = data.length < PAGE;
         busy(false);
+        runAfterFirst();
       })
       .catch(function () {
         busy(false);
+        runAfterFirst();
         $('sp-count').textContent = '';
         $('sp-cards').innerHTML = '<div class="sp-msg">' + t('Couldn’t load listings right now. Please try again in a minute.', 'No se pudieron cargar las casas. Intente de nuevo en un minuto.') + '</div>';
       });
@@ -2238,7 +2245,7 @@
 
   load(false);
   var deep = (location.hash.match(/^#home=(\d+)/) || [])[1];
-  if (deep) openById(deep); else drawRecent();
+  if (deep) openById(deep); else if (firstList) afterFirst.push(drawRecent); else drawRecent();
 })();
 </script>
 </body>
