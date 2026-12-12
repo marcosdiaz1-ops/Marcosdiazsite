@@ -662,6 +662,7 @@
 <script src="/gsi.js?v=BUILD" defer></script>
 <script src="/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script>
+  var firstList = true, afterFirst = []; // set early: the first homes load can start before the rest of this script runs
 (function () {
   // LIVE_API: the Cloudflare Worker URL that holds the real SimplyRETS keys (see tools/simplyrets-worker.js),
   // e.g. 'https://listings.605homesearch.com'. Leave empty to keep using SimplyRETS's public DEMO data.
@@ -1029,7 +1030,6 @@
   }
   // On the first visit, the homes list loads alone first (fastest first photo on slow phones);
   // the map pins and "recently viewed" homes load right after it.
-  var firstList = true, afterFirst = [];
   function runAfterFirst() { if (!firstList) return; firstList = false; var f = afterFirst; afterFirst = []; f.forEach(function (fn) { try { fn(); } catch (e) {} }); }
   function load(more) {
     if (!more && savedMode) { savedMode = false; cmpSel = []; $('sp-saved').classList.remove('on'); $('sp-cmpbar').classList.remove('on'); }
