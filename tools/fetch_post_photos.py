@@ -67,8 +67,8 @@ def download(r):
         return None
     if im.width < 1200 or im.width < im.height * 1.2:
         return None
-    if im.width > 1800:
-        im = im.resize((1800, round(im.height * 1800 / im.width)), Image.LANCZOS)
+    if im.width > 1600:
+        im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
     return im
 
 
@@ -114,13 +114,13 @@ def main():
             if got:
                 r, im = got[0]
                 f = OUT / f"{p['slug']}.jpg"
-                im.save(f, "JPEG", quality=82, optimize=True, progressive=True)
+                im.save(f, "JPEG", quality=76, optimize=True, progressive=True)
                 db[p["slug"]] = {"file": f"images/blog-photos/posts/{f.name}", "query": q, **credit(r)}
                 used.add(db[p["slug"]]["source"])
                 if len(got) > 1:  # second photo, shown partway down the post
                     r2, im2 = got[1]
                     f2 = OUT / f"{p['slug']}-2.jpg"
-                    im2.save(f2, "JPEG", quality=82, optimize=True, progressive=True)
+                    im2.save(f2, "JPEG", quality=76, optimize=True, progressive=True)
                     db[p["slug"]]["inline"] = {"file": f"images/blog-photos/posts/{f2.name}", **credit(r2)}
                     used.add(db[p["slug"]]["inline"]["source"])
                 changed = True

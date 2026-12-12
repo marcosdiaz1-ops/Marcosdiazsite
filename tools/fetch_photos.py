@@ -73,7 +73,9 @@ def main(cfg_path):
                 print("download failed", title, e); continue
             if im.width < 1200:
                 continue
-            im.save(OUT / f"{pid}.jpg", "JPEG", quality=82, optimize=True, progressive=True)
+            if im.width > 1600:
+                im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
+            im.save(OUT / f"{pid}.jpg", "JPEG", quality=76, optimize=True, progressive=True)
             db.append({"id": pid, "file": f"images/blog-photos/{pid}.jpg", "title": title,
                        "tags": s["tag"], "author": author, "license": lic,
                        "license_url": clean(md.get("LicenseUrl", {}).get("value")), "source": src,
