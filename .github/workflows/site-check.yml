@@ -1,0 +1,45 @@
+name: Site check (phone alert if the site is down)
+
+# Every 30 minutes: check the homepage, the search page and the live MLS feed.
+# If any of them fails 3 tries in a row, Marcos gets a phone alert in the ntfy app
+# (same private topic as his lead alerts). Free, runs on GitHub.
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the site
+        env:
+          NTFY_TOPIC: md605-leads-1edb47408730
+        run: |
+          fails=""
+          check() {
+            name="$1"; url="$2"; want="$3"
+            for try in 1 2 3; do
+              body=$(curl -sS -L --max-time 25 -w '\n%{http_code}' "$url" 2>/dev/null) || body=$'\n000'
+              code=$(printf '%s' "$body" | tail -n1)
+              if [ "$code" = "200" ] && printf '%s' "$body" | grep -q -- "$want"; then
+                echo "OK   $name ($code)"; return 0
+              fi
+              sleep 20
+            done
+            echo "FAIL $name (last status $code)"
+            fails="$fails\n- $name (status $code)"
+          }
+          check "Homepage" "https://605homesearch.com/" "Marcos Diaz"
+          check "Search page" "https://605homesearch.com/search/" "Search Homes"
+          check "Live MLS listings feed" "https://listings.605homesearch.com/properties?limit=1" "mlsId"
+          if [ -n "$fails" ]; then
+            curl -sS -H "Title: 605homesearch.com problem" -H "Priority: 4" -H "Tags: warning" \
+              -H "Click: https://605homesearch.com/" \
+              -d "$(printf "Something on your website isn't working:$fails\n\nClaude can look into it.")" \
+              "https://ntfy.sh/$NTFY_TOPIC"
+            exit 1
+          fi
