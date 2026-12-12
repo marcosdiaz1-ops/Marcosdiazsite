@@ -472,7 +472,7 @@
     .sp-filters > button { flex: 1; }
     .sp-body { display: block; height: auto; min-height: 0; }
     #sp-map { height: 68vh; }
-    .sp-list { overflow: visible; padding: 0 0 140px; }
+    .sp-list { overflow: visible; padding: 0 0 140px; min-height: 100vh; }
     .sp-cards { grid-template-columns: 1fr; }
     .sp-body.show-list #sp-map { display: none; }
     .sp-body.show-map .sp-list { display: none; }
@@ -1124,9 +1124,11 @@
     return String(u || '').replace(/(\/ParagonImages\/Property\/[^\/]+\/[^\/]+\/\d+\/\d+\/)\d+\/\d+\//, '$1' + w + '/' + Math.round(w * 3 / 4) + '/');
   }
   // up to 6 photos per card: swipe on a phone, arrows on a computer
-  function cardPhotos(h) {
+  // Only the first two homes load their photo right away; the rest load as the visitor scrolls.
+  // srcset lets phones pick a smaller copy (480px) and sharp screens the 800px one.
+  function cardPhotos(h, idx) {
     var ph = (h.photos || []).slice(0, 6), alt = esc(t('Photo of ', 'Foto de ') + (showAddr(h) ? cleanAddr((h.address || {}).full) : (h.address || {}).city || ''));
-    var slides = ph.length ? ph.map(function (u, k) { return '<div class="sl"><img src="' + esc(px(u, 800)) + '" alt="' + alt + '"' + (k ? ' loading="lazy"' : '') + '></div>'; }).join('') : '<div class="sl"></div>';
+    var slides = ph.length ? ph.map(function (u, k) { var eager = !k && (idx || 0) < 2; return '<div class="sl"><img src="' + esc(px(u, 800)) + '" srcset="' + esc(px(u, 480)) + ' 480w, ' + esc(px(u, 800)) + ' 800w" sizes="(max-width: 900px) 92vw, 420px" alt="' + alt + '" decoding="async"' + (eager ? (idx ? '' : ' fetchpriority="high"') : ' loading="lazy"') + '></div>'; }).join('') : '<div class="sl"></div>';
     var st = statusTxt(h), hl = /^(Active|Activa)$/.test(st) ? highlights(h)[0] : '';
     return '<div class="phw"><div class="ph" tabindex="0" role="group" aria-label="' + alt + '">' + slides + '</div><span class="st' + (hl ? ' hl' : '') + '">' + esc(hl || st) + '</span>' + favBtn(h) +
       (ph.length > 1 ? '<button type="button" class="nav p" aria-label="' + t('Previous photo', 'Foto anterior') + '">‹</button><button type="button" class="nav n" aria-label="' + t('Next photo', 'Foto siguiente') + '">›</button><div class="dots">' + ph.map(function (u, k) { return '<i' + (k ? '' : ' class="on"') + '></i>'; }).join('') + '</div>' : '') + '</div>';
@@ -1149,7 +1151,7 @@
       }
       var photo = (h.photos && h.photos[0]) || '';
       return '<div class="sp-card" data-i="' + i + '">' +
-        cardPhotos(h) +
+        cardPhotos(h, i) +
         '<div class="in"><div class="pr">' + money(h.listPrice) + '</div>' +
         '<div class="st">' + (p.bedrooms || 0) + t(' bd · ', ' rec · ') + baths(h) + t(' ba · ', ' baños · ') + (p.area ? p.area.toLocaleString() + t(' sq ft', ' pies²') : '') + '</div>' +
         '<div class="ad">' + (showAddr(h) ? esc(cleanAddr(a.full)) + ', ' : '') + esc(a.city) + '</div>' +
