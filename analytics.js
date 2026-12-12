@@ -20,6 +20,16 @@
 
   var META = { generate_lead: 'Lead', schedule_showing: 'Schedule', contact_click: 'Contact' };
 
+  // Cloudflare Web Analytics (free, counts real visitors only, no cookies).
+  // The site isn't proxied through Cloudflare, so the snippet is loaded here instead of auto-injected.
+  var CF_BEACON = '292ccb20b8944c0ab03e9266bab65050';
+  if (CF_BEACON && !/^\/(crm|es\/crm)\b/.test(location.pathname)) {
+    var cf = document.createElement('script');
+    cf.defer = true; cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    cf.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_BEACON }));
+    document.head.appendChild(cf);
+  }
+
   // Google Analytics
   window.dataLayer = window.dataLayer || [];
   function ga() { window.dataLayer.push(arguments); }

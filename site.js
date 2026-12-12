@@ -27,7 +27,7 @@ function looksLikeSpam(form, fd) {
 })();
 (function () {
   if (window.__mdAnalytics || document.querySelector('script[src^="/analytics.js"]')) return;
-  var s = document.createElement('script'); s.src = '/analytics.js?v=3'; s.async = true; document.head.appendChild(s);
+  var s = document.createElement('script'); s.src = '/analytics.js?v=4'; s.async = true; document.head.appendChild(s);
 })();
 (function () {
   const ES = (document.documentElement.lang || 'en').toLowerCase().startsWith('es');
