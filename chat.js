@@ -45,7 +45,7 @@
   var root = document.createElement('div');
   root.className = 'mdc';
   root.innerHTML =
-    '<button type="button" class="mdc-bubble" aria-expanded="false" aria-controls="mdc-panel">' +
+    '<button type="button" class="mdc-bubble" aria-expanded="false" aria-controls="mdc-panel" aria-label="' + t('Questions? Chat with Marcos', '¿Preguntas? Hable con Marcos') + '">' +
       '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 7a1.3 1.3 0 1 0 0 .01zm5 0a1.3 1.3 0 1 0 0 .01zm5 0a1.3 1.3 0 1 0 0 .01z"/></svg>' +
       '<span class="mdc-bubble-txt">' + t('Questions?', '¿Preguntas?') + '</span></button>' +
     '<section class="mdc-panel" id="mdc-panel" role="dialog" aria-label="' + t('Chat with Marcos\'s assistant', 'Chat con el asistente de Marcos') + '" hidden>' +
