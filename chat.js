@@ -56,9 +56,9 @@
       '<div class="mdc-quick"></div>' +
       '<form class="mdc-lead" hidden novalidate>' +
         '<p class="mdc-lead-t">' + t("Leave your number and Marcos will text you back, usually the same day.", 'Deje su número y Marcos le escribe, normalmente el mismo día.') + '</p>' +
-        '<input type="text" name="Name" placeholder="' + t('First & last name', 'Nombre y apellido') + '" autocomplete="name" required>' +
-        '<input type="tel" name="Phone" placeholder="' + t('Phone', 'Teléfono') + '" autocomplete="tel" required>' +
-        '<input type="email" name="email" placeholder="' + t('Email (optional)', 'Correo (opcional)') + '" autocomplete="email">' +
+        '<input type="text" name="Name" placeholder="' + t('First & last name', 'Nombre y apellido') + '" aria-label="' + t('First & last name', 'Nombre y apellido') + '" autocomplete="name" required>' +
+        '<input type="tel" name="Phone" placeholder="' + t('Phone', 'Teléfono') + '" aria-label="' + t('Phone', 'Teléfono') + '" autocomplete="tel" required>' +
+        '<input type="email" name="email" placeholder="' + t('Email (optional)', 'Correo (opcional)') + '" aria-label="' + t('Email (optional)', 'Correo (opcional)') + '" autocomplete="email">' +
         '<p class="mdc-fine">' + t('By sending, you agree that Marcos Diaz may contact you by call, text or email at the phone and email you gave, which may include automated messages. Consent is not required to buy or sell a home. Message and data rates may apply. Reply STOP to opt out of texts.',
           'Al enviar, acepta que Marcos Diaz le contacte por llamada, mensaje de texto o correo al teléfono y correo que proporcionó, lo cual puede incluir mensajes automatizados. Su consentimiento no es requisito para comprar o vender una casa. Pueden aplicar tarifas de mensajes y datos. Responda STOP para dejar de recibir textos.') + '</p>' +
         '<p class="mdc-err" role="alert"></p>' +
