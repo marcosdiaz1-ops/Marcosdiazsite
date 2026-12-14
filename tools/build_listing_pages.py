@@ -777,6 +777,74 @@ def utc_stamp(m):
         return m[:10]
 
 # ---------- Main ----------
+NC0, NC1 = '<!--NC-LIVE-->', '<!--/NC-LIVE-->'
+NC_GUIDES = (('new-construction-sioux-falls/index.html', False), ('es/construccion-nueva-sioux-falls/index.html', True))
+NC_OLD = ('/homes-for-sale/new-construction/', '/es/casas-en-venta/construccion-nueva/')
+NC_STYLE = ('.nc-more{margin:14px 0 26px}.nc-table-wrap{overflow-x:auto}'
+            '.nc-table{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:.95rem}'
+            '.nc-table th,.nc-table td{text-align:left;padding:9px 10px;border-bottom:1px solid #e6e0d6}'
+            '.nc-table th{font-weight:600;color:var(--navy)}')
+
+def newcon_guides(homes, updated, links):
+    """New construction buyer guide (EN + ES) gets the live new-build listings and a neighborhood table, so it is the one
+    page for "new construction homes Sioux Falls". The old new-construction listing page forwards to it."""
+    hs = sorted([x for x in homes if is_new(x)], key=lambda x: (x.get('listDate') or ''), reverse=True)
+    if len(hs) < 3: return False
+    prices = sorted(x['listPrice'] for x in hs if x.get('listPrice'))
+    med = prices[len(prices) // 2] if prices else 0
+    lo, hi = (money(prices[0]), money(prices[-1])) if prices else ('', '')
+    groups = defaultdict(list)
+    for x in hs:
+        sd = nice_sub((x.get('property') or {}).get('subdivision'))
+        if sd and len(sd) > 2: groups[(sd, town_of(x))].append(x)
+    rows = sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:15]
+
+    def nb_row(sd, town, items, es):
+        sub = links.get(items[0]['mlsId'], {}).get('sub')
+        if sub and sub[0] == sd: u = sub[2] if es else sub[1]
+        else: u = T(es, '/search/?q=', '/es/buscar-casas/?q=') + urllib.parse.quote(sd)
+        ps = sorted(i['listPrice'] for i in items if i.get('listPrice'))
+        rng = (money(ps[0]) if ps[0] == ps[-1] else f'{money(ps[0])} – {money(ps[-1])}') if ps else ''
+        return f'<tr><td><a href="{e(u)}">{e(sd)}</a></td><td>{e(town)}</td><td>{len(items)}</td><td>{rng}</td></tr>'
+
+    for fp, es in NC_GUIDES:
+        path = os.path.join(ROOT, fp)
+        if not os.path.exists(path): continue
+        doc = open(path, encoding='utf-8').read()
+        doc = re.sub(re.escape(NC0) + r'.*?' + re.escape(NC1) + r'\n?', '', doc, flags=re.S)
+        if es:
+            summary = (f'<strong>{len(hs)} casas nuevas</strong> (construidas en {THIS_YEAR - 1} o después) están en venta ahora en Sioux Falls y los pueblos cercanos'
+                       + (f', de {lo} a {hi} (precio medio {money(med)})' if prices else '') + '. Se actualiza varias veces al día desde el MLS.')
+        else:
+            summary = (f'<strong>{len(hs)} new construction homes</strong> (built {THIS_YEAR - 1} or later) are for sale right now in Sioux Falls and nearby towns'
+                       + (f', from {lo} to {hi} (median {money(med)})' if prices else '') + '. Updated several times a day from the MLS.')
+        table = ''.join(nb_row(sd, t, it, es) for (sd, t), it in rows)
+        table_html = ''
+        if table:
+            heads = ''.join(f'<th>{h}</th>' for h in (T(es, 'Neighborhood', 'Vecindario'), T(es, 'Town', 'Pueblo'), T(es, 'Homes', 'Casas'), T(es, 'Price range', 'Precios')))
+            table_html = (f'<h3>{T(es, "Neighborhoods with new homes for sale", "Vecindarios con casas nuevas en venta")}</h3>\n'
+                          f'      <div class="nc-table-wrap"><table class="nc-table"><thead><tr>{heads}</tr></thead><tbody>{table}</tbody></table></div>')
+        search = T(es, '/search/', '/es/buscar-casas/') + f'?minyear={THIS_YEAR - 1}'
+        cards = ''.join(card(x, url_of(x, es), es) for x in hs[:9])
+        see_all = T(es, f'See all {len(hs)} on the map', f'Ver las {len(hs)} en el mapa')
+        block = (f'{NC0}\n'
+                 f'      <h2 id="homes">{T(es, "New construction homes for sale right now", "Casas nuevas en venta ahora")}</h2>\n'
+                 f'      <div class="prose"><p>{summary}</p></div>\n'
+                 f'      <div class="lp-grid">{cards}</div>\n'
+                 f'      <p class="nc-more"><a class="btn btn-gold" href="{e(search)}">{see_all}</a></p>\n'
+                 f'      {table_html}\n'
+                 f'      <p class="lp-disc">{disclaimer(es, updated)}</p>\n'
+                 f'      <p class="lp-foot">*{e(pay_note(es))}</p>\n'
+                 f'{NC1}\n')
+        h2s = [m.start() for m in re.finditer(r'\n\s*<h2>', doc)]
+        if len(h2s) < 2: continue
+        doc = doc[:h2s[1]] + '\n' + block + doc[h2s[1]:]
+        style = CSS.replace('</style>', NC_STYLE + '</style>')
+        doc = re.sub(r'<!--NC-CSS-->.*?<!--/NC-CSS-->\n?', '', doc, flags=re.S)
+        doc = doc.replace('</head>', '<!--NC-CSS-->' + style + '<!--/NC-CSS-->\n</head>', 1)
+        open(path, 'w', encoding='utf-8').write(doc)
+    return True
+
 def main():
     raw = fetch_listings()
     for h in raw: numbers(h)
@@ -796,6 +864,13 @@ def main():
     for c in colls:
         urls += [(coll_page(c, updated, False), ''), (coll_page(c, updated, True), '')]
     hub_fix(colls[0], len(homes))
+    if newcon_guides(homes, updated, links):
+        urls = [(u, d) for u, d in urls if u not in NC_OLD]
+        for old_u, guide in zip(NC_OLD, ('/new-construction-sioux-falls/', '/es/construccion-nueva-sioux-falls/')):
+            fp = os.path.join(ROOT, old_u.strip('/') + '/index.html'); to = SITE + guide
+            if os.path.exists(fp):
+                open(fp, 'w', encoding='utf-8').write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{to}">'
+                    f'<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={to}#homes"></head><body><a href="{to}">{to}</a></body></html>\n')
 
     today = datetime.date.today().isoformat()
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
