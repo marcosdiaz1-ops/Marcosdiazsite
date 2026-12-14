@@ -291,5 +291,24 @@
    "site": "pixabay",
    "title": "real estate agent, house, selling, fun, bird house, figure, profession, job, work, necktie, career, man, commitment, ser"
   }
+ },
+ "cost-of-selling-a-house-south-dakota": {
+  "file": "images/blog-photos/posts/cost-of-selling-a-house-south-dakota.jpg",
+  "query": "does it cost sell",
+  "author": "geralt",
+  "license": "Pixabay License",
+  "license_url": "https://pixabay.com/service/license-summary/",
+  "source": "https://pixabay.com/photos/hand-keep-finger-euro-coin-money-517114/",
+  "site": "pixabay",
+  "title": "hand, keep, finger, euro, coin, money, currency, finance, donation, presentation, euro, euro, euro, coin, coin, coin, mo",
+  "inline": {
+   "file": "images/blog-photos/posts/cost-of-selling-a-house-south-dakota-2.jpg",
+   "author": "Mediamodifier",
+   "license": "Pixabay License",
+   "license_url": "https://pixabay.com/service/license-summary/",
+   "source": "https://pixabay.com/photos/ecommerce-selling-online-2140603/",
+   "site": "pixabay",
+   "title": "ecommerce, selling online, online sales, e-commerce, buy, sell, market, technology, business, internet, online, purchase"
+  }
  }
 }
