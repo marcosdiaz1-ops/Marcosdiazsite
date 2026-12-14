@@ -64,14 +64,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main   # includes the photo the "photos" job just committed
+      - name: Town guides - live market section (before the listing pages copy the guides onto the town pages) from the MLS feed (after go-live)
+        if: hashFiles('data/listing-pages-on') != ''
+        continue-on-error: true
+        run: python3 tools/build_town_market.py
       - name: Build listing pages from the live MLS feed (after go-live)
         if: hashFiles('data/listing-pages-on') != ''
         continue-on-error: ${{ github.event_name != 'schedule' }}
         run: python3 tools/build_listing_pages.py
-      - name: Town pages - live market section from the MLS feed (after go-live)
-        if: hashFiles('data/listing-pages-on') != ''
-        continue-on-error: true
-        run: python3 tools/build_town_market.py
       - name: Add schema.org data to any page missing it (helps Google and AI assistants)
         continue-on-error: true
         run: python3 tools/add_page_schema.py

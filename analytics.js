@@ -18,6 +18,19 @@
   if (window.__mdAnalytics) return;
   window.__mdAnalytics = true;
 
+  // Marcos's own visits: open the site once with ?notrack=1 on each phone/computer/browser and that device stops
+  // counting in Google Analytics, Cloudflare Web Analytics and the Meta Pixel. ?notrack=0 turns counting back on.
+  try {
+    var nt = (location.search.match(/[?&]notrack=([01])/) || [])[1];
+    if (nt === '1') localStorage.setItem('mdNoTrack', '1');
+    if (nt === '0') localStorage.removeItem('mdNoTrack');
+    if (localStorage.getItem('mdNoTrack') === '1') {
+      window.gtag = function () {}; window.mdTrack = function () {};
+      if (nt === '1') setTimeout(function () { alert('This device will no longer be counted in your website visitor numbers.'); }, 300);
+      return;
+    }
+  } catch (e) {}
+
   var META = { generate_lead: 'Lead', schedule_showing: 'Schedule', contact_click: 'Contact' };
 
   // Cloudflare Web Analytics (free, counts real visitors only, no cookies).

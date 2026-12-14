@@ -77,6 +77,27 @@ AREA_TO_TOWN = {'sioux-falls': 'sioux-falls-sd', 'southwest-sioux-falls': 'sioux
                 'tea': 'tea-sd', 'harrisburg': 'harrisburg-sd', 'brandon': 'brandon-sd', 'dell-rapids': 'dell-rapids-sd', 'garretson': 'garretson-sd',
                 'hartford': 'hartford-sd', 'crooks': 'crooks-sd', 'lennox': 'lennox-sd', 'canton': 'canton-sd'}
 
+# Town guide pages (/areas/<town>.html) are merged into the town "homes for sale" pages: the guide sections
+# (at a glance, live market, living there, around town, schools, FAQ) are copied onto /homes-for-sale/<town>-sd/,
+# and the old guide URL forwards there (Cloudflare redirect rule + a forwarding page left in its place).
+# Southwest/Southeast Sioux Falls guides stay as their own pages (no matching town page).
+MERGED = {a: t for a, t in AREA_TO_TOWN.items() if a not in ('southwest-sioux-falls', 'southeast-sioux-falls')}
+
+def area_guide(area, es):
+    fp = os.path.join(ROOT, ('es/areas/' if es else 'areas/') + area + '.html')
+    if area not in MERGED or not os.path.exists(fp): return '', ''
+    s = open(fp, encoding='utf-8').read()
+    i, j = s.find('<section class="tp-sec tp-overview">'), s.find('<section class="tp-others">')
+    if i < 0 or j < 0: return '', ''
+    chunk = re.sub(r'(?<=["\'])(?:\.\./)+', '/', s[i:j])
+    chunk = re.sub(r'/(es/)?areas/([a-z-]+)\.html', lambda m: area_url(m.group(2), bool(m.group(1))), chunk)
+    faq = re.search(r'<script type="application/ld\+json">\{"@context": "https://schema.org", "@type": "FAQPage".*?</script>', s, re.S)
+    return '<div class="town-page tp-merged">' + chunk + '</div>', (faq.group(0) if faq else '')
+
+def area_url(area, es):
+    if area in MERGED: return T(es, '/homes-for-sale/', '/es/casas-en-venta/') + MERGED[area] + '/'
+    return T(es, '/areas/', '/es/areas/') + area + '.html'
+
 SUFFIX = {'rd': 'road', 'dr': 'drive', 'st': 'street', 'ave': 'avenue', 'av': 'avenue', 'ln': 'lane', 'ct': 'court', 'cir': 'circle',
           'pl': 'place', 'blvd': 'boulevard', 'trl': 'trail', 'pkwy': 'parkway', 'ter': 'terrace', 'hwy': 'highway', 'cv': 'cove',
           'pt': 'point', 'sq': 'square', 'xing': 'crossing'}
@@ -508,7 +529,8 @@ def coll_page(c, updated, es):
                       T(es, 'New homes like these, sent to you as soon as they hit the market. Free, and you can stop anytime.',
                             'Casas nuevas como estas, apenas salgan a la venta. Es gratis y puede parar cuando quiera.')) if homes and a else ''
     area_btn = ''
-    if c.area: area_btn = f'<a class="lp-btn" href="{T(es, "/areas/", "/es/areas/")}{c.area}.html">{T(es, "Living in ", "Conozca ")}{e(c.q)}</a>'
+    guide_html, faq_ld = area_guide(c.area, es) if c.area else ('', '')
+    if c.area and not guide_html: area_btn = f'<a class="lp-btn" href="{T(es, "/areas/", "/es/areas/")}{c.area}.html">{T(es, "Living in ", "Conozca ")}{e(c.q)}</a>'
     empty = T(es, 'No homes like this are for sale right now. Call or text me and I’ll let you know as soon as one comes up.',
                   'Ahora no hay casas así en venta. Llámeme o mándeme un texto y le aviso cuando salga una.')
     body = f'''  <section class="lp-hero"><div class="lp-wrap">
@@ -522,13 +544,16 @@ def coll_page(c, updated, es):
     {f'<p><a href="{e(search)}">{T(es, f"See all {n} homes on the map →", f"Ver las {n} casas en el mapa →")}</a></p>' if n > MAX_TOWN_CARDS else ''}
     {groups_html}
     {alert}
+  </div></section>
+{guide_html}
+  <section class="lp-body-sec"><div class="lp-wrap">
     <p class="lp-disc">{disclaimer(es, updated)}</p>
     {f'<p class="lp-foot">*{e(pay_note(es))}</p>' if homes else ''}
   </div></section>
 {ALERT_JS if alert else ''}
 '''
     _page(url.strip('/') + '/index.html', title if len(title) > 46 else f'{title} | Marcos Diaz', desc, body, lang='es' if es else 'en', canonical=SITE + url,
-          alt_es=c.es_url, alt_en=c.en_url, head_extra=CSS + alts(c.en_url, c.es_url))
+          alt_es=c.es_url, alt_en=c.en_url, head_extra=CSS + alts(c.en_url, c.es_url) + faq_ld)
     photo = next((x['photos'][0] for x in homes if x.get('photos')), None)
     if photo: set_og_image(url.strip('/') + '/index.html', px(photo, 1200), h1)
     return url
@@ -788,6 +813,14 @@ def main():
             s = open(fp).read()
             s = re.sub(r'href="https://marcos\.kw\.com/search/sale\?viewport=[^"]*"( class="btn[^"]*") target="_blank" rel="noopener"', lambda m: f'href="{base}{tslug}/"{m.group(1)}', s)
             open(fp, 'w').write(s)
+    for area in MERGED:
+        for es in (False, True):
+            fp = os.path.join(ROOT, ('es/areas/' if es else 'areas/') + area + '.html')
+            if not os.path.exists(fp): continue
+            to = SITE + area_url(area, es)
+            open(fp, 'w', encoding='utf-8').write(f'<!DOCTYPE html><html lang="{"es" if es else "en"}"><head><meta charset="utf-8"><title>Moved</title>'
+                f'<link rel="canonical" href="{to}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={to}">'
+                f'<script>location.replace("{to}"+location.search+location.hash)</script></head><body><a href="{to}">{to}</a></body></html>\n')
     print(f'Listing pages: {len(homes)} homes, {len(colls)} list pages (x2 languages), {len(urls)} URLs in homes-sitemap.xml')
 
 if __name__ == '__main__':
