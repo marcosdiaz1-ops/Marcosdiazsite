@@ -1,11 +1,13 @@
 name: Site check (phone alert if the site is down)
 
-# Every 30 minutes: check the homepage, the search page and the live MLS feed.
+# Daily backup check of the homepage, the search page and the live MLS feed.
 # If any of them fails 3 tries in a row, Marcos gets a phone alert in the ntfy app
 # (same private topic as his lead alerts). Free, runs on GitHub.
+# The every-15-minutes check now runs on Cloudflare (workers/site-check). This one stays as a daily backup
+# and can still be run by hand.
 on:
   schedule:
-    - cron: '7,37 * * * *'
+    - cron: '7 14 * * *'
   workflow_dispatch:
 
 permissions:

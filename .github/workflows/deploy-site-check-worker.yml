@@ -1,0 +1,19 @@
+name: Deploy site-check worker to Cloudflare
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - workers/site-check/**
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy
+        working-directory: workers/site-check
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4 deploy

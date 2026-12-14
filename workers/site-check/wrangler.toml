@@ -1,0 +1,16 @@
+# Site check: every 15 minutes Cloudflare checks the homepage, the search page and the live MLS feed.
+# If one fails 3 tries in a row, Marcos gets a phone alert in the ntfy app (same topic as his lead alerts).
+# Runs on Cloudflare's free cron triggers (GitHub's free schedules were running only a few times a day).
+# Deployed by .github/workflows/deploy-site-check-worker.yml when this folder changes.
+name = "site-check"
+main = "worker.js"
+account_id = "9b24fc1ae73bbd5205e77e3b07563b93"
+compatibility_date = "2025-09-01"
+workers_dev = false
+preview_urls = false
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[vars]
+NTFY_TOPIC = "md605-leads-1edb47408730"
