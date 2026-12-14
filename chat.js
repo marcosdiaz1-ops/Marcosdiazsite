@@ -100,6 +100,16 @@
     }
   }
   bubble.addEventListener('click', function () { openChat(!state.open); });
+
+  // On phones, tuck the bubble away while a page form is on screen so it never covers a field or button.
+  if ('IntersectionObserver' in window) {
+    var onScreen = new Set();
+    var hideIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) onScreen.add(e.target); else onScreen.delete(e.target); });
+      root.classList.toggle('mdc-tuck', onScreen.size > 0);
+    }, { threshold: 0 });
+    Array.prototype.forEach.call(document.querySelectorAll('form'), function (f) { if (!root.contains(f)) hideIO.observe(f); });
+  }
   $('.mdc-x').addEventListener('click', function () { openChat(false); bubble.focus(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && state.open) openChat(false); });
 

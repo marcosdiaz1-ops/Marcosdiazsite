@@ -913,6 +913,8 @@ html, body { overflow-x: clip; }
   .mdc { right: 14px; bottom: calc(66px + env(safe-area-inset-bottom)); }
   .mdc-bubble { padding: 13px; border-radius: 50%; }
   .mdc-bubble-txt { display: none; }
+  .mdc.mdc-tuck:not(.open) { opacity: 0; visibility: hidden; transform: translateY(12px); }
+  .mdc { transition: opacity .25s, transform .25s, visibility .25s; }
   .mdc.open { left: 0; right: 0; bottom: 0; z-index: 100; }
   .mdc-panel { position: fixed; left: 0; right: 0; bottom: 0; width: auto; max-height: 85vh; height: 85vh; border-radius: 14px 14px 0 0; padding-bottom: env(safe-area-inset-bottom); }
 }
@@ -1294,3 +1296,13 @@ html[lang="es"] .blog-hero + .page-body .post-list > .post-card:first-child .pos
 .how-work { padding: 110px 0; background: var(--navy); }
 .how-work .process { margin: 50px 0 44px; }
 @media (max-width: 600px) { .how-work { padding: 80px 0; } .hero-cta .btn { padding: 14px 22px; } }
+
+/* Bigger tap targets on phones (Dec 2026) */
+@media (max-width: 960px) {
+  .menu-btn { width: 44px; height: 44px; margin-right: -7px; }
+  .menu-btn span { left: 7px; right: 7px; }
+  .menu-btn span:first-child { top: 16px; } .menu-btn span:last-child { bottom: 16px; }
+  .menu-open .menu-btn span:first-child { top: 21px; } .menu-open .menu-btn span:last-child { bottom: 21px; }
+  .hero-phone a { display: inline-block; padding: 11px 2px; margin: -11px 0; }
+  .dot { height: 44px; }
+}
