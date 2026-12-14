@@ -88,6 +88,12 @@ jobs:
         run: python3 tools/build_feed.py
       - name: Force browsers to load the latest design files
         run: find . -name "*.html" -not -path "./.git/*" -exec sed -i "s/?v=BUILD/?v=${GITHUB_SHA::7}/g" {} +
+      - name: Add-to-home-screen manifest link on every page (Android icon + name)
+        run: |
+          find . -name "*.html" -not -path "./.git/*" -not -path "./tools/*" -print0 \
+            | xargs -0 grep -L 'rel="manifest"' \
+            | xargs -r grep -l '</head>' \
+            | xargs -r sed -i '0,/<\/head>/s|</head>|<link rel="manifest" href="/site.webmanifest">\n<meta name="theme-color" content="#13203b">\n</head>|'
       - name: Keep build tools off the public site
         run: rm -rf tools
       - uses: actions/configure-pages@v5
