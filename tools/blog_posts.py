@@ -174,11 +174,15 @@ POSTS = [
   'slug': 'owner-occupied-property-tax-sioux-falls', 'es_slug': 'impuestos-propiedad-dueno-ocupante-sioux-falls',
   'date': '2026-11-10', 'date_en': 'November 10, 2026', 'date_es': '10 de noviembre de 2026',
   'tag': 'Property Taxes', 'tag_es': 'Impuestos de propiedad',
-  'title': 'New Homeowner in Sioux Falls? File for Owner-Occupied Tax Status',
-  'title_es': 'Dueño de casa nuevo en Sioux Falls: pida su estatus de dueño ocupante',
-  'desc': 'South Dakota homeowners can lower their property taxes with owner-occupied status. You can file from November 1 to March 15 each year. Here’s how it works and the key dates.',
-  'desc_es': 'En Dakota del Sur puede bajar sus impuestos de propiedad con el estatus de dueño ocupante. Se solicita del 1 de noviembre al 15 de marzo. Cómo funciona y fechas clave.',
+  'title': 'Sioux Falls Property Taxes: How They Work, Key Dates and Owner-Occupied Status',
+  'title_es': 'Impuestos de la propiedad en Sioux Falls: cómo funcionan, fechas clave y estatus de dueño ocupante',
+  'desc': 'How Sioux Falls property taxes are figured, when they’re due, what changes on 2027 tax bills, how taxes are split when you buy or sell, and how owner-occupied status lowers your bill.',
+  'desc_es': 'Cómo se calculan los impuestos de la propiedad en Sioux Falls, cuándo se pagan, qué cambia en 2027, cómo se dividen al comprar o vender y cómo bajarlos con el estatus de dueño ocupante.',
   'body': '''<p>Just bought a home in Sioux Falls, Tea, Harrisburg or Brandon? There’s one form you don’t want to miss. In South Dakota, a home you live in can be classified as <strong>owner-occupied</strong>, and that lowers your property tax bill. It doesn’t happen on its own when you buy. You have to apply, and the window for this season opened on November 1.</p>
+<h2>How your property tax bill is figured</h2>
+<p>Your county assessor sets your home’s <strong>assessed value</strong> each year (you get a notice by March 1). Each local taxing body (the county, the city, your school district and a few others) sets a <strong>levy</strong>, written as dollars per $1,000 of taxable value. The basic math is simple: <strong>taxable value × total levy ÷ 1,000 = your tax</strong>.</p>
+<p>As a rough ballpark, Sioux Falls-area homeowners pay a little over <strong>1% of their home’s value</strong> each year. Your exact bill depends on your county, city and school district, and on whether your home has owner-occupied status.</p>
+<p>One thing that’s different here: South Dakota property taxes are paid <strong>one year behind</strong>. The taxes for 2026 are paid in 2027.</p>
 <h2>What is owner-occupied status?</h2>
 <p>It’s a property tax classification for the home you live in as your main residence. When your home has it, a lower school tax rate (the school general fund levy) applies to it. The rest of your tax bill stays the same, but the savings are real, and they repeat every year.</p>
 <ul>
@@ -210,12 +214,25 @@ POSTS = [
 <li><strong>Seniors and people with disabilities:</strong> Owners 65 and older, or with a disability, may be able to freeze their assessed value if they meet income limits. The deadline is April 1.</li>
 </ul>
 <p>The state also passed a temporary limit on how fast owner-occupied home values can grow for taxes (3% per year), which first showed up on 2026 assessment notices and affects taxes paid in 2027.</p>
+<h2>What’s changing on 2027 tax bills</h2>
+<p>The 2026 Legislature passed two new laws aimed at homeowner property taxes:</p>
+<ul>
+<li><strong>A lower school levy for homeowners.</strong> Senate Bill 245 and House Bill 1051 move more state money into school funding, which lowers the school levy on owner-occupied homes. The state says every owner-occupied home will see the lower levy on its <strong>2027 tax bill</strong>.</li>
+<li><strong>An optional county sales tax.</strong> Senate Bill 96 lets each county add a sales tax of up to 0.5%, with the money going toward a credit on homeowners’ county property taxes. It only applies in counties that adopt it, so check with Minnehaha or Lincoln County.</li>
+</ul>
+<p>Both mainly help homes with <strong>owner-occupied status</strong>, one more reason to make sure yours has it.</p>
+<h2>Buying or selling? How taxes are split at closing</h2>
+<p>Because taxes are paid a year behind, the seller gives the buyer a <strong>credit at closing</strong> for the taxes from January 1 to the closing date. The buyer then pays that bill when it comes due. Buyers: set that credit aside. Sellers: plan for it in your bottom line. See my guides to <a href="{blog}closing-costs-sioux-falls/">closing costs</a> and <a href="{blog}cost-of-selling-a-house-south-dakota/">the cost of selling a house in South Dakota</a>.</p>
 <h2>Budget for taxes before you buy</h2>
 <p>Property taxes are part of your monthly payment, so plan for them early. Try my <a href="{home}#calculator">mortgage calculator</a> to see a full monthly estimate. If you’re thinking about selling, start with a <a href="{home}home-value/">free home value estimate</a>. And if you’re still saving, see what <a href="{home}down-payment-assistance/">down payment help</a> you may qualify for.</p>
 <h2>Questions?</h2>
 <p>Buying, selling or just trying to make sense of your tax bill? Call or text me at <a href="tel:+16058389140">605-838-9140</a>, or <a href="{book}" target="_blank" rel="noopener">book a quick call</a>. Se habla español.</p>
 <p class="note">Details come from the South Dakota Department of Revenue (owner-occupied fact sheet and 2026 property tax reduction programs, both July 2026; appeal process guide) and the Minnehaha County Treasurer’s website. Rules, dates and amounts can change. Confirm with your county Director of Equalization or Treasurer.</p>''',
   'body_es': '''<p>¿Acaba de comprar casa en Sioux Falls, Tea, Harrisburg o Brandon? Hay un formulario que no debe olvidar. En Dakota del Sur, la casa donde usted vive puede clasificarse como <strong>dueño ocupante</strong> (en inglés, <em>owner-occupied</em>), y eso baja sus impuestos de propiedad. No pasa automáticamente al comprar. Usted tiene que solicitarlo, y el periodo para hacerlo se abrió el 1 de noviembre.</p>
+<h2>Cómo se calcula su impuesto</h2>
+<p>Cada año el condado pone un <strong>valor de avalúo</strong> a su casa (le llega un aviso antes del 1 de marzo). El condado, la ciudad, el distrito escolar y otros ponen una <strong>tasa</strong> (<em>levy</em>), que se escribe en dólares por cada $1,000 de valor. La cuenta es así: <strong>valor × tasa total ÷ 1,000 = su impuesto</strong>.</p>
+<p>Como idea general, en el área de Sioux Falls los dueños pagan un poco más del <strong>1% del valor de su casa</strong> cada año. Su cuenta exacta depende de su condado, ciudad y distrito escolar, y de si tiene el estatus de dueño ocupante.</p>
+<p>Algo diferente aquí: en Dakota del Sur los impuestos se pagan <strong>un año después</strong>. Los impuestos de 2026 se pagan en 2027.</p>
 <h2>¿Qué es el estatus de dueño ocupante?</h2>
 <p>Es una clasificación de impuestos para la casa donde usted vive como residencia principal. Con ella, a su casa se le aplica una tasa más baja del impuesto escolar (el <em>school general fund levy</em>). El resto de su cuenta de impuestos no cambia, pero el ahorro es real y se repite cada año.</p>
 <ul>
@@ -247,6 +264,15 @@ POSTS = [
 <li><strong>Personas mayores y con discapacidad:</strong> Dueños de 65 años o más, o con una discapacidad, pueden congelar el valor de avalúo de su casa si cumplen con límites de ingreso. La fecha límite es el 1 de abril.</li>
 </ul>
 <p>El estado también aprobó un límite temporal de 3% al año en cuánto puede subir el valor de las casas de dueño ocupante para impuestos. Apareció por primera vez en los avisos de avalúo de 2026 y afecta los impuestos que se pagan en 2027.</p>
+<h2>Qué cambia en los impuestos de 2027</h2>
+<p>En 2026 la Legislatura aprobó dos leyes nuevas para bajar los impuestos de los dueños de casa:</p>
+<ul>
+<li><strong>Una tasa escolar más baja para dueños.</strong> Las leyes SB 245 y HB 1051 ponen más dinero del estado en las escuelas, y eso baja la tasa escolar para casas de dueño ocupante. El estado dice que todas estas casas verán la tasa más baja en su <strong>cuenta de impuestos de 2027</strong>.</li>
+<li><strong>Un impuesto opcional del condado.</strong> La ley SB 96 permite que cada condado agregue hasta 0.5% de impuesto sobre las ventas, y el dinero se usa como crédito en el impuesto del condado de los dueños de casa. Solo aplica en los condados que lo aprueben; pregunte en el condado de Minnehaha o Lincoln.</li>
+</ul>
+<p>Las dos ayudan sobre todo a las casas con <strong>estatus de dueño ocupante</strong>. Otra razón para asegurarse de tenerlo.</p>
+<h2>¿Va a comprar o vender? Cómo se dividen los impuestos al cierre</h2>
+<p>Como los impuestos se pagan un año después, el vendedor le da al comprador un <strong>crédito al cierre</strong> por los impuestos desde el 1 de enero hasta el día del cierre. Después el comprador paga esa cuenta cuando llega. Si compra, guarde ese dinero. Si vende, inclúyalo en sus cuentas. Vea mis guías de <a href="{blog}costos-de-cierre-sioux-falls/">costos de cierre</a> y de <a href="{blog}costo-de-vender-una-casa-dakota-del-sur/">cuánto cuesta vender una casa</a>.</p>
 <h2>Incluya los impuestos en su presupuesto</h2>
 <p>Los impuestos de propiedad son parte de su pago mensual, así que inclúyalos desde el principio. Use mi <a href="{home}#calculator">calculadora de hipoteca</a> para ver un estimado completo. Si piensa vender, empiece con un <a href="{home}valor-de-casa/">estimado gratis del valor de su casa</a>. Y si todavía está ahorrando, vea qué <a href="{home}ayuda-pago-inicial/">ayuda para el pago inicial</a> podría recibir.</p>
 <h2>¿Tiene preguntas?</h2>
@@ -495,5 +521,90 @@ POSTS = [
 <h2>Hagamos un plan</h2>
 <p>Si trabaja por su cuenta y quiere comprar en Sioux Falls, Tea, Harrisburg, Brandon, Hartford o cerca, le ayudo a conectar con un prestamista que trabaje con personas como usted y a planear su búsqueda. Llámeme o envíeme un texto al <a href="tel:+16058389140">605-838-9140</a>, o <a href="{book}" target="_blank" rel="noopener">agende una llamada rápida</a>. Se habla español.</p>
 <p class="note">Fuentes (en inglés): Guía de Venta de Fannie Mae, secciones B3-3.2-01 (prestatarios que trabajan por cuenta propia) y B3-3.1-02 (requisitos de declaraciones y transcripciones de impuestos); Freddie Mac, “Qualifying for a Mortgage When You’re Self-Employed” (myhome.freddiemac.com, revisado en diciembre de 2025). Los préstamos FHA, VA, USDA y otros tienen sus propias reglas, y cada prestamista puede pedir más. Esto es información general, no consejo de impuestos ni de préstamos, y las reglas pueden cambiar.</p>''',
+ },
+ {
+  'slug': 'cost-of-selling-a-house-south-dakota', 'es_slug': 'costo-de-vender-una-casa-dakota-del-sur',
+  'date': '2026-12-14', 'date_en': 'December 14, 2026', 'date_es': '14 de diciembre de 2026',
+  'tag': 'Seller Tips', 'tag_es': 'Para vendedores',
+  'title': 'What Does It Cost to Sell a House in South Dakota? A Sioux Falls Seller’s Guide',
+  'title_es': '¿Cuánto cuesta vender una casa en Dakota del Sur? Guía para vendedores en Sioux Falls',
+  'desc': 'Every cost of selling a home in Sioux Falls and South Dakota: agent commissions, the state transfer fee, title and closing fees, the property tax credit at closing, and how to see your real take-home amount.',
+  'desc_es': 'Todos los costos de vender una casa en Sioux Falls y Dakota del Sur: comisiones, la cuota estatal de transferencia, título y cierre, el crédito de impuestos al cierre y cómo saber cuánto le queda de verdad.',
+  'body': '''<p>When you sell a home, the sale price is not what lands in your bank account. A handful of costs come out at closing, and one of them, the property tax credit, surprises a lot of South Dakota sellers. Here is every cost to plan for, so you know your real number before you list.</p>
+<h2>The quick answer</h2>
+<p>Your biggest costs are usually <strong>agent commissions</strong>, then the <strong>property tax credit</strong> you give the buyer, then smaller fees for <strong>title, closing and the state transfer fee</strong>. Anything you agree to pay for the buyer, like repairs or closing cost help, comes on top. Your mortgage payoff comes out too, but that is your own loan, not a cost of selling.</p>
+<h2>1. Agent commissions</h2>
+<p>This is the largest selling cost for most people. Commissions are <strong>negotiable</strong> and are set in your listing agreement. Since 2024, what a buyer’s agent is paid is handled separately from your listing agent’s fee, so ask your agent to explain both before you sign. In South Dakota, real estate commissions are also subject to <strong>sales tax</strong>, so ask whether it is included in the number you are quoted.</p>
+<p>What you should get for that fee matters as much as the fee. When I list a home, it gets professional photos, ads and open houses. See what’s included on my <a href="{home}sellers/">sellers page</a>.</p>
+<h2>2. The South Dakota transfer fee</h2>
+<p>South Dakota charges a real estate transfer fee of <strong>50 cents for every $500 of value</strong> (0.1%). State law says the seller pays it. On a $350,000 home, that is <strong>$350</strong>. It is collected when the deed is recorded.</p>
+<h2>3. Title and closing fees</h2>
+<ul>
+<li><strong>Owner’s title insurance.</strong> This protects the buyer’s ownership. In South Dakota the cost is often split between buyer and seller, but your purchase agreement decides.</li>
+<li><strong>Closing fee.</strong> The title or closing company charges a fee to run the closing. It is often shared.</li>
+<li><strong>Deed and release fees.</strong> Preparing the deed and recording the release of your mortgage are small fees, usually paid by the seller.</li>
+</ul>
+<h2>4. The property tax credit (the South Dakota surprise)</h2>
+<p>South Dakota property taxes are paid <strong>one year behind</strong>. The taxes for this year are not due until next year. So at closing, you give the buyer a <strong>credit</strong> for the taxes from January 1 up to your closing date. The buyer then pays that bill when it comes due.</p>
+<p>Example: your yearly taxes are $4,200 and you close on July 1. You have owned the home for about half the year, so you would credit the buyer about <strong>$2,100</strong>. If you also still owe last year’s taxes, those are paid at closing too. Your closing statement shows the exact amounts.</p>
+<p>Want to know more about how taxes work here? Read my guide to <a href="{blog}owner-occupied-property-tax-sioux-falls/">Sioux Falls property taxes</a>.</p>
+<h2>5. Your mortgage payoff</h2>
+<p>Your lender sends a payoff statement with the exact amount, including interest up to the payoff date. If you have a home equity loan or line of credit, that gets paid off too. Ask for a payoff early so there are no surprises.</p>
+<h2>6. Costs you choose</h2>
+<ul>
+<li><strong>Repairs after the inspection</strong>, or a credit instead of repairs.</li>
+<li><strong>Help with the buyer’s closing costs</strong>, if you agree to it. In a slower market this can help you sell sooner.</li>
+<li><strong>Getting ready to sell</strong>: cleaning, paint, small fixes and yard work.</li>
+<li><strong>Moving</strong>, plus utilities and insurance until the day you close.</li>
+<li><strong>HOA</strong>: any dues owed and possibly a fee for the HOA paperwork.</li>
+</ul>
+<h2>How to keep more of your money</h2>
+<ul>
+<li><strong>Price it right from day one.</strong> Homes that sit tend to sell for less. Start with a <a href="{home}home-value/">free home value estimate</a>.</li>
+<li><strong>Fix the small stuff before you list</strong>, so it does not turn into a bigger ask after the inspection.</li>
+<li><strong>Read every line of your listing agreement</strong>, including the commission, the length and what marketing you get.</li>
+<li><strong>Ask for a seller net sheet.</strong> It lists every cost above for your home and shows what you will likely walk away with.</li>
+</ul>
+<h2>Get your real number</h2>
+<p>Thinking about selling in Sioux Falls, Tea, Harrisburg, Brandon or nearby? Call or text me at <a href="tel:+16058389140">605-838-9140</a>. I’ll put together a free seller net sheet for your home so you can see your take-home amount before you decide anything.</p>
+<p class="note">Sources: South Dakota Codified Law 43-4-21 (real estate transfer fee, paid by the grantor); Stewart Title, South Dakota real estate practices (owner’s policy customarily split); South Dakota Department of Revenue guidance on sales tax for real estate brokers; South Dakota county treasurer information on property taxes paid one year in arrears. This is general information, not legal or tax advice. Fees and customs vary; your closing statement shows your exact costs.</p>''',
+  'body_es': '''<p>Cuando vende su casa, el precio de venta no es lo que llega a su cuenta del banco. Al cierre se pagan algunos costos, y uno de ellos, el crédito de impuestos, sorprende a muchos vendedores en Dakota del Sur. Aquí están todos los costos, para que sepa cuánto le queda antes de poner su casa en venta.</p>
+<h2>La respuesta corta</h2>
+<p>El costo más grande casi siempre es la <strong>comisión de los agentes</strong>. Después viene el <strong>crédito de impuestos</strong> que le da al comprador, y luego cuotas más pequeñas de <strong>título, cierre y la cuota estatal de transferencia</strong>. Si acepta pagar algo por el comprador, como reparaciones o ayuda con su cierre, eso se suma. Su hipoteca también se paga al cierre, pero eso es su propio préstamo, no un costo de vender.</p>
+<h2>1. La comisión de los agentes</h2>
+<p>Para la mayoría de las personas, este es el costo más grande. Las comisiones <strong>se negocian</strong> y quedan escritas en su contrato de venta con el agente. Desde 2024, lo que se le paga al agente del comprador se acuerda aparte de la comisión de su agente, así que pida que le expliquen las dos cosas antes de firmar. En Dakota del Sur las comisiones también pagan <strong>impuesto sobre las ventas</strong>, así que pregunte si ya está incluido.</p>
+<p>Lo que recibe por esa comisión importa igual que el precio. Cuando yo vendo una casa, tiene fotos profesionales, anuncios y casas abiertas. Vea todo en mi <a href="{home}vendedores/">página para vendedores</a>.</p>
+<h2>2. La cuota de transferencia de Dakota del Sur</h2>
+<p>Dakota del Sur cobra una cuota de transferencia de <strong>50 centavos por cada $500 de valor</strong> (0.1%). La ley dice que la paga el vendedor. En una casa de $350,000 son <strong>$350</strong>. Se cobra cuando se registra la escritura.</p>
+<h2>3. Título y cierre</h2>
+<ul>
+<li><strong>Seguro de título del dueño.</strong> Protege al comprador como nuevo dueño. En Dakota del Sur muchas veces se divide entre comprador y vendedor, pero lo decide su contrato de compraventa.</li>
+<li><strong>Cuota de cierre.</strong> La compañía de título o de cierre cobra por hacer el cierre. Muchas veces se comparte.</li>
+<li><strong>Escritura y liberación de la hipoteca.</strong> Preparar la escritura y registrar que su hipoteca quedó pagada son cuotas pequeñas que normalmente paga el vendedor.</li>
+</ul>
+<h2>4. El crédito de impuestos (la sorpresa de Dakota del Sur)</h2>
+<p>En Dakota del Sur los impuestos de la propiedad se pagan <strong>un año después</strong>. Los impuestos de este año se pagan el año que viene. Por eso, al cierre usted le da al comprador un <strong>crédito</strong> por los impuestos desde el 1 de enero hasta el día del cierre. Después el comprador paga esa cuenta cuando llega.</p>
+<p>Ejemplo: sus impuestos son $4,200 al año y cierra el 1 de julio. Fue dueño casi la mitad del año, así que le daría al comprador un crédito de unos <strong>$2,100</strong>. Si todavía debe los impuestos del año pasado, también se pagan al cierre. Su hoja de cierre muestra las cantidades exactas.</p>
+<p>¿Quiere saber más de los impuestos aquí? Lea mi guía de <a href="{blog}impuestos-propiedad-dueno-ocupante-sioux-falls/">impuestos de la propiedad en Sioux Falls</a>.</p>
+<h2>5. Pagar su hipoteca</h2>
+<p>Su banco manda un estado de pago final (<em>payoff</em>) con la cantidad exacta, con el interés hasta ese día. Si tiene un préstamo o línea de crédito sobre su casa, también se paga. Pídalo con tiempo para evitar sorpresas.</p>
+<h2>6. Costos que usted decide</h2>
+<ul>
+<li><strong>Reparaciones después de la inspección</strong>, o un crédito en lugar de reparar.</li>
+<li><strong>Ayuda con los costos de cierre del comprador</strong>, si usted acepta. Cuando el mercado está más lento, esto puede ayudar a vender más rápido.</li>
+<li><strong>Preparar la casa</strong>: limpieza, pintura, arreglos pequeños y el jardín.</li>
+<li><strong>La mudanza</strong>, y los servicios y el seguro hasta el día del cierre.</li>
+<li><strong>La asociación (HOA)</strong>: cuotas pendientes y a veces un cargo por sus documentos.</li>
+</ul>
+<h2>Cómo quedarse con más dinero</h2>
+<ul>
+<li><strong>Ponga el precio correcto desde el principio.</strong> Las casas que tardan en venderse suelen venderse por menos. Empiece con un <a href="{home}valor-de-casa/">cálculo gratis del valor de su casa</a>.</li>
+<li><strong>Arregle las cosas pequeñas antes de vender</strong>, para que no se conviertan en algo más grande después de la inspección.</li>
+<li><strong>Lea todo su contrato con el agente</strong>: la comisión, cuánto tiempo dura y qué publicidad recibe.</li>
+<li><strong>Pida una hoja de ganancia para el vendedor</strong> (<em>seller net sheet</em>). Muestra todos estos costos para su casa y cuánto le quedaría.</li>
+</ul>
+<h2>Sepa cuánto le queda</h2>
+<p>¿Piensa vender en Sioux Falls, Tea, Harrisburg, Brandon o cerca? Llámeme o mándeme un texto al <a href="tel:+16058389140">605-838-9140</a>. Hablo español. Le preparo gratis una hoja de ganancia para su casa, para que vea cuánto le quedaría antes de decidir.</p>
+<p class="note">Fuentes (en inglés): Ley de Dakota del Sur 43-4-21 (cuota de transferencia, la paga quien vende); Stewart Title, prácticas de bienes raíces en Dakota del Sur (el seguro de título del dueño normalmente se divide); Departamento de Ingresos de Dakota del Sur sobre impuesto a las ventas para corredores; información de los tesoreros de condado sobre impuestos pagados un año después. Esto es información general, no consejo legal ni de impuestos. Los costos y las costumbres cambian; su hoja de cierre muestra sus costos exactos.</p>''',
  },
 ]
