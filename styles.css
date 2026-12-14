@@ -1289,3 +1289,8 @@ html[lang="es"] .blog-hero + .page-body .post-list > .post-card:first-child .pos
   .nav .links { order: 3; }
 }
 @media (max-width: 420px) { .lp-header .brand-text { font-size: .8rem; letter-spacing: .18em; } .lang-offer { font-size: .88rem; } }
+
+/* How I Work (homepage) */
+.how-work { padding: 110px 0; background: var(--navy); }
+.how-work .process { margin: 50px 0 44px; }
+@media (max-width: 600px) { .how-work { padding: 80px 0; } .hero-cta .btn { padding: 14px 22px; } }
