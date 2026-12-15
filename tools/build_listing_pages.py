@@ -918,6 +918,23 @@ def newcon_guides(homes, updated, links):
             summary = (f'<strong>{len(hs)} new construction homes</strong> (built {THIS_YEAR - 1} or later) are for sale right now in Sioux Falls and nearby towns'
                        + (f', from {lo} to {hi} (median {money(med)})' if prices else '') + '. Updated several times a day from the MLS.')
         table = ''.join(nb_row(sd, t, it, es) for (sd, t), it in rows)
+        # Live prices by town (median, houses vs townhomes/condos), so the page answers "how much do new homes cost here?"
+        by_t = defaultdict(list)
+        for x in hs:
+            if x.get('listPrice'): by_t[town_of(x)].append(x)
+        trows = ''
+        for t_, its in sorted(by_t.items(), key=lambda kv: -len(kv[1]))[:8]:
+            if len(its) < 2: continue
+            ps = sorted(i['listPrice'] for i in its)
+            nc = sum(1 for i in its if is_condo(i))
+            trows += (f'<tr><td>{e(t_)}</td><td>{len(its)}</td><td>{money(ps[len(ps) // 2])}</td><td>{money(ps[0])}</td>'
+                      f'<td>{len(its) - nc} / {nc}</td></tr>')
+        town_html = ''
+        if trows:
+            th = ''.join(f'<th>{h}</th>' for h in (T(es, 'Town', 'Pueblo'), T(es, 'Homes', 'Casas'), T(es, 'Median price', 'Precio medio'),
+                                                    T(es, 'Lowest price', 'Precio más bajo'), T(es, 'Houses / townhomes & condos', 'Casas / adosadas y condominios')))
+            town_html = (f'<h3>{T(es, "What new construction costs by town", "Cuánto cuestan las casas nuevas por pueblo")}</h3>\n'
+                         f'      <div class="nc-table-wrap"><table class="nc-table"><thead><tr>{th}</tr></thead><tbody>{trows}</tbody></table></div>')
         table_html = ''
         if table:
             heads = ''.join(f'<th>{h}</th>' for h in (T(es, 'Neighborhood', 'Vecindario'), T(es, 'Town', 'Pueblo'), T(es, 'Homes', 'Casas'), T(es, 'Price range', 'Precios')))
@@ -931,6 +948,7 @@ def newcon_guides(homes, updated, links):
                  f'      <div class="prose"><p>{summary}</p></div>\n'
                  f'      <div class="lp-grid">{cards}</div>\n'
                  f'      <p class="nc-more"><a class="btn btn-gold" href="{e(search)}">{see_all}</a></p>\n'
+                 f'      {town_html}\n'
                  f'      {table_html}\n'
                  f'      <p class="lp-disc">{disclaimer(es, updated)}</p>\n'
                  f'      <p class="lp-foot">*{e(pay_note(es))}</p>\n'
