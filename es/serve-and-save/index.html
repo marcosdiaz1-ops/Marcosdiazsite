@@ -51,6 +51,12 @@
 .ss-save{margin:0 0 14px;padding:12px 14px;border-radius:8px;background:rgba(217,149,90,.14);color:#fff;font-size:1.02rem}
 .ss-save strong{color:var(--gold-soft)}
 .ss-agent-note{display:none;margin:0 0 12px;font-size:.92rem;color:#e6e0d4}
+.ss-next{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.15);text-align:left}
+.ss-next-t{color:#fff;margin:0 0 10px}
+.ss-ok{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;color:#e6e0d4;margin:10px 0;text-transform:none;letter-spacing:0}
+.ss-ok input{margin-top:3px}
+.ss-alert-done{color:#fff;margin:0 0 10px}
+#ssBrowse{display:inline-block;margin-top:12px;color:var(--gold-soft)}
 .ss-who svg{display:block;margin:0 auto 8px;width:28px;height:28px}
 @media (max-width:760px){.lp .hv-hero{padding-top:84px}.lp .hv-hero .hv-points{display:grid;margin:14px 0}.lp .hv-hero h1{font-size:2.1rem}.lp-header .brand-text small{display:none}.ss-who{grid-template-columns:repeat(2,minmax(0,1fr))}.ss-jump{display:inline-block;margin:6px 0 4px}.ss-big strong{font-size:2.6rem}}
 </style>
@@ -128,6 +134,17 @@
           <h3>¡Gracias<span class="sent-name"></span>!</h3>
           <p>Le contactaré pronto para confirmar que califica y hablar de sus próximos pasos.</p>
           <p class="fine">¿Me necesita antes? Llame o mande un texto al <a href="tel:+16058389140">605-838-9140</a> y mencione Serve &amp; Save.</p>
+          <div class="ss-next">
+            <p class="ss-next-t"><strong>Mientras tanto: ¿quiere recibir casas nuevas en su precio?</strong></p>
+            <div id="ssAlertBox">
+              <label class="full">Correo para alertas de casas<input type="email" id="ssAlertEmail" autocomplete="email"></label>
+              <label class="ss-ok"><input type="checkbox" id="ssAlertOk"> Sí, envíenme casas nuevas de Marcos Diaz. Puedo cancelar cuando quiera. <a href="/es/privacidad.html" target="_blank">Privacidad</a></label>
+              <p class="error" id="ssAlertErr" role="alert"></p>
+              <button type="button" class="btn btn-gold" id="ssAlertBtn">Enviarme casas nuevas</button>
+            </div>
+            <p class="ss-alert-done" id="ssAlertDone" hidden>¡Listo! Pronto recibirá casas nuevas en su precio por correo.</p>
+            <a class="calc-link" id="ssBrowse" href="/es/buscar-casas/">Ver casas en venta ahora →</a>
+          </div>
         </div>
       </form>
     </div>
@@ -182,6 +199,35 @@
     var c = new URLSearchParams(location.search).get('utm_campaign'); if (c) bits.push('Campaign: ' + c.slice(0, 40));
     fd.set('message', bits.join(' · '));
     if (!fd.get('Timeline')) fd.set('Timeline', 'Price: ' + (fd.get('Price range') || '?'));
+  });
+  // After sending: one-tap listing alerts in their price range + a filtered search link
+  var ALERTS_URL = 'https://script.google.com/macros/s/AKfycbxklqP-b5JNN1e2hsuwLXQvC0P6_4ZmJBORJLDojLWMwqWiUx5JFn0oiKDVXvu4c-6-/exec';
+  var RANGE = {'Under $250K':['','250000'],'$250K-$350K':['250000','350000'],'$350K-$450K':['350000','450000'],'$450K+':['450000','']};
+  var lead = {};
+  form.addEventListener('wizard:submit', function (e) {
+    var fd = e.detail.fd;
+    lead = { name: (fd.get('Name')||'').trim(), email: (fd.get('email')||'').trim(), phone: (fd.get('Phone')||'').trim(), range: RANGE[fd.get('Price range')] || ['',''] };
+    document.getElementById('ssAlertEmail').value = lead.email;
+    var q = new URLSearchParams(); if (lead.range[0]) q.set('minprice', lead.range[0]); if (lead.range[1]) q.set('maxprice', lead.range[1]);
+    var b = document.getElementById('ssBrowse'); b.href = b.getAttribute('href').split('?')[0] + (q.toString() ? '?' + q : '');
+  });
+  document.getElementById('ssAlertBtn').addEventListener('click', function () {
+    var em = document.getElementById('ssAlertEmail'), ok = document.getElementById('ssAlertOk'), err = document.getElementById('ssAlertErr');
+    if (!em.value.trim() || !em.checkValidity()) { err.textContent = 'Por favor agregue un correo válido.'; em.focus(); return; }
+    if (!ok.checked) { err.textContent = 'Por favor marque la casilla para empezar sus alertas.'; return; }
+    err.textContent = '';
+    var uuid = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : '';
+    var d = new URLSearchParams();
+    if (uuid) d.set('id', uuid);
+    d.set('name', lead.name || 'Serve & Save'); d.set('email', em.value.trim()); d.set('phone', lead.phone || '');
+    if (lead.range && lead.range[0]) d.set('minprice', lead.range[0]);
+    if (lead.range && lead.range[1]) d.set('maxprice', lead.range[1]);
+    d.set('freq', 'Daily'); d.set('lang', 'es'); d.set('consent', 'yes');
+    d.set('source', 'Serve & Save page: ' + location.pathname);
+    fetch(ALERTS_URL, { method: 'POST', mode: 'no-cors', body: d, keepalive: true }).catch(function () {});
+    if (uuid) { try { localStorage.setItem('mdAlertId', uuid); } catch (_) {} }
+    document.getElementById('ssAlertBox').hidden = true; document.getElementById('ssAlertDone').hidden = false;
+    if (window.gtag) gtag('event', 'generate_lead', { method: 'listing_alert_serve_save' });
   });
 })();
 </script>
