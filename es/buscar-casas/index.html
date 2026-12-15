@@ -751,6 +751,8 @@
   function drawLabel() { document.getElementById('d-go-t').textContent = drawing ? t('Cancel', 'Cancelar') : (drawPts ? t('Draw again', 'Dibujar otra vez') : t('Draw', 'Dibujar')); }
   drawLabel();
   var mapEl = map.getContainer();
+  // Google Analytics: how many people use Draw (map_draw: start / done / too_short / cancel)
+  function drawEv(m) { try { if (window.gtag) gtag('event', 'map_draw', { method: m }); } catch (x) {} }
   function setDrawing(on) {
     drawing = on;
     mapEl.classList.toggle('drawing', on);
@@ -785,7 +787,8 @@
     if (!drawing || !trail) return;
     map.removeLayer(trail); trail = null;
     setDrawing(false);
-    if (rawPts.length < 5) { drawLabel(); return; }
+    if (rawPts.length < 5) { drawEv('too_short'); drawLabel(); return; }
+    drawEv('done');
     applyDrawing(simplify(rawPts, 30), true);
   }
   function applyDrawing(pts, fit) {
@@ -800,7 +803,7 @@
   mapEl.addEventListener('pointermove', moveTrace);
   mapEl.addEventListener('pointerup', endTrace);
   mapEl.addEventListener('pointercancel', endTrace);
-  document.getElementById('d-go').onclick = function () { setDrawing(!drawing); };
+  document.getElementById('d-go').onclick = function () { drawEv(drawing ? 'cancel' : 'start'); setDrawing(!drawing); };
   document.getElementById('d-clear').onclick = function () { clearDrawing(true); };
   // ---- Map tools: satellite view, near me, share this search ----
   var ICON = {
