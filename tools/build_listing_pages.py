@@ -598,6 +598,78 @@ def price_info(c, homes, es):
     ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in qa]}
     return html_, '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
 
+def live_info(c, homes, es):
+    """Every other list page (neighborhoods, school districts, acreage, condos, ranch homes, towns without a town guide):
+    a short "what to know" section built only from live MLS numbers, plus FAQ data for Google. Facts only; no claims
+    about who a place is good for (fair housing)."""
+    u = c.en_url
+    if len(homes) < 5 or u == '/homes-for-sale/' or re.search(r'/(new-this-week|price-cuts|under-\d+k|\d-bedrooms)/$', u): return '', ''
+    P = lambda x: x.get('property') or {}
+    prices = sorted(x['listPrice'] for x in homes if x.get('listPrice'))
+    if not prices: return '', ''
+    n, med = len(homes), prices[len(prices) // 2]
+    mid = lambda xs: xs[len(xs) // 2] if xs else 0
+    sqft = mid(sorted(P(x).get('area') for x in homes if P(x).get('area')))
+    beds = mid(sorted(P(x).get('bedrooms') for x in homes if P(x).get('bedrooms')))
+    yb = mid(sorted(P(x).get('yearBuilt') for x in homes if (P(x).get('yearBuilt') or 0) > 1800))
+    under = sum(1 for v in prices if v <= 300000)
+    def tops(key, k=3, minv=2):
+        cnt = defaultdict(int)
+        for x in homes:
+            v = key(x)
+            if v: cnt[v] += 1
+        return [(a, b) for a, b in sorted(cnt.items(), key=lambda kv: -kv[1]) if b >= minv][:k]
+    towns = tops(town_of)
+    subs = tops(lambda x: (lambda s_: s_ if s_ and len(s_) > 2 else '')(nice_sub(P(x).get('subdivision'))))
+    dists = tops(lambda x: nice_district((x.get('school') or {}).get('district')), 2, 1)
+    ac = mid(sorted(acres(x) for x in homes if acres(x)))
+    condo = sum(1 for x in homes if is_condo(x))
+    name = (c.h1[1] if es else c.h1[0])
+    kind = ('nbhd' if '/neighborhoods/' in u else 'dist' if '/school-districts/' in u else 'acre' if u.endswith('/acreage/')
+            else 'condo' if u.endswith('/condos-townhomes/') else 'ranch' if u.endswith('/ranch-homes/') else 'town')
+    lst = lambda xs: ', '.join(f'{a} ({b})' for a, b in xs)
+    place = re.sub(r'^(Homes for Sale in (the )?|Casas en venta en (el )?(distrito escolar |vecindario )?)', '', name)
+    if kind in ('acre', 'condo', 'ranch', 'town') and place == name: place = T(es, 'the Sioux Falls area', 'el área de Sioux Falls')
+    if kind == 'dist': place = T(es, f'the {place}', f'el distrito escolar {place}')
+    what = {'acre': T(es, 'acreage homes', 'casas con terreno'), 'condo': T(es, 'condos and townhomes', 'condominios y casas adosadas'), 'ranch': T(es, 'ranch-style homes', 'casas estilo rancho')}.get(kind, T(es, 'homes', 'casas'))
+    gm5 = T(es, '/blog/give-me-five-down-payment-assistance/', '/es/blog/give-me-five-ayuda-pago-inicial/')
+    va = T(es, '/va-loans-sioux-falls/', '/es/prestamo-va-sioux-falls/')
+    qa = []
+    if es:
+        h2 = f'{name}: lo que debe saber'
+        qa.append((f'¿Cuánto cuestan las {what} en venta en {place}?', f'Hoy hay {n} {what} en venta en {place}. El precio medio es {money(med)} y van de {money(prices[0])} a {money(prices[-1])}'
+                   + (f'. {under} cuestan $300,000 o menos.' if under else '.') + ' Estos números se actualizan cada día con el MLS.'))
+        size = ' '.join(x for x in ((f'La casa típica tiene {beds} recámaras' if beds else ''), (f'y unos {sqft:,} pies²' if sqft else ''), (f'y se construyó alrededor de {yb}' if yb else '')) if x)
+        if size: qa.append((f'¿Cómo son las casas en {place}?', size + '.'))
+        if kind == 'acre' and ac: qa.append(('¿Cuánto terreno tienen?', f'La casa típica de esta lista tiene unos {ac:g} acres.' + (f' Pueblos con más casas así: {lst(towns)}.' if towns else '')))
+        if kind == 'condo' and towns: qa.append(('¿Dónde hay más?', f'Ahora mismo: {lst(towns)}. Pregunte siempre qué cubre la cuota de la asociación (HOA).'))
+        if kind in ('nbhd',) and dists: qa.append(('¿A qué distrito escolar pertenecen?', 'Según el MLS: ' + ', '.join(a for a, b in dists) + '. Confirme siempre con el distrito.'))
+        if kind in ('dist', 'town') and subs: qa.append(('¿En qué vecindarios hay más casas en venta?', f'Ahora mismo: {lst(subs)}.'))
+        if kind == 'dist' and towns: qa.append(('¿En qué pueblos?', f'Ahora mismo: {lst(towns)}.'))
+        if kind == 'town' and condo: qa.append(('¿Son casas o condominios?', f'{n - condo} son casas y {condo} son condominios o casas adosadas.'))
+        qa.append(('¿Hay ayuda para el pago inicial?', 'Puede haber. El programa Give Me Five de South Dakota Housing puede ayudar a compradores de primera vez, y los veteranos pueden usar un préstamo VA. Hay que calificar y hay límites de ingresos y de precio.'))
+        qa.append(('¿Cómo puedo ver una de estas casas?', 'Toque cualquier casa y pida una cita, o llámeme o mándeme un texto al 605-838-9140. Hablo español.'))
+        links = f'<p><a href="{gm5}">Ayuda Give Me Five →</a> · <a href="{va}">Préstamos VA →</a></p>'
+    else:
+        h2 = f'{name}: what to know'
+        qa.append((f'How much do {what} for sale in {place} cost?', f'Right now there are {n} {what} for sale in {place}. The median list price is {money(med)}, with prices from {money(prices[0])} to {money(prices[-1])}'
+                   + (f'. {under} are listed at $300,000 or less.' if under else '.') + ' These numbers update every day from the MLS.'))
+        size = ' '.join(x for x in ((f'The typical home has {beds} bedrooms' if beds else ''), (f'and about {sqft:,} sq ft' if sqft else ''), (f'and was built around {yb}' if yb else '')) if x)
+        if size: qa.append((f'What are the homes in {place} like?', size + '.'))
+        if kind == 'acre' and ac: qa.append(('How much land do they have?', f'The typical home on this list sits on about {ac:g} acres.' + (f' Towns with the most: {lst(towns)}.' if towns else '')))
+        if kind == 'condo' and towns: qa.append(('Where are most of them?', f'Right now: {lst(towns)}. Always ask what the HOA dues cover.'))
+        if kind == 'nbhd' and dists: qa.append(('What school district are these homes in?', 'According to the MLS: ' + ', '.join(a for a, b in dists) + '. Always confirm with the district.'))
+        if kind in ('dist', 'town') and subs: qa.append(('Which neighborhoods have the most homes for sale?', f'Right now: {lst(subs)}.'))
+        if kind == 'dist' and towns: qa.append(('Which towns?', f'Right now: {lst(towns)}.'))
+        if kind == 'town' and condo: qa.append(('Are they houses or condos?', f'{n - condo} are houses and {condo} are condos or townhomes.'))
+        qa.append(('Can I get help with the down payment?', 'You may. South Dakota Housing’s Give Me Five program can help first-time buyers, and veterans can use a VA loan. You must qualify, and income and price limits apply.'))
+        qa.append(('How do I see one of these homes?', 'Tap any home to request a showing, or call or text me at 605-838-9140.'))
+        links = f'<p><a href="{gm5}">Give Me Five down payment help →</a> · <a href="{va}">VA loans →</a></p>'
+    body = ''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in qa)
+    html_ = f'<div class="lp-bedinfo"><h2 class="lp-gh">{e(h2)}</h2>{body}{links}</div>'
+    ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in qa]}
+    return html_, '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
+
 def coll_page(c, updated, es):
     homes = sorted(c.homes, key=lambda x: (x.get('listDate') or ''), reverse=True)
     n = len(homes)
@@ -627,6 +699,7 @@ def coll_page(c, updated, es):
     guide_html, faq_ld = area_guide(c.area, es) if c.area else ('', '')
     bed_html, bed_ld = bed_info(c, homes, es)
     if not bed_html: bed_html, bed_ld = price_info(c, homes, es)
+    if not bed_html and not guide_html: bed_html, bed_ld = live_info(c, homes, es)
     if not faq_ld: faq_ld = bed_ld
     if c.area and not guide_html: area_btn = f'<a class="lp-btn" href="{T(es, "/areas/", "/es/areas/")}{c.area}.html">{T(es, "Living in ", "Conozca ")}{e(c.q)}</a>'
     empty = T(es, 'No homes like this are for sale right now. Call or text me and I’ll let you know as soon as one comes up.',
