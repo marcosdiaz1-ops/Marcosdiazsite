@@ -32,7 +32,13 @@
 .lp-call{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 16px;font-size:.95rem;white-space:nowrap}
 .lp .hv-hero{padding-top:110px}
 .lp .site-footer{padding-top:28px}
-.ss-badge{width:120px;height:120px;display:block;margin:0 0 8px}
+.ss-badge{width:120px;height:120px;display:block}
+.ss-top{display:flex;align-items:center;gap:18px;margin:0 0 10px}
+.ss-me{display:flex;align-items:center;gap:12px;color:#fff;font-size:.95rem;line-height:1.35}
+.ss-me img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 15%;border:3px solid var(--gold-soft)}
+.ss-me small{display:block;color:#e6e0d4}
+.lp-trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;color:#e6e0d4;font-size:.92rem}
+.lp-trust li::before{content:"★ ";color:var(--gold-soft)}
 .ss-big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:6px 0 4px;color:#fff}
 .ss-big strong{font-size:3.4rem;line-height:1;color:var(--gold-soft)}
 .ss-examples{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
@@ -66,7 +72,7 @@
   <section class="contact hv-hero">
     <div class="wrap contact-grid">
       <div class="contact-text">
-        <img class="ss-badge" src="/images/serve-save-badge.svg" alt="Serve &amp; Save Home Program badge" width="120" height="120">
+        <div class="ss-top"><img class="ss-badge" src="/images/serve-save-badge.svg" alt="Serve &amp; Save Home Program badge" width="120" height="120"><span class="ss-me"><picture><source srcset="/images/marcos-headshot.webp" type="image/webp"><img src="/images/marcos-headshot.jpg" alt="Marcos Diaz" width="84" height="84"></picture><span>Marcos Diaz<small>REALTOR® · U.S. veteran</small></span></span></div>
         <p class="eyebrow light">Serve &amp; Save Home Program</p>
         <h1>If you serve, you save.</h1>
         <p>Buying a home in Sioux Falls or the surrounding area? As a U.S. veteran, I created this program to thank the people who take care of our community.</p>
@@ -75,6 +81,7 @@
         <ul class="ss-examples"><li><b>$1,000</b>on a $200K home</li><li><b>$1,500</b>on a $300K home</li><li><b>$2,000</b>on a $400K home</li></ul>
         <ul class="hv-points"><li>Free use of my moving trailer, for as long as you need it</li><li>Active or retired, plus spouses and surviving spouses</li><li>First-time and repeat buyers welcome</li></ul>
         <p class="lp-offer">Serve &amp; Save takes the place of my standard $500 home inspection credit for buyers who qualify.</p>
+        <ul class="lp-trust"><li>5.0 on Google</li><li>Keller Williams Realty Sioux Falls</li><li>Sioux Falls &amp; nearby towns</li></ul>
       </div>
       <form action="https://api.web3forms.com/submit" method="POST" class="form wizard" id="leadForm" data-kind="serve-save" data-sheet="https://script.google.com/macros/s/AKfycbw5PdoEEaGDAquTmKqO_1SkhtTaJG3G0584Xy4VIqG74FsaaH-tnxYpeIdrqTcCjZ0w/exec" novalidate>
         <input type="hidden" name="access_key" value="d0023d26-ed18-4970-8a35-c3de9e5f7e6c">
