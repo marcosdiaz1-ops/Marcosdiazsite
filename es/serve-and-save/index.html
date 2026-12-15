@@ -41,8 +41,12 @@
 .ss-who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 8px}
 .ss-who div{background:#f1f4f8;border-radius:10px;padding:16px 10px;text-align:center;font-weight:600;color:var(--navy, #13233F)}
 .lp .hv-steps{margin-bottom:48px}
+.ss-jump{display:none}
+.ss-save{margin:0 0 14px;padding:12px 14px;border-radius:8px;background:rgba(217,149,90,.14);color:#fff;font-size:1.02rem}
+.ss-save strong{color:var(--gold-soft)}
+.ss-agent-note{display:none;margin:0 0 12px;font-size:.92rem;color:#e6e0d4}
 .ss-who svg{display:block;margin:0 auto 8px;width:28px;height:28px}
-@media (max-width:760px){.lp .hv-hero{padding-top:84px}.lp .hv-hero .hv-points{display:grid;margin:14px 0}.lp .hv-hero h1{font-size:2.1rem}.lp-header .brand-text small{display:none}.ss-who{grid-template-columns:repeat(2,minmax(0,1fr))}.ss-big strong{font-size:2.6rem}}
+@media (max-width:760px){.lp .hv-hero{padding-top:84px}.lp .hv-hero .hv-points{display:grid;margin:14px 0}.lp .hv-hero h1{font-size:2.1rem}.lp-header .brand-text small{display:none}.ss-who{grid-template-columns:repeat(2,minmax(0,1fr))}.ss-jump{display:inline-block;margin:6px 0 4px}.ss-big strong{font-size:2.6rem}}
 </style>
 </head>
 <body class="lp">
@@ -53,10 +57,7 @@
       <img src="/images/logo.svg" alt="Marcos Diaz MD monogram logo" width="34" height="34">
       <span class="brand-text light">Marcos Diaz<small>Keller Williams Realty Sioux Falls</small></span>
     </a>
-    <span class="lp-header-right">
-      <a class="lp-lang" href="/serve-and-save/" lang="en" hreflang="en">English</a>
-      <a class="lp-call" href="tel:+16058389140">Llame / Texto</a>
-    </span>
+    <a class="lp-call" href="tel:+16058389140">Llame / Texto</a>
   </div>
 </header>
 
@@ -68,6 +69,7 @@
         <p class="eyebrow light">Programa Serve &amp; Save</p>
         <h1>Si usted sirve, usted ahorra.</h1>
         <p>¿Quiere comprar casa en Sioux Falls o los pueblos cercanos? Soy veterano de EE. UU. y creé este programa para dar las gracias a quienes cuidan a nuestra comunidad.</p>
+        <a href="#leadForm" class="btn btn-gold ss-jump">Vea si califica</a>
         <p class="ss-big"><strong>0.5%</strong> <span>del precio de compra para sus costos de cierre</span></p>
         <ul class="ss-examples"><li><b>$1,000</b>en una casa de $200K</li><li><b>$1,500</b>en una casa de $300K</li><li><b>$2,000</b>en una casa de $400K</li></ul>
         <ul class="hv-points"><li>Use mi remolque de mudanza gratis, por el tiempo que lo necesite</li><li>Activos o jubilados, y sus esposos o esposas, incluso viudos y viudas</li><li>Para su primera casa o la siguiente</li></ul>
@@ -82,7 +84,7 @@
         <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off">
 
         <div class="progress" aria-hidden="true"><span></span></div>
-        <p class="step-count">Paso <b>1</b> de 3</p>
+        <p class="step-count">Paso <b>1</b> de 4</p>
 
         <fieldset class="step active" data-step="1">
           <legend>Vea si califica. ¿Cómo sirve usted?</legend>
@@ -90,16 +92,23 @@
           <div class="nav-btns"><span></span><button type="button" class="btn btn-gold next" disabled>Continuar</button></div>
         </fieldset>
         <fieldset class="step" data-step="2">
-          <legend>¿Cuándo le gustaría comprar?</legend>
-          <div class="choices"><label class="choice"><input type="radio" name="Timeline" value="0-3 months"><span><strong>En los próximos 3 meses</strong><small>Listo para buscar</small></span></label><label class="choice"><input type="radio" name="Timeline" value="3-6 months"><span><strong>3–6 meses</strong><small>Planeando</small></span></label><label class="choice"><input type="radio" name="Timeline" value="6-12 months"><span><strong>6–12 meses</strong><small>Preparándose</small></span></label><label class="choice"><input type="radio" name="Timeline" value="Just starting"><span><strong>Apenas empezando</strong><small>Aprendiendo cómo funciona</small></span></label></div>
+          <legend>¿Más o menos en qué precio busca?</legend>
+          <div class="choices"><label class="choice"><input type="radio" name="Price range" value="Under $250K"><span><strong>Menos de $250K</strong><small>Ahorro de hasta $1,250</small></span></label><label class="choice"><input type="radio" name="Price range" value="$250K-$350K"><span><strong>$250K–$350K</strong><small>Ahorro de $1,250–$1,750</small></span></label><label class="choice"><input type="radio" name="Price range" value="$350K-$450K"><span><strong>$350K–$450K</strong><small>Ahorro de $1,750–$2,250</small></span></label><label class="choice"><input type="radio" name="Price range" value="$450K+"><span><strong>Más de $450K</strong><small>Ahorro de $2,250 o más</small></span></label></div>
           <div class="nav-btns"><button type="button" class="btn-back back">← Atrás</button><button type="button" class="btn btn-gold next" disabled>Continuar</button></div>
         </fieldset>
         <fieldset class="step" data-step="3">
+          <legend>¿Ya trabaja con un agente de bienes raíces?</legend>
+          <div class="choices"><label class="choice"><input type="radio" name="Has agent" value="No"><span><strong>Todavía no</strong><small>Busco un agente</small></span></label><label class="choice"><input type="radio" name="Has agent" value="Yes"><span><strong>Sí, ya tengo agente</strong><small>Tengo un acuerdo con un agente</small></span></label><label class="choice"><input type="radio" name="Has agent" value="Not sure"><span><strong>No estoy seguro</strong><small>Tengo preguntas</small></span></label></div>
+          <div class="nav-btns"><button type="button" class="btn-back back">← Atrás</button><button type="button" class="btn btn-gold next" disabled>Continuar</button></div>
+        </fieldset>
+        <fieldset class="step" data-step="4">
+          <p class="ss-save" id="ssSave"></p>
+          <p class="ss-agent-note" id="ssAgentNote">Si ya firmó con un agente, hable primero con su agente. Serve &amp; Save es para compradores que me eligen como su agente.</p>
           <legend>¿Cómo le contacto?</legend>
           <label class="full">Nombre y apellido<input type="text" name="Name" autocomplete="name" required></label>
           <div class="two">
             <label>Teléfono<input type="tel" name="Phone" autocomplete="tel" required></label>
-            <label>Correo<input type="email" name="email" autocomplete="email" required></label>
+            <label>Correo (opcional)<input type="email" name="email" autocomplete="email"></label>
           </div>
           <p class="error" role="alert"></p>
           <div class="nav-btns"><button type="button" class="btn-back back">← Atrás</button><button type="submit" class="btn btn-gold">Ver mi ahorro</button></div>
@@ -107,7 +116,7 @@
           <p class="fine">Gratis y sin compromiso. Su información es solo para mí y nunca se vende. <a href="/es/privacidad.html">Aviso de privacidad</a></p>
         </fieldset>
 
-        <div class="step sent" data-step="4" aria-live="polite">
+        <div class="step sent" data-step="5" aria-live="polite">
           <div class="check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
           <h3>¡Gracias<span class="sent-name"></span>!</h3>
           <p>Le contactaré pronto para confirmar que califica y hablar de sus próximos pasos.</p>
@@ -147,13 +156,27 @@
   </div>
 </footer>
 <script>
-// Put the extra answers into the lead sheet's Notes column (the sheet only has Looking to / Timeline / Notes)
-document.getElementById('leadForm').addEventListener('wizard:submit', function (e) {
-  var fd = e.detail.fd, bits = ['Página Serve & Save (español) ' + fd.get('Page')];
-  if (fd.get('Service')) bits.push('Sirve como: ' + fd.get('Service'));
-  var c = new URLSearchParams(location.search).get('utm_campaign'); if (c) bits.push('Campaign: ' + c.slice(0, 40));
-  fd.set('message', bits.join(' · '));
-});
+(function () {
+  var form = document.getElementById('leadForm'), SAVE = {'Under $250K':'hasta $1,250','$250K-$350K':'entre $1,250 y $1,750','$350K-$450K':'entre $1,750 y $2,250','$450K+':'$2,250 o más'};
+  // Show their estimated savings and the agent note on the last step
+  form.addEventListener('wizard:step', function () {
+    var pr = form.querySelector('input[name="Price range"]:checked'), ag = form.querySelector('input[name="Has agent"]:checked');
+    var v = pr ? SAVE[pr.value] : '';
+    document.getElementById('ssSave').innerHTML = v ? 'Con Serve &amp; Save podría ahorrar <strong>' + v + '</strong> en sus costos de cierre. ¿A dónde le envío los detalles?' : '';
+    document.getElementById('ssSave').style.display = v ? '' : 'none';
+    document.getElementById('ssAgentNote').style.display = ag && ag.value === 'Yes' ? 'block' : 'none';
+  });
+  // Put the extra answers into the lead sheet's Notes column (the sheet only has Looking to / Timeline / Notes)
+  form.addEventListener('wizard:submit', function (e) {
+    var fd = e.detail.fd, bits = ['Página Serve & Save (español) ' + fd.get('Page')];
+    if (fd.get('Service')) bits.push('Serves as: ' + fd.get('Service'));
+    if (fd.get('Price range')) bits.push('Price: ' + fd.get('Price range'));
+    if (fd.get('Has agent')) bits.push('Has agent: ' + fd.get('Has agent') + (fd.get('Has agent') === 'Yes' ? ' (do not solicit)' : ''));
+    var c = new URLSearchParams(location.search).get('utm_campaign'); if (c) bits.push('Campaign: ' + c.slice(0, 40));
+    fd.set('message', bits.join(' · '));
+    if (!fd.get('Timeline')) fd.set('Timeline', 'Price: ' + (fd.get('Price range') || '?'));
+  });
+})();
 </script>
 <script src="/site.js?v=BUILD" defer></script>
 </body>
