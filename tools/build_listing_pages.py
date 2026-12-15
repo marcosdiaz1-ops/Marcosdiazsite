@@ -275,6 +275,7 @@ CSS = '''<style>
 .lp-towns a{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;text-decoration:none;color:var(--navy)}
 .lp-disc{font-size:.85rem;color:#555;border-top:1px solid var(--line);padding-top:14px;margin:30px 0}
 .lp-body-sec{padding:10px 0 40px}
+.lp-bedinfo{max-width:760px;margin:34px 0 10px}.lp-bedinfo h3{font-size:17px;margin:18px 0 4px}.lp-bedinfo p{margin:0 0 8px;line-height:1.6}
 .lp-mo{font-style:normal;font-size:.9rem;color:var(--gold-ink,#8a6237)}
 .lp-pay{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:18px 0}
 .lp-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
@@ -503,6 +504,51 @@ def guide_btn(c, es):
     lab, u = g[1] if es else g[0]
     return f'<a class="lp-btn" href="{u}">{e(lab)} →</a>'
 
+def bed_info(c, homes, es):
+    """Bedroom pages ("3+ bedroom homes in Sioux Falls"): a short guide with live numbers + FAQ, so the page answers
+    what people searching that phrase want to know (price, size, where), not just a list of homes."""
+    m = re.search(r'/(\d)-bedrooms/$', c.en_url)
+    if not m or len(homes) < 5: return '', ''
+    b, town = m.group(1), (c.q or 'Sioux Falls')
+    prices = sorted(x['listPrice'] for x in homes if x.get('listPrice'))
+    if not prices: return '', ''
+    n, med = len(homes), prices[len(prices) // 2]
+    under = sum(1 for v in prices if v <= 300000)
+    areas = sorted(((x.get('property') or {}).get('area') or 0) for x in homes if (x.get('property') or {}).get('area'))
+    sqft = areas[len(areas) // 2] if areas else 0
+    gar = sum(1 for x in homes if ((x.get('property') or {}).get('garageSpaces') or 0) >= 2)
+    cnt = defaultdict(int)
+    for x in homes:
+        sd = nice_sub((x.get('property') or {}).get('subdivision'))
+        if sd and len(sd) > 2: cnt[sd] += 1
+    top = [(k, v) for k, v in sorted(cnt.items(), key=lambda kv: -kv[1]) if v >= 2][:3]
+    gm5 = T(es, '/blog/give-me-five-down-payment-assistance/', '/es/blog/give-me-five-ayuda-pago-inicial/')
+    va = T(es, '/va-loans-sioux-falls/', '/es/prestamo-va-sioux-falls/')
+    if es:
+        h2 = f'Casas de {b} recámaras o más en {town}: lo que debe saber'
+        qa = [(f'¿Cuánto cuesta una casa de {b} recámaras en {town}?',
+               f'Hoy el precio medio de las casas de {b} recámaras o más en venta en {town} es {money(med)}. Van de {money(prices[0])} a {money(prices[-1])}'
+               + (f', y {under} de las {n} cuestan $300,000 o menos.' if under else '.') + ' Estos números se actualizan cada día con el MLS.')]
+        if sqft: qa.append((f'¿De qué tamaño son?', f'La casa típica de esta lista tiene unos {sqft:,} pies²' + (f', y {gar} de las {n} tienen garaje para 2 autos o más.' if gar else '.')))
+        if top: qa.append((f'¿En qué vecindarios hay más casas de {b} recámaras en venta?', 'Ahora mismo: ' + ', '.join(f'{k} ({v})' for k, v in top) + '.'))
+        qa.append(('¿Hay ayuda para el pago inicial?', 'Sí, puede haber. El programa Give Me Five de South Dakota Housing puede ayudar a compradores de primera vez con el pago inicial, y los veteranos pueden usar un préstamo VA. Hay que calificar y hay límites de ingresos y de precio. Le ayudo a ver qué le queda.'))
+        qa.append(('¿Cómo puedo ver una de estas casas?', 'Toque cualquier casa y pida una cita, o llámeme o mándeme un texto al 605-838-9140. Hablo español.'))
+        links = f'<p><a href="{gm5}">Ayuda Give Me Five →</a> · <a href="{va}">Préstamos VA →</a></p>'
+    else:
+        h2 = f'{b}+ bedroom homes in {town}: what to know'
+        qa = [(f'How much does a {b} bedroom home cost in {town}?',
+               f'Right now the median list price for homes with {b}+ bedrooms for sale in {town} is {money(med)}. Prices run from {money(prices[0])} to {money(prices[-1])}'
+               + (f', and {under} of the {n} homes are listed at $300,000 or less.' if under else '.') + ' These numbers update every day from the MLS.')]
+        if sqft: qa.append(('How big are they?', f'The typical home on this list has about {sqft:,} sq ft' + (f', and {gar} of the {n} have a 2+ car garage.' if gar else '.')))
+        if top: qa.append((f'Which neighborhoods have the most {b} bedroom homes for sale?', 'Right now: ' + ', '.join(f'{k} ({v})' for k, v in top) + '.'))
+        qa.append(('Can I get help with the down payment?', 'You may. South Dakota Housing’s Give Me Five program can help first-time buyers with the down payment, and veterans can use a VA loan. You must qualify, and income and price limits apply. I’ll help you see what fits.'))
+        qa.append(('How do I see one of these homes?', 'Tap any home to request a showing, or call or text me at 605-838-9140.'))
+        links = f'<p><a href="{gm5}">Give Me Five down payment help →</a> · <a href="{va}">VA loans →</a></p>'
+    body = ''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in qa)
+    html_ = f'<div class="lp-bedinfo"><h2 class="lp-gh">{e(h2)}</h2>{body}{links}</div>'
+    ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in qa]}
+    return html_, '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
+
 def coll_page(c, updated, es):
     homes = sorted(c.homes, key=lambda x: (x.get('listDate') or ''), reverse=True)
     n = len(homes)
@@ -530,6 +576,8 @@ def coll_page(c, updated, es):
                             'Casas nuevas como estas, apenas salgan a la venta. Es gratis y puede parar cuando quiera.')) if homes and a else ''
     area_btn = ''
     guide_html, faq_ld = area_guide(c.area, es) if c.area else ('', '')
+    bed_html, bed_ld = bed_info(c, homes, es)
+    if not faq_ld: faq_ld = bed_ld
     if c.area and not guide_html: area_btn = f'<a class="lp-btn" href="{T(es, "/areas/", "/es/areas/")}{c.area}.html">{T(es, "Living in ", "Conozca ")}{e(c.q)}</a>'
     empty = T(es, 'No homes like this are for sale right now. Call or text me and I’ll let you know as soon as one comes up.',
                   'Ahora no hay casas así en venta. Llámeme o mándeme un texto y le aviso cuando salga una.')
@@ -542,6 +590,7 @@ def coll_page(c, updated, es):
     {quick_html}
     {f'<div class="lp-grid">{cards}</div>' if cards else f'<p>{empty}</p>'}
     {f'<p><a href="{e(search)}">{T(es, f"See all {n} homes on the map →", f"Ver las {n} casas en el mapa →")}</a></p>' if n > MAX_TOWN_CARDS else ''}
+    {bed_html}
     {groups_html}
     {alert}
   </div></section>

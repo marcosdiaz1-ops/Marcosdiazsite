@@ -1306,3 +1306,8 @@ html[lang="es"] .blog-hero + .page-body .post-list > .post-card:first-child .pos
   .hero-phone a { display: inline-block; padding: 11px 2px; margin: -11px 0; }
   .dot { height: 44px; }
 }
+
+/* Popular searches links under "Areas I Serve" on the homepage */
+.pop-searches { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 26px 0 6px; font-size: 15px; }
+.pop-searches span { color: #777; }
+.pop-searches a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
