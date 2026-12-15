@@ -1311,3 +1311,11 @@ html[lang="es"] .blog-hero + .page-body .post-list > .post-card:first-child .pos
 .pop-searches { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 26px 0 6px; font-size: 15px; }
 .pop-searches span { color: #777; }
 .pop-searches a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Serve & Save homepage band */
+.ss-band { background: var(--navy); padding: 56px 0; color: #d9d2c6; border-top: 4px solid #B87333; }
+.ss-band-inner { display: grid; grid-template-columns: auto 1fr auto; gap: 36px; align-items: center; }
+.ss-band h2 { color: #fff; margin: 4px 0 8px; font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.ss-band p { margin: 0; }
+.ss-band img { width: 110px; height: 110px; }
+@media (max-width: 760px) { .ss-band-inner { grid-template-columns: 1fr; gap: 20px; text-align: left; } .ss-band img { width: 90px; height: 90px; } }
