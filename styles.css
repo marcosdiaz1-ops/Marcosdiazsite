@@ -8,7 +8,7 @@
   --ivory: #f8f5f0;
   --sand: #efe9e0;
   --ink: #1a2237;
-  --text: #4a5063;
+  --text: #383e50;
   --line: #e2d8ca;
   --serif: "Cormorant Garamond", Georgia, serif;
   --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
@@ -1319,3 +1319,10 @@ html[lang="es"] .blog-hero + .page-body .post-list > .post-card:first-child .pos
 .ss-band p { margin: 0; }
 .ss-band img { width: 110px; height: 110px; }
 @media (max-width: 760px) { .ss-band-inner { grid-template-columns: 1fr; gap: 20px; text-align: left; } .ss-band img { width: 90px; height: 90px; } }
+
+/* Readability + shorter phone scroll (Dec 15, 2026) */
+@media (max-width: 760px) {
+  body { font-weight: 400; }
+  .reviews, .services, .feature, .results, .areas-sec, .home-blog, .contact, .market-band { padding-top: 62px; padding-bottom: 62px; }
+  .tools-band { padding-bottom: 62px; }
+}
