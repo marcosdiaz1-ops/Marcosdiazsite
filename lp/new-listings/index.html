@@ -101,6 +101,28 @@
       </form>
     </div>
   </section>
+  <!-- LIVE HOMES UNDER $300K (filled in by featured.js from the live MLS feed). Tapping a home goes back up to the form. -->
+  <section id="featured" class="featured lp-homes" data-maxprice="300000" data-link="#leadForm" aria-label="Homes for sale under $300K">
+    <div class="wrap">
+      <div class="fh-head">
+        <div>
+          <p class="eyebrow">On the market now</p>
+          <h2>The newest homes under $300K.</h2>
+          <p class="fh-sub">A few of the newest homes for sale around Sioux Falls. Like what you see? Fill out the form above and I&rsquo;ll send you every new one that fits.</p>
+          <p class="fh-fallback">New homes under $300K hit the market every week. Fill out the form above and I&rsquo;ll send them to you.</p>
+        </div>
+        <div class="fh-arrows">
+          <button type="button" class="fh-nav p" aria-label="Previous homes">&lsaquo;</button>
+          <button type="button" class="fh-nav n" aria-label="More homes">&rsaquo;</button>
+        </div>
+      </div>
+      <div class="fh-track"></div>
+      <div class="fh-foot">
+        <a href="#leadForm" class="btn btn-gold">Send Me Homes Like These</a>
+      </div>
+      <p class="fh-disc">Listing information is deemed reliable but not guaranteed and should be independently verified. Listings shown are courtesy of the listing brokerage named on each listing. Listing data provided by the REALTOR&reg; Association of the Sioux Empire MLS.</p>
+    </div>
+  </section>
   <section class="page-body">
     <div class="wrap">
       <div class="hv-steps">
@@ -134,5 +156,6 @@ document.getElementById('leadForm').addEventListener('wizard:submit', function (
 });
 </script>
 <script src="/site.js?v=BUILD" defer></script>
+<script src="/featured.js?v=BUILD" defer></script>
 </body>
 </html>

@@ -87,6 +87,8 @@ function looksLikeSpam(form, fd) {
       count.innerHTML = T.step(n + 1, steps.length);
       i = n;
       form.dispatchEvent(new CustomEvent('wizard:step', { detail: { step: steps[n] } }));
+      // which step people reach on each form (shows where they quit), e.g. form_step / method: ad-new-listings step 3
+      if (window.gtag && n > 0) gtag('event', 'form_step', { method: (form.dataset.kind || location.pathname) + ' step ' + (n + 1), form_kind: form.dataset.kind || location.pathname, step: n + 1 });
       if (n === steps.length - 1) setTimeout(() => form.querySelector('[name="Name"]').focus({ preventScroll: true }), 450);
     };
     steps.forEach((step, k) => {

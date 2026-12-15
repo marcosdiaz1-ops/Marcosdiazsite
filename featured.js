@@ -14,6 +14,9 @@
   // Town pages can narrow it down: data-cities="Tea" or data-points="lat,lng|lat,lng|..."
   var CITIES = box.getAttribute('data-cities');
   if (box.getAttribute('data-points')) AREA = box.getAttribute('data-points').split('|');
+  // Ad pages: data-maxprice="300000" limits the price; data-link="#leadForm" makes a tap go to the page's form instead of the search
+  var MAXPRICE = box.getAttribute('data-maxprice');
+  var LINK = box.getAttribute('data-link');
 
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var money = function (n) { return n ? '$' + Math.round(n).toLocaleString() : ''; };
@@ -46,7 +49,7 @@
     var photo = (h.photos || [])[0];
     var tag = isNew(h) ? t('New', 'Nueva') : ((h.originalListPrice && h.listPrice && h.originalListPrice > h.listPrice) ? t('Price cut', 'Bajó de precio') : '');
     var b = baths(h);
-    return '<a class="fh-card" href="' + SEARCH + '#home=' + encodeURIComponent(h.mlsId) + '">' +
+    return '<a class="fh-card" href="' + (LINK ? esc(LINK) : SEARCH + '#home=' + encodeURIComponent(h.mlsId)) + '">' +
       '<div class="fh-ph">' + (photo ? '<img src="' + esc(px(photo, 800)) + '" alt="' + esc(t('Photo of ', 'Foto de ') + (addr || a.city || t('home for sale', 'casa en venta'))) + '" loading="lazy">' : '') +
       (tag ? '<span class="fh-tag">' + tag + '</span>' : '') + '</div>' +
       '<div class="fh-in"><div class="fh-pr">' + money(h.listPrice) + '</div>' +
@@ -60,6 +63,7 @@
   q.set('type', 'residential');
   if (CITIES && !box.getAttribute('data-points')) CITIES.split('|').forEach(function (c) { q.append('cities', c); });
   else AREA.forEach(function (pt) { q.append('points', pt); });
+  if (MAXPRICE) q.set('maxprice', MAXPRICE);
   q.set('sort', '-listdate');
   q.set('limit', '12');
   q.set('include', 'compliance');
