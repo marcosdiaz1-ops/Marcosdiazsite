@@ -109,7 +109,7 @@ def page(es, slug, other, p):
 <meta property="og:image" content="https://605homesearch.com/images/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{url}">
-<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/images/favicon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="/fonts/fonts.css?v=BUILD">
 <link rel="stylesheet" href="/styles.css?v=BUILD">
 {CSS}
@@ -119,7 +119,7 @@ def page(es, slug, other, p):
 <header class="lp-header">
   <div class="wrap">
     <a href="{'/es/' if es else '/'}" class="brand">
-      <img src="/images/logo.svg" alt="Marcos Diaz MD monogram logo" width="34" height="34">
+      <img src="/images/logo.svg?v=2" alt="Marcos Diaz MD monogram logo" width="34" height="34">
       <span class="brand-text light">Marcos Diaz<small>Keller Williams Realty Sioux Falls</small></span>
     </a>
     <a class="lp-call" href="tel:+16058389140">{L('Call / Text', 'Llamar / Texto')}</a>

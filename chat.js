@@ -49,7 +49,7 @@
       '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 7a1.3 1.3 0 1 0 0 .01zm5 0a1.3 1.3 0 1 0 0 .01zm5 0a1.3 1.3 0 1 0 0 .01z"/></svg>' +
       '<span class="mdc-bubble-txt">' + t('Questions?', '¿Preguntas?') + '</span></button>' +
     '<section class="mdc-panel" id="mdc-panel" role="dialog" aria-label="' + t('Chat with Marcos\'s assistant', 'Chat con el asistente de Marcos') + '" hidden>' +
-      '<header class="mdc-head"><img src="/images/logo.svg" alt="" width="30" height="30">' +
+      '<header class="mdc-head"><img src="/images/logo.svg?v=2" alt="" width="30" height="30">' +
         '<div><strong>' + t("Marcos's assistant", 'Asistente de Marcos') + '</strong><small>' + t('Automated · English & Español', 'Automático · Español & English') + '</small></div>' +
         '<button type="button" class="mdc-x" aria-label="' + t('Close chat', 'Cerrar chat') + '">×</button></header>' +
       '<div class="mdc-log" aria-live="polite"></div>' +

@@ -187,7 +187,7 @@ def build(slug, es):
     others = []
     for o in STRIP:
         if o == slug: continue
-        img = f'<img src="{photo(o, 600)}" srcset="{srcset(o)}" sizes="(max-width: 900px) 50vw, 25vw" alt="" loading="lazy" width="600" height="450">' if PHOTOS.get(o) else f'<span class="tp-blank"><img src="{up}images/logo.svg" alt="" width="56" height="56"></span>'
+        img = f'<img src="{photo(o, 600)}" srcset="{srcset(o)}" sizes="(max-width: 900px) 50vw, 25vw" alt="" loading="lazy" width="600" height="450">' if PHOTOS.get(o) else f'<span class="tp-blank"><img src="{up}images/logo.svg?v=2" alt="" width="56" height="56"></span>'
         others.append(f'<a href="{o}.html" class="tp-other"><span class="tp-oimg">{img}</span><span class="tp-oname">{(NAMES_ES if es else NAMES)[o]}</span></a>')
     living_h, living = t['living']; know_h, know = t['know']; sch_h, sch = t['schools']; faq_h, faq = t['faq']; cta_h, cta = t['cta']
     main = f'''<main class="town-page">

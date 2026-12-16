@@ -935,7 +935,7 @@ html, body { overflow-x: clip; }
 .hood-arrows button:hover { background: var(--gold-btn); border-color: var(--gold-btn); color: #fff; }
 .hood-arrows svg, .hood-list svg, .hood-card svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .hood-side { position: relative; }
-.hood-side::before { content: ""; position: absolute; left: -10px; bottom: -20px; width: 78%; aspect-ratio: 1; background: url("images/logo.svg") no-repeat center / contain; opacity: .06; pointer-events: none; }
+.hood-side::before { content: ""; position: absolute; left: -10px; bottom: -20px; width: 78%; aspect-ratio: 1; background: url("images/logo.svg?v=2") no-repeat center / contain; opacity: .06; pointer-events: none; }
 .hood-list { list-style: none; margin: 0; padding: 0; position: relative; }
 .hood-list li { border-bottom: 1px solid var(--line); }
 .hood-list li:first-child { border-top: 1px solid var(--line); }
