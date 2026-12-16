@@ -79,11 +79,13 @@ for path, es in ((ROOT / 'index.html', False), (ROOT / 'es/index.html', True)):
     ES_AB = 'ene feb mar abr may jun jul ago sep oct nov dic'.split()
     eyebrow = (f'Reporte de {ES_FULL[mo]} · actualizado {up.day} {ES_AB[up.month-1]}' if es
                else f'{EN_FULL[mo]} report · Updated {EN_AB[up.month-1]} {up.day}')
-    rows = (f'<div><dt>{med}</dt><dd>Precio mediano · {fix(B["median_chg"])}</dd></div>\n'
-            f'        <div><dt>{B["sold"]}</dt><dd>Casas vendidas · {fix(B["sold_chg"])}</dd></div>\n'
+    # Say what each change is compared to (same month last year)
+    vs = f' vs. {ES_AB[mo]}. {int(yr)-1}' if es else f' vs. {EN_AB[mo]} {int(yr)-1}'
+    rows = (f'<div><dt>{med}</dt><dd>Precio mediano · {fix(B["median_chg"])}{vs}</dd></div>\n'
+            f'        <div><dt>{B["sold"]}</dt><dd>Casas vendidas · {fix(B["sold_chg"])}{vs}</dd></div>\n'
             f'        <div><dt>{B["supply"]}</dt><dd>Meses de inventario</dd></div>') if es else (
-            f'<div><dt>{med}</dt><dd>Median price · {fix(B["median_chg"])}</dd></div>\n'
-            f'        <div><dt>{B["sold"]}</dt><dd>Homes sold · {fix(B["sold_chg"])}</dd></div>\n'
+            f'<div><dt>{med}</dt><dd>Median price · {fix(B["median_chg"])}{vs}</dd></div>\n'
+            f'        <div><dt>{B["sold"]}</dt><dd>Homes sold · {fix(B["sold_chg"])}{vs}</dd></div>\n'
             f'        <div><dt>{B["supply"]}</dt><dd>Months of supply</dd></div>')
     t, k1 = re.subn(r'(<section class="market-band">.*?<p class="eyebrow light">)[^<]*', lambda m: m.group(1) + eyebrow, t, count=1, flags=re.S)
     t, k2 = re.subn(r'(<section class="market-band">.*?<dl class="mini">\s*).*?(\s*</dl>)', lambda m: m.group(1) + rows + m.group(2), t, count=1, flags=re.S)
