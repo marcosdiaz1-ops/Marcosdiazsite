@@ -102,6 +102,25 @@
   };
   window.mdTrack = function (name, method) { window.gtag('event', name, { method: method || name }); };
 
+  // Visitors sent by AI assistants (ChatGPT, Perplexity, Gemini, Claude, Copilot...): one "ai_referral" event per
+  // visit in Google Analytics, with the assistant's name in "ai_source". See it in GA → Reports → Engagement → Events.
+  try {
+    var AI = [['chatgpt', /(^|\.)chatgpt\.com$|(^|\.)openai\.com$/], ['perplexity', /(^|\.)perplexity\.ai$/],
+      ['gemini', /^gemini\.google\.com$|^bard\.google\.com$/], ['claude', /(^|\.)claude\.ai$/],
+      ['copilot', /^copilot\.microsoft\.com$|(^|\.)copilot\.cloud\.microsoft$/], ['meta_ai', /(^|\.)meta\.ai$/],
+      ['grok', /(^|\.)grok\.com$/], ['deepseek', /(^|\.)deepseek\.com$/], ['you', /(^|\.)you\.com$/]];
+    var refHost = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : '';
+    var utm = (new URLSearchParams(location.search).get('utm_source') || '').toLowerCase().replace(/^www\./, '');
+    var aiSrc = '';
+    for (var i = 0; i < AI.length && !aiSrc; i++) {
+      if ((refHost && AI[i][1].test(refHost)) || (utm && AI[i][1].test(utm))) aiSrc = AI[i][0];
+    }
+    if (aiSrc && !sessionStorage.getItem('mdAiRef')) {
+      sessionStorage.setItem('mdAiRef', aiSrc);
+      if (GA_ID) ga('event', 'ai_referral', { ai_source: aiSrc, landing_page: location.pathname });
+    }
+  } catch (e) {}
+
   // Main contact / home value forms (site.js wizard) — fires only after the lead is sent
   document.addEventListener('wizard:sent', function (e) {
     var f = e.target, kind = (f && f.dataset && f.dataset.kind) || 'contact';

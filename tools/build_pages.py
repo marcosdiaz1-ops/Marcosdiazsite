@@ -725,7 +725,7 @@ alts = ('<link rel="alternate" hreflang="en" href="https://605homesearch.com/mar
         '<link rel="alternate" hreflang="x-default" href="https://605homesearch.com/market/">\n')
 art = lambda headline, lang, url: ld({"@context": "https://schema.org", "@type": "Article", "headline": headline, "inLanguage": lang,
     "datePublished": "2026-11-04", "dateModified": "2026-11-04", "mainEntityOfPage": url,
-    "author": {"@type": "Person", "name": "Marcos Diaz", "url": "https://605homesearch.com/"},
+    "author": {"@type": "Person", "@id": "https://605homesearch.com/about/#marcos", "name": "Marcos Diaz", "url": "https://605homesearch.com/about/"},
     "publisher": {"@type": "Organization", "name": "Marcos Diaz, Keller Williams Realty Sioux Falls", "logo": {"@type": "ImageObject", "url": "https://605homesearch.com/images/og-image.jpg"}},
     "image": "https://605homesearch.com/images/og-image.jpg"})
 page('market/index.html', 'Sioux Falls Housing Market Update: September 2026 | Marcos Diaz, Broker Associate',

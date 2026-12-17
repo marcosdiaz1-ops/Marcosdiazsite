@@ -40,7 +40,7 @@ def blog_ld(post, es, url):
                "headline": post['title_es' if es else 'title'], "description": post['desc_es' if es else 'desc'],
                "inLanguage": 'es' if es else 'en', "datePublished": post['date'], "dateModified": post['date'],
                "mainEntityOfPage": url, "image": SITE + "/images/og-image.jpg",
-               "author": {"@type": "Person", "name": "Marcos Diaz", "url": SITE + "/"},
+               "author": {"@type": "Person", "@id": SITE + "/about/#marcos", "name": "Marcos Diaz", "url": SITE + "/about/"},
                "publisher": {"@type": "Organization", "name": "Marcos Diaz, Keller Williams Realty Sioux Falls",
                              "logo": {"@type": "ImageObject", "url": SITE + "/images/og-image.jpg"}}})
 
