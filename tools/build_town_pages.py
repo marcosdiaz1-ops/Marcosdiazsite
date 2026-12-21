@@ -21,13 +21,14 @@ TOWNS = {
  'garretson':             ('Garretson',   'Garretson',   'Garretson',      (43.705, -96.520, 43.730, -96.485)),
  'hartford':              ('Hartford',    'Hartford',    'West Central',   (43.610, -96.965, 43.637, -96.920)),
  'crooks':                ('Crooks',      'Crooks',      'Tri-Valley',     (43.652, -96.830, 43.677, -96.792)),
+ 'baltic':                ('Baltic',      'Baltic',      'Baltic',         (43.748, -96.765, 43.775, -96.715)),
  'lennox':                ('Lennox',      'Lennox',      'Lennox',         (43.342, -96.910, 43.367, -96.873)),
  'canton':                ('Canton',      'Canton',      'Canton',         (43.287, -96.615, 43.315, -96.570)),
 }
 # Shown in the "Explore other towns" strip (SW/SE Sioux Falls pages still exist but aren't listed here)
-STRIP = ['sioux-falls', 'tea', 'harrisburg', 'brandon', 'dell-rapids', 'garretson', 'hartford', 'crooks', 'lennox', 'canton']
+STRIP = ['sioux-falls', 'tea', 'harrisburg', 'brandon', 'dell-rapids', 'garretson', 'hartford', 'crooks', 'baltic', 'lennox', 'canton']
 NAMES = {'sioux-falls': 'Sioux Falls', 'tea': 'Tea', 'harrisburg': 'Harrisburg', 'brandon': 'Brandon', 'dell-rapids': 'Dell Rapids', 'garretson': 'Garretson',
-         'hartford': 'Hartford', 'crooks': 'Crooks', 'lennox': 'Lennox', 'canton': 'Canton',
+         'hartford': 'Hartford', 'crooks': 'Crooks', 'baltic': 'Baltic', 'lennox': 'Lennox', 'canton': 'Canton',
          'southwest-sioux-falls': 'Southwest Sioux Falls', 'southeast-sioux-falls': 'Southeast Sioux Falls'}
 NAMES_ES = dict(NAMES, **{'southwest-sioux-falls': 'Suroeste de Sioux Falls', 'southeast-sioux-falls': 'Sureste de Sioux Falls'})
 
@@ -42,6 +43,7 @@ CENSUS = {
  'Garretson':   dict(pop=1176, age=48.5, inc=59741, val=203800, own=62.7, hh=568, rent=697, yr=1973, ba=28.2),
  'Hartford':    dict(pop=3478, age=39.5, inc=99893, val=257700, own=76.8, hh=1373, rent=938, yr=1997, ba=34.3),
  'Crooks':      dict(pop=1268, age=43.6, inc=98984, val=295400, own=83.2, hh=501, rent=1135, yr=1991, ba=36.5),
+ 'Baltic':      dict(pop=1502, age=None, inc=107768, val=254200, own=81.1, hh=487, rent=1232, yr=1997, ba=None),
  'Lennox':      dict(pop=2468, age=38.0, inc=81761, val=235900, own=74.3, hh=983, rent=745, yr=1977, ba=24.1),
  'Canton':      dict(pop=3033, age=42.2, inc=60850, val=191400, own=68.1, hh=1409, rent=673, yr=1960, ba=16.9),
 }
@@ -113,7 +115,7 @@ def extract(doc):
 def stats(es, d):
     items = [
         (num(d['pop']), T(es, 'Population', 'Población')),
-        (f"{d['age']:g}", T(es, 'Median age', 'Edad media')),
+        (f"{d['age']:g}" if d.get('age') else None, T(es, 'Median age', 'Edad media')),
         (money(d['inc']), T(es, 'Median household income', 'Ingreso medio por hogar')),
         (money(d['val']), T(es, 'Median home value', 'Valor medio de las casas')),
         (f"{d['own']:g}%", T(es, 'Own their home', 'Son dueños de su casa')),
@@ -180,8 +182,11 @@ def build(slug, es):
                     f'Fuente: Oficina del Censo de EE. UU., American Community Survey (estimados {ACS}), ciudad de {city}.')
     if sub:
         census_note += T(es, ' These numbers are for all of Sioux Falls.', ' Estos números son de todo Sioux Falls.')
-    intro = T(es, f"{num(d['pop'])} people live in {city}, where the median age is {d['age']:g} and the median home value is {money(d['val'])}.",
-              f"En {city} viven {num(d['pop'])} personas. La edad media es {d['age']:g} años y el valor medio de las casas es {money(d['val'])}.")
+    if not d.get('age'):
+        intro = T(es, f"{num(d['pop'])} people live in {city}, and the median home value is {money(d['val'])}.", f"En {city} viven {num(d['pop'])} personas, y el valor medio de las casas es {money(d['val'])}.")
+    else:
+        intro = T(es, f"{num(d['pop'])} people live in {city}, where the median age is {d['age']:g} and the median home value is {money(d['val'])}.",
+                  f"En {city} viven {num(d['pop'])} personas. La edad media es {d['age']:g} años y el valor medio de las casas es {money(d['val'])}.")
     mapsrc = f'https://www.openstreetmap.org/export/embed.html?bbox={w_}%2C{s_}%2C{e_}%2C{n_}&amp;layer=mapnik'
     maplink = f'https://www.openstreetmap.org/?#map=14/{(s_+n_)/2:.4f}/{(w_+e_)/2:.4f}'
     others = []
@@ -245,7 +250,7 @@ def build(slug, es):
 
   <section class="tp-sec tp-around">
     <div class="wrap">
-      <div class="tp-head"><p class="eyebrow">{T(es, 'Around town', 'Alrededor')}</p><h2>{T(es, f'Around {name}', f'Alrededor de {name}')}</h2><p>{T(es, f'A few favorite spots in and around {name}: parks, places to eat and things to do.', f'Algunos lugares favoritos en {name} y sus alrededores: parques, dónde comer y qué hacer.')}</p></div>
+      <div class="tp-head"><p class="eyebrow">{T(es, 'Around town', 'Alrededor')}</p><h2>{T(es, f'Around {name}', f'Alrededor de {name}')}</h2><p>{T(es, f'A few favorite spots in and around {name}: ' + ('parks, places to eat and things to do.' if any(x[0] == 'eat' for x in SPOTS.get(slug, [])) else 'parks and things to do.'), f'Algunos lugares favoritos en {name} y sus alrededores: ' + ('parques, dónde comer y qué hacer.' if any(x[0] == 'eat' for x in SPOTS.get(slug, [])) else 'parques y qué hacer.'))}</p></div>
       <div class="tp-spots">{spots_html(es, slug)}</div>
       <div class="tp-map"><iframe title="{T(es, f'Map of {name}', f'Mapa de {name}')}" src="{mapsrc}" loading="lazy"></iframe></div>
       <p class="tp-note"><a href="{maplink}" target="_blank" rel="noopener">{T(es, 'View larger map', 'Ver mapa más grande')}</a> · © OpenStreetMap contributors · {T(es, 'Places can change, so check hours before you go.', 'Los lugares pueden cambiar; revise el horario antes de ir.')}</p>

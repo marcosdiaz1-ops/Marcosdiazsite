@@ -497,5 +497,31 @@
    "The town festival each June, with a parade, golf tournament and street dance.",
    "La fiesta del pueblo cada junio, con desfile, torneo de golf y baile en la calle."
   ]
+ ],
+ "baltic": [
+  [
+   "out",
+   "River Park",
+   "Lighted baseball diamond, playground, fishing and a 21-site campground by the Big Sioux River.",
+   "Campo de béisbol con luces, juegos, pesca y un campamento de 21 espacios junto al río Big Sioux."
+  ],
+  [
+   "out",
+   "Baltic Heights Park",
+   "15 acres with a 9-hole disc golf course, sand volleyball, ball diamonds and picnic shelters.",
+   "15 acres con disc golf de 9 hoyos, voleibol de arena, campos de pelota y techos para picnic."
+  ],
+  [
+   "out",
+   "Centennial Park",
+   "Murphy's Pond, a gazebo, picnic spots and the Avenue of Flags on Lovely Avenue.",
+   "El estanque Murphy's Pond, un quiosco, lugares para picnic y la Avenida de las Banderas en Lovely Avenue."
+  ],
+  [
+   "life",
+   "Dog Days",
+   "Town festival in August, with a 5K road race.",
+   "Fiesta del pueblo en agosto, con una carrera de 5 km."
+  ]
  ]
 }

@@ -41,11 +41,12 @@ helps them find and sign up for it.
 
 ## Areas served
 Sioux Falls (including southwest and southeast Sioux Falls), Tea, Harrisburg, Brandon,
-Dell Rapids, Hartford, Crooks, Garretson, Lennox, and Canton, South Dakota.
+Dell Rapids, Baltic, Hartford, Crooks, Garretson, Lennox, and Canton, South Dakota.
 
 ## Search homes for sale
 - [Search all homes for sale (map + photos, live MLS data)](https://605homesearch.com/search/): from the REALTOR® Association of the Sioux Empire MLS. Visitors can save homes, get new-listing email alerts, and request a showing any day from 9am to 8pm.
 - [Homes for sale by town, neighborhood, school district and price](https://605homesearch.com/homes-for-sale/)
+- [Condos and townhomes for sale in Sioux Falls](https://605homesearch.com/homes-for-sale/sioux-falls-sd/condos-townhomes/)
 - [Buscar casas (español)](https://605homesearch.com/es/buscar-casas/)
 
 ## Buyers
@@ -82,12 +83,14 @@ Dell Rapids, Hartford, Crooks, Garretson, Lennox, and Canton, South Dakota.
 - [Dell Rapids](https://605homesearch.com/homes-for-sale/dell-rapids-sd/)
 - [Hartford](https://605homesearch.com/homes-for-sale/hartford-sd/)
 - [Crooks](https://605homesearch.com/homes-for-sale/crooks-sd/)
+- [Baltic](https://605homesearch.com/homes-for-sale/baltic-sd/)
 - [Garretson](https://605homesearch.com/homes-for-sale/garretson-sd/)
 - [Lennox](https://605homesearch.com/homes-for-sale/lennox-sd/)
 - [Canton](https://605homesearch.com/homes-for-sale/canton-sd/)
 
 ## En español
 - [Inicio](https://605homesearch.com/es/)
+- [Agente que habla español en Sioux Falls](https://605homesearch.com/es/agente-que-habla-espanol-sioux-falls/) ([English](https://605homesearch.com/spanish-speaking-agent-sioux-falls/))
 - [Ayuda para el pago inicial](https://605homesearch.com/es/ayuda-pago-inicial/)
 - [Préstamo ITIN en Sioux Falls](https://605homesearch.com/es/prestamo-itin-sioux-falls/)
 - [Comprar casa con poco crédito](https://605homesearch.com/es/comprar-casa-con-poco-credito/)

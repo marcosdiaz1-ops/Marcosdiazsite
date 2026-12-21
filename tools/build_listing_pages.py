@@ -72,10 +72,11 @@ TOWNS = {
     'Sioux Falls': ('sioux-falls-sd', 'sioux-falls'), 'Tea': ('tea-sd', 'tea'), 'Harrisburg': ('harrisburg-sd', 'harrisburg'),
     'Brandon': ('brandon-sd', 'brandon'), 'Dell Rapids': ('dell-rapids-sd', 'dell-rapids'), 'Garretson': ('garretson-sd', 'garretson'), 'Hartford': ('hartford-sd', 'hartford'),
     'Crooks': ('crooks-sd', 'crooks'), 'Lennox': ('lennox-sd', 'lennox'), 'Canton': ('canton-sd', 'canton'),
+    'Baltic': ('baltic-sd', 'baltic'),
 }
 AREA_TO_TOWN = {'sioux-falls': 'sioux-falls-sd', 'southwest-sioux-falls': 'sioux-falls-sd', 'southeast-sioux-falls': 'sioux-falls-sd',
                 'tea': 'tea-sd', 'harrisburg': 'harrisburg-sd', 'brandon': 'brandon-sd', 'dell-rapids': 'dell-rapids-sd', 'garretson': 'garretson-sd',
-                'hartford': 'hartford-sd', 'crooks': 'crooks-sd', 'lennox': 'lennox-sd', 'canton': 'canton-sd'}
+                'hartford': 'hartford-sd', 'crooks': 'crooks-sd', 'lennox': 'lennox-sd', 'canton': 'canton-sd', 'baltic': 'baltic-sd'}
 
 # Town guide pages (/areas/<town>.html) are merged into the town "homes for sale" pages: the guide sections
 # (at a glance, live market, living there, around town, schools, FAQ) are copied onto /homes-for-sale/<town>-sd/,
@@ -499,6 +500,7 @@ class Coll:
 GUIDES = {
     '/homes-for-sale/new-construction/': (('New construction buyer guide', '/new-construction-sioux-falls/'), ('Guía de casas nuevas', '/es/construccion-nueva-sioux-falls/')),
     '/homes-for-sale/condos-townhomes/': (('First-time buyer guide', '/blog/first-time-home-buyer-guide-sioux-falls/'), ('Guía para comprar su primera casa', '/es/blog/guia-comprar-primera-casa-sioux-falls/')),
+    '/homes-for-sale/sioux-falls-sd/condos-townhomes/': (('First-time buyer guide', '/blog/first-time-home-buyer-guide-sioux-falls/'), ('Guía para comprar su primera casa', '/es/blog/guia-comprar-primera-casa-sioux-falls/')),
     '/homes-for-sale/acreage/': (('Contract for deed vs. mortgage', '/blog/contract-for-deed-vs-mortgage-sioux-falls/'), ('Contrato por escritura vs. hipoteca', '/es/blog/contrato-por-escritura-vs-hipoteca/')),
 }
 def guide_btn(c, es):
@@ -607,6 +609,19 @@ def price_info(c, homes, es):
     ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in qa]}
     return html_, '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
 
+# Buying questions for the condo and townhome pages (sources: HUD/FHA, VA, Fannie Mae and NAR consumer guides, checked Dec 2026)
+CONDO_QA = ([
+    ('What is the difference between a condo and a townhome?', 'With a condo you usually own the inside of your unit and share ownership of the building and grounds. With a townhome you usually own the building and often the land under it, with one or more shared walls. The legal papers decide it, not the look of the home, so check how each one is recorded before you make an offer.'),
+    ('What do HOA dues cover, and what should I ask?', 'It depends on the association. Dues often pay for lawn care, snow removal, outside upkeep and insurance on the building. Before you buy, ask for the budget, the reserve fund, the rules, recent meeting minutes and any special assessments that are planned. Some townhomes and twin homes have no HOA at all.'),
+    ('Can I use an FHA or VA loan to buy a condo?', 'Often, but the condo project itself has to meet the loan program’s rules, not just you. FHA and VA each keep a list of approved condo projects, and FHA can sometimes approve a single unit. Ask your lender to check the project before you make an offer. Many townhomes are financed like a regular house.'),
+    ('What insurance do I need for a condo?', 'The association’s master policy covers the building and shared areas. You usually need your own policy, called an HO-6, for the inside of your unit, your belongings and liability. Ask for a copy of the master policy so your insurance agent can match it.'),
+], [
+    ('¿Cuál es la diferencia entre un condominio y una casa adosada?', 'En un condominio normalmente usted es dueño del interior de su unidad y comparte el edificio y los terrenos. En una casa adosada (townhome) normalmente es dueño del edificio y muchas veces del terreno, con una o más paredes compartidas. Lo deciden los papeles legales, no la apariencia; revíselo antes de hacer una oferta.'),
+    ('¿Qué cubre la cuota de la asociación (HOA) y qué debo preguntar?', 'Depende de la asociación. Muchas veces paga el pasto, la nieve, el mantenimiento de afuera y el seguro del edificio. Antes de comprar, pida el presupuesto, el fondo de reserva, las reglas, las notas de las juntas y si viene algún cobro especial. Algunas casas adosadas no tienen asociación.'),
+    ('¿Puedo usar un préstamo FHA o VA para un condominio?', 'Muchas veces sí, pero el proyecto de condominios también tiene que cumplir las reglas del préstamo. FHA y VA tienen listas de proyectos aprobados, y a veces FHA aprueba una sola unidad. Pida a su prestamista que lo revise antes de hacer una oferta. Muchas casas adosadas se financian como una casa normal.'),
+    ('¿Qué seguro necesito para un condominio?', 'La póliza de la asociación cubre el edificio y las áreas compartidas. Normalmente usted necesita su propia póliza, llamada HO-6, para el interior, sus cosas y su responsabilidad. Pida una copia de la póliza de la asociación para su agente de seguros.'),
+])
+
 def live_info(c, homes, es):
     """Every other list page (neighborhoods, school districts, acreage, condos, ranch homes, towns without a town guide):
     a short "what to know" section built only from live MLS numbers, plus FAQ data for Google. Facts only; no claims
@@ -639,6 +654,7 @@ def live_info(c, homes, es):
     lst = lambda xs: ', '.join(f'{a} ({b})' for a, b in xs)
     place = re.sub(r'^(Homes for Sale in (the )?|Casas en venta en (el )?(distrito escolar |vecindario )?)', '', name)
     if kind in ('acre', 'condo', 'ranch', 'town') and place == name: place = T(es, 'the Sioux Falls area', 'el área de Sioux Falls')
+    if u == '/homes-for-sale/sioux-falls-sd/condos-townhomes/': place = 'Sioux Falls'
     if kind == 'dist': place = T(es, f'the {place}', f'el distrito escolar {place}')
     what = {'acre': T(es, 'acreage homes', 'casas con terreno'), 'condo': T(es, 'condos and townhomes', 'condominios y casas adosadas'), 'ranch': T(es, 'ranch-style homes', 'casas estilo rancho')}.get(kind, T(es, 'homes', 'casas'))
     gm5 = T(es, '/blog/give-me-five-down-payment-assistance/', '/es/blog/give-me-five-ayuda-pago-inicial/')
@@ -651,7 +667,8 @@ def live_info(c, homes, es):
         size = ' '.join(x for x in ((f'La casa típica tiene {beds} recámaras' if beds else ''), (f'y unos {sqft:,} pies²' if sqft else ''), (f'y se construyó alrededor de {yb}' if yb else '')) if x)
         if size: qa.append((f'¿Cómo son las casas en {place}?', size + '.'))
         if kind == 'acre' and ac: qa.append(('¿Cuánto terreno tienen?', f'La casa típica de esta lista tiene unos {ac:g} acres.' + (f' Pueblos con más casas así: {lst(towns)}.' if towns else '')))
-        if kind == 'condo' and towns: qa.append(('¿Dónde hay más?', f'Ahora mismo: {lst(towns)}. Pregunte siempre qué cubre la cuota de la asociación (HOA).'))
+        if kind == 'condo' and towns: qa.append(('¿Dónde hay más?', f'Ahora mismo: {lst(subs if len(towns) == 1 and subs else towns)}. Pregunte siempre qué cubre la cuota de la asociación (HOA).'))
+        if kind == 'condo': qa += CONDO_QA[1]
         if kind in ('nbhd',) and dists: qa.append(('¿A qué distrito escolar pertenecen?', 'Según el MLS: ' + ', '.join(a for a, b in dists) + '. Confirme siempre con el distrito.'))
         if kind in ('dist', 'town') and subs: qa.append(('¿En qué vecindarios hay más casas en venta?', f'Ahora mismo: {lst(subs)}.'))
         if kind == 'dist' and towns: qa.append(('¿En qué pueblos?', f'Ahora mismo: {lst(towns)}.'))
@@ -666,7 +683,8 @@ def live_info(c, homes, es):
         size = ' '.join(x for x in ((f'The typical home has {beds} bedrooms' if beds else ''), (f'and about {sqft:,} sq ft' if sqft else ''), (f'and was built around {yb}' if yb else '')) if x)
         if size: qa.append((f'What are the homes in {place} like?', size + '.'))
         if kind == 'acre' and ac: qa.append(('How much land do they have?', f'The typical home on this list sits on about {ac:g} acres.' + (f' Towns with the most: {lst(towns)}.' if towns else '')))
-        if kind == 'condo' and towns: qa.append(('Where are most of them?', f'Right now: {lst(towns)}. Always ask what the HOA dues cover.'))
+        if kind == 'condo' and towns: qa.append(('Where are most of them?', f'Right now: {lst(subs if len(towns) == 1 and subs else towns)}. Always ask what the HOA dues cover.'))
+        if kind == 'condo': qa += CONDO_QA[0]
         if kind == 'nbhd' and dists: qa.append(('What school district are these homes in?', 'According to the MLS: ' + ', '.join(a for a, b in dists) + '. Always confirm with the district.'))
         if kind in ('dist', 'town') and subs: qa.append(('Which neighborhoods have the most homes for sale?', f'Right now: {lst(subs)}.'))
         if kind == 'dist' and towns: qa.append(('Which towns?', f'Right now: {lst(towns)}.'))
@@ -873,6 +891,14 @@ def build_sets(homes, by_town):
         en, es_ = f'{H}{slug}/', f'{HE}{slug}/'
         crumb = [((t, t), (en, es_))]
         kids = fresh_subs(hs, en, es_, f'in {t}, SD', f'en {t}, SD', t, crumb) + price_beds_subs(hs, en, es_, f'in {t}, SD', f'en {t}, SD', t, crumb)
+        if t == 'Sioux Falls':  # people search "condos for sale sioux falls" and "townhomes for sale sioux falls"
+            ch = [x for x in hs if is_condo(x)]
+            if len(ch) >= 5:
+                kids.append(Coll(f'{en}condos-townhomes/', f'{es_}condominios/',
+                    (f'Condos & Townhomes for Sale in {t}, SD', f'Condominios y casas adosadas en venta en {t}, SD'),
+                    (f'Condos & Townhomes for Sale in {t}, SD', f'Condominios en venta en {t}, SD'),
+                    (f'condos and townhomes for sale in {t}, SD', f'condominios y casas adosadas en venta en {t}, SD'),
+                    ch, crumb, q=t, alert={'q': t, 'type': 'condominium'}))
         nbhd = []
         for sd, shs in sorted(subs_by_town[t].items(), key=lambda kv: -len(kv[1])):
             if len(shs) < 3: continue
@@ -919,7 +945,7 @@ def build_sets(homes, by_town):
         ('New Construction Homes Near Sioux Falls', 'Casas nuevas cerca de Sioux Falls'),
         (f'new construction homes for sale {near[0]}', f'casas nuevas en venta {near[1]}'), [x for x in homes if is_new(x)])
     add('condos-townhomes', 'condominios', (f'Condos & Townhomes for Sale {near[0]}', f'Condominios y casas adosadas en venta {near[1]}'),
-        ('Condos & Townhomes for Sale in Sioux Falls', 'Condominios en venta en Sioux Falls'),
+        ('Condos & Townhomes for Sale Near Sioux Falls', 'Condominios en venta cerca de Sioux Falls'),
         (f'condos and townhomes for sale {near[0]}', f'condominios y casas adosadas en venta {near[1]}'), [x for x in homes if is_condo(x)], {'type': 'condominium'})
     add('ranch-homes', 'casas-de-un-piso', (f'Ranch Homes for Sale {near[0]}', f'Casas estilo rancho (un piso) en venta {near[1]}'),
         ('Ranch-Style Homes for Sale Near Sioux Falls', 'Casas de un piso cerca de Sioux Falls'),
