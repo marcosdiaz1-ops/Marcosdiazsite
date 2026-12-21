@@ -982,7 +982,7 @@ function cleanAddr_(full) {
   for (let i = 0; i < w.length; i++) {
     const prev = out.length ? out[out.length - 1].replace(/\.$/, '').toLowerCase() : '';
     if (prev && S[prev] && S[prev] === w[i].toLowerCase()) continue;
-    out.push(w[i]);
+    out.push(w[i].replace(/^(\d+)(st|nd|rd|th)$/i, function (m, n, x) { return n + x.toLowerCase(); }));  // "73Rd" -> "73rd"
   }
   return out.join(' ');
 }
