@@ -45,6 +45,10 @@ def apply(path, L, es):
         t2, k = re.subn(pat, lambda m: rep, t, count=1, flags=re.S)
         assert k == 1, f'{path}: pattern not found: {pat[:60]}'
         t = t2
+    if len(L['title'] + L['suffix']) > 60:  # keep the Google title under ~60 characters
+        L['title'] = L['title'].replace('Housing Market Update:', 'Housing Market:')
+    if len(L['title'] + L['suffix']) > 60:
+        L['suffix'] = ''
     sub(r'<title>.*?</title>', f'<title>{L["title"]}{L["suffix"]}</title>')
     sub(r'(?<=<meta name="description" content=")[^"]*', L['desc'])
     sub(r'(?<=<meta property="og:title" content=")[^"]*', L['title'] + L['suffix'])
