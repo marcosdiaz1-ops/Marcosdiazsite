@@ -3,6 +3,35 @@
 // Spam guard for lead forms: a signup is treated as a bot (not saved to the lead sheet, so no auto-emails go out)
 // when the hidden "botcheck" box is ticked, the form is sent within 3 seconds of the page opening,
 // or the email uses a throwaway inbox service. Real visitors still see the normal "you're signed up" message.
+// Where a visitor came from (ad, group post, Google...), remembered for 30 days so a lead is
+// still tagged when they click around the site, switch to Spanish, or come back later before
+// filling out a form. A new tagged link (?utm_source=...) always replaces the old one.
+var MD_SRC = (function () {
+  var KEY = 'mdSrc', q = new URLSearchParams(location.search), now = Date.now(), saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  if (saved && now - (saved.t || 0) > 30 * 864e5) saved = null;
+  var src = (q.get('utm_source') || '').trim().slice(0, 20);
+  if (src) {
+    saved = { s: src, m: (q.get('utm_medium') || '').trim().slice(0, 20), c: (q.get('utm_campaign') || '').trim().slice(0, 40), p: location.pathname, t: now };
+  } else if (!saved) {
+    var ref = '';
+    try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '').toLowerCase() : ''; } catch (e) {}
+    if (ref && ref !== location.hostname.replace(/^www\./, '')) {
+      saved = { s: /facebook\.com$/.test(ref) ? 'facebook' : /instagram\.com$/.test(ref) ? 'instagram' : ref.slice(0, 30), m: 'referral', c: '', p: location.pathname, t: now };
+    }
+  }
+  if (saved) { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+  return saved || {};
+})();
+// Short label for the lead alert: "FB ad", "FB group", "Facebook (no tag)", "google.com"...
+function mdSrcLabel(S) {
+  if (!S || !S.s) return '';
+  var fb = /^(fb|facebook|ig|instagram|meta)$/i.test(S.s);
+  if (fb && S.m === 'group') return 'FB group';
+  if (fb && S.m === 'referral') return (/^ig|insta/i.test(S.s) ? 'Instagram' : 'Facebook') + ' (no tag)';
+  if (fb) return 'FB ad';
+  return S.s;
+}
 var LEAD_T0 = Date.now();
 var THROWAWAY = /@(mailchuwee\.com|mailinator\.|guerrillamail\.|sharklasers\.com|grr\.la|yopmail\.|10minutemail\.|temp-?mail\.|tempmail\.|tempr\.email|dispostable\.com|trashmail\.|getnada\.com|maildrop\.cc|mohmal\.com|emailondeck\.com|fakeinbox\.com|throwawaymail\.com|mailnesia\.com|burnermail\.io|spamgourmet\.com|mintemail\.com|mailpoof\.com|emailfake\.com|tmpmail\.|moakt\.)/i;
 function looksLikeSpam(form, fd) {
@@ -121,10 +150,12 @@ function looksLikeSpam(form, fd) {
       fd.set('Language', ES ? 'Español' : 'English');
       if (form.dataset.kind === 'home-value') fd.set('Looking to', 'Home value: ' + (fd.get('Address') || '').trim());
       // Tag leads that came from an ad link (?utm_source=facebook etc.) so Marcos knows which ad worked
-      const src = (new URLSearchParams(location.search).get('utm_source') || '').trim().slice(0, 20);
-      if (src) {
-        fd.set('Source', src);
-        fd.set('Looking to', (/^(fb|facebook|ig|instagram|meta)$/i.test(src) ? 'FB ad' : src) + ' · ' + fd.get('Looking to'));
+      // (uses where they first came from this visit, even if they clicked to another page first)
+      if (MD_SRC.s) {
+        fd.set('Source', MD_SRC.s);
+        fd.set('Looking to', mdSrcLabel(MD_SRC) + ' · ' + fd.get('Looking to'));
+        if (MD_SRC.c) fd.set('Campaign', MD_SRC.c);
+        if (MD_SRC.p && MD_SRC.p !== location.pathname) fd.set('First page', MD_SRC.p);
       }
       form.dispatchEvent(new CustomEvent('wizard:submit', { detail: { fd } }));
       // Lead tracker + instant alert + auto-reply (Google Apps Script), sent alongside the email
@@ -411,6 +442,7 @@ function looksLikeSpam(form, fd) {
       fd.set('Timeline', 'Guide download');
       fd.set('Language', ES ? 'Español' : 'English');
       fd.set('message', 'Downloaded free guide(s): ' + list);
+      if (MD_SRC.s) fd.set('message', fd.get('message') + ' · Source: ' + mdSrcLabel(MD_SRC) + (MD_SRC.c ? ' (' + MD_SRC.c + ')' : ''));
       if (form.dataset.sheet && !looksLikeSpam(form, fd)) {
         fetch(form.dataset.sheet, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(fd), keepalive: true }).catch(() => {});
       }
@@ -449,6 +481,7 @@ function looksLikeSpam(form, fd) {
       fd.set('Timeline', form.dataset.timeline || 'Newsletter signup');
       fd.set('Language', ES ? 'Español' : 'English');
       fd.set('message', (form.dataset.looking || 'Signed up for the monthly Sioux Falls market update') + ' — from ' + location.pathname);
+      if (MD_SRC.s) fd.set('message', fd.get('message') + ' · Source: ' + mdSrcLabel(MD_SRC) + (MD_SRC.c ? ' (' + MD_SRC.c + ')' : ''));
       if (!looksLikeSpam(form, fd)) {
         if (form.dataset.sheet) fetch(form.dataset.sheet, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(fd), keepalive: true }).catch(() => {});
         const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 10000);

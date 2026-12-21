@@ -142,7 +142,7 @@
 document.getElementById('leadForm').addEventListener('wizard:submit', function (e) {
   var fd = e.detail.fd, bits = ['Ad page ' + fd.get('Page')];
   ['Area', 'Price range', 'Pre-approved', 'Address'].forEach(function (k) { if (fd.get(k)) bits.push(k + ': ' + fd.get(k)); });
-  var c = new URLSearchParams(location.search).get('utm_campaign'); if (c) bits.push('Campaign: ' + c.slice(0, 40));
+  var c = fd.get('Campaign') || new URLSearchParams(location.search).get('utm_campaign'); if (c) bits.push('Campaign: ' + c.slice(0, 40)); if (fd.get('First page')) bits.push('Came in on: ' + fd.get('First page'));
   fd.set('message', bits.join(' · '));
   if (!fd.get('Timeline') && fd.get('Price range')) fd.set('Timeline', 'Price: ' + fd.get('Price range'));
 });

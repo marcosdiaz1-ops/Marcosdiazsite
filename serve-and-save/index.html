@@ -197,7 +197,7 @@
     if (fd.get('Service')) bits.push('Serves as: ' + fd.get('Service'));
     if (fd.get('Price range')) bits.push('Price: ' + fd.get('Price range'));
     if (fd.get('Has agent')) bits.push('Has agent: ' + fd.get('Has agent') + (fd.get('Has agent') === 'Yes' ? ' (do not solicit)' : ''));
-    var c = new URLSearchParams(location.search).get('utm_campaign'); if (c) bits.push('Campaign: ' + c.slice(0, 40));
+    var c = fd.get('Campaign') || new URLSearchParams(location.search).get('utm_campaign'); if (c) bits.push('Campaign: ' + c.slice(0, 40)); if (fd.get('First page')) bits.push('Came in on: ' + fd.get('First page'));
     fd.set('message', bits.join(' · '));
     if (!fd.get('Timeline')) fd.set('Timeline', 'Price: ' + (fd.get('Price range') || '?'));
   });
