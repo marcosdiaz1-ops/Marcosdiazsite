@@ -659,7 +659,7 @@ html, body { overflow-x: clip; }
 /* Give Me Five quiz */
 .gm5-hint { color: #b9b2a6; font-size: .9rem; margin-top: -10px !important; }
 .gm5-result { text-align: left; margin-top: 18px; }
-.gm5-tier h4 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; color: var(--gold-soft); margin: 0 0 8px; }
+.gm5-tier h3, .gm5-tier h4 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; color: var(--gold-soft); margin: 0 0 8px; }
 .gm5-tier p, .gm5-flags li { color: #e9e4da; line-height: 1.55; }
 .gm5-flags { margin: 12px 0 0; padding-left: 20px; }
 .gm5-flags li + li { margin-top: 8px; }

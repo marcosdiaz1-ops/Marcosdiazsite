@@ -110,6 +110,14 @@ def clean_addr(full):  # same fix as the search page: "508 E Plum Creek Rd Road"
         out.append(re.sub(r'^(\d+)(st|nd|rd|th)$', lambda m: m.group(1) + m.group(2).lower(), w, flags=re.I))  # "73Rd" -> "73rd"
     return ' '.join(out)
 
+def meta_desc(first, *extras):
+    """Google cuts descriptions off around 160 characters: add each extra only while it still fits."""
+    d = first
+    for x in extras:
+        if len(d) + len(x) <= 160: d += x
+        elif x.startswith('.'): break  # never leave a sentence without its period
+    return d
+
 def slugify(s):
     return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 
@@ -372,12 +380,12 @@ def home_page(h, same_town, updated, es, links):
     mls_no = h.get('listingId')
     if es:
         title = f"{st or 'Casa en venta'}, {town}, SD | {price} | {bd} rec"
-        desc = (f"{price} · casa de {bd} recámaras y {ba} baños" + (f", {sq:,} pies²" if sq else '') + f" en venta en {town}, SD"
-                + (f" (MLS #{mls_no})" if mls_no else '') + '. Vea fotos y pida una visita con Marcos Diaz, agente que habla español.')
+        desc = meta_desc(f"{price} · casa de {bd} recámaras y {ba} baños" + (f", {sq:,} pies²" if sq else '') + f" en venta en {town}, SD"
+                , f" (MLS #{mls_no})" if mls_no else '', '. Vea fotos y pida una visita.', ' Marcos Diaz, Keller Williams Realty Sioux Falls.', ' Se habla español.')
     else:
         title = f"{st or kind + ' for sale'}, {town}, SD {a.get('postalCode') or ''} | {price} | {bd} bd".strip()
-        desc = (f"{price} · {bd} bed, {ba} bath" + (f", {sq:,} sq ft" if sq else '') + f" {kind.lower()} for sale in {town}, SD"
-                + (f" (MLS #{mls_no})" if mls_no else '') + '. See photos, details and schedule a showing with Marcos Diaz, Keller Williams Realty Sioux Falls.')
+        desc = meta_desc(f"{price} · {bd} bed, {ba} bath" + (f", {sq:,} sq ft" if sq else '') + f" {kind.lower()} for sale in {town}, SD"
+                , f" (MLS #{mls_no})" if mls_no else '', '. See photos and request a showing.', ' Marcos Diaz, Keller Williams Realty Sioux Falls.')
     photos = h.get('photos') or []
     gal = ''.join(f'<img src="{e(px(u, 1600 if i == 0 else 1200))}" alt="{e(T(es, "Photo %d of ", "Foto %d de ") % (i + 1) + full)}" width="1200" height="800"' + (' loading="lazy"' if i else ' fetchpriority="high"') + '>'
                   for i, u in enumerate(photos[:7]))
@@ -681,10 +689,10 @@ def coll_page(c, updated, es):
     search = T(es, '/search/', '/es/buscar-casas/') + (('?q=' + urllib.parse.quote(c.q)) if c.q else '')
     if es:
         lead = f'{n} casas en venta ahora' + (f' · precio medio {money(med)}' if med else '') + (f' · {new7} nuevas esta semana' if new7 else '')
-        desc = f'Vea {n} {kw} con fotos, precios y pago mensual aproximado. Se actualiza cada día. Agente que habla español: Marcos Diaz, Keller Williams Realty Sioux Falls.'
+        desc = meta_desc(f'Vea {n} {kw}', ' con fotos y precios', '. Se actualiza cada día.', ' Marcos Diaz, Keller Williams Realty Sioux Falls.', ' Se habla español.')
     else:
         lead = f'{n} homes for sale right now' + (f' · median price {money(med)}' if med else '') + (f' · {new7} new this week' if new7 else '')
-        desc = f'See {n} {kw} with photos, prices and estimated monthly payments. Updated daily. Marcos Diaz, Keller Williams Realty Sioux Falls.'
+        desc = meta_desc(f'See {n} {kw}', ' with photos and prices', '. Updated daily.', ' Marcos Diaz, Keller Williams Realty Sioux Falls.')
     crumbs = [(T(es, 'Home', 'Inicio'), T(es, '/', '/es/')), (T(es, 'Homes for sale', 'Casas en venta'), T(es, '/homes-for-sale/', '/es/casas-en-venta/'))]
     crumbs += [(lab[1] if es else lab[0], u[1] if es else u[0]) for lab, u in c.crumbs]
     if c.en_url == '/homes-for-sale/': crumbs = crumbs[:1]

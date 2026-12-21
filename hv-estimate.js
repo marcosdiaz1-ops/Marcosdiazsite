@@ -182,7 +182,7 @@
   });
   form.addEventListener('wizard:sent', function () {
     var sent = form.querySelector('.step.sent'); if (!sent) return;
-    var h3 = sent.querySelector('h3');
+    var h3 = sent.querySelector('h2, h3');
     var boxEl = document.createElement('div');
     boxEl.className = 'hv-result';
     var show = function (r) {
