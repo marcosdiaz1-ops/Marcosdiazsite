@@ -287,7 +287,7 @@ CSS = '''<style>
 .lp-mo{font-style:normal;font-size:.9rem;color:var(--gold-ink,#8a6237)}
 .lp-pay{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:18px 0}
 .lp-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.lp-box h3{font-size:1.15rem;margin:0 0 4px}.lp-box .big{font-size:1.6rem;color:var(--navy);font-weight:500}
+.lp-box h2,.lp-box h3{font-size:1.15rem;margin:0 0 4px}.lp-box .big{font-size:1.6rem;color:var(--navy);font-weight:500}
 .lp-box small{display:block;color:#555;line-height:1.45;margin-top:6px}
 .lp-g5{border-left:4px solid var(--gold)}
 .lp-alert{background:var(--navy);color:#d9d2c6;border-radius:16px;padding:22px 20px;margin:30px 0}
@@ -384,6 +384,7 @@ def home_page(h, same_town, updated, es, links):
                 , f" (MLS #{mls_no})" if mls_no else '', '. Vea fotos y pida una visita.', ' Marcos Diaz, Keller Williams Realty Sioux Falls.', ' Se habla español.')
     else:
         title = f"{st or kind + ' for sale'}, {town}, SD {a.get('postalCode') or ''} | {price} | {bd} bd".strip()
+        if len(title) > 60: title = f"{st or kind + ' for sale'}, {town}, SD | {price} | {bd} bd"  # Google cuts titles near 60: drop the ZIP
         desc = meta_desc(f"{price} · {bd} bed, {ba} bath" + (f", {sq:,} sq ft" if sq else '') + f" {kind.lower()} for sale in {town}, SD"
                 , f" (MLS #{mls_no})" if mls_no else '', '. See photos and request a showing.', ' Marcos Diaz, Keller Williams Realty Sioux Falls.')
     photos = h.get('photos') or []
@@ -439,11 +440,11 @@ def home_page(h, same_town, updated, es, links):
     mo = payment(h)
     pay_html = ''
     if mo:
-        pay_html += (f'<div class="lp-box"><h3>{T(es, "Estimated payment", "Pago mensual aproximado")}</h3><div class="big">{money(mo)}{T(es, "/mo", "/mes")}*</div>'
+        pay_html += (f'<div class="lp-box"><h2>{T(es, "Estimated payment", "Pago mensual aproximado")}</h2><div class="big">{money(mo)}{T(es, "/mo", "/mes")}*</div>'
                      f'<small>{T(es, "Principal, interest, taxes and insurance.", "Préstamo, interés, impuestos y seguro.")} <a href="{T(es, "/", "/es/")}?price={int(lp)}#calculator">{T(es, "Change the numbers →", "Cambie los números →")}</a></small></div>')
     if is_dpa(h):
         five = round(lp * 0.95 * 0.05 / 100) * 100
-        pay_html += (f'<div class="lp-box lp-g5"><h3>{T(es, "First-time buyer?", "¿Su primera casa?")}</h3><p style="margin:0">'
+        pay_html += (f'<div class="lp-box lp-g5"><h2>{T(es, "First-time buyer?", "¿Su primera casa?")}</h2><p style="margin:0">'
                      + T(es, f'This price is under the {money(DPA_LIMIT)} limit for South Dakota’s <b>Give Me Five</b> program: up to 5% of your loan (about {money(five)}) toward your down payment, if you qualify.',
                             f'Este precio está bajo el límite de {money(DPA_LIMIT)} del programa <b>Give Me Five</b> de Dakota del Sur: hasta 5% de su préstamo (unos {money(five)}) para su pago inicial, si califica.')
                      + f'</p><small><a href="{T(es, "/blog/give-me-five-down-payment-assistance/", "/es/blog/give-me-five-ayuda-pago-inicial/")}">{T(es, "See who qualifies →", "Vea quién califica →")}</a></small></div>')
@@ -686,6 +687,7 @@ def coll_page(c, updated, es):
     new7 = sum(1 for x in homes if is_new_week(x))
     url = c.es_url if es else c.en_url
     h1, title, kw = (x[1] if es else x[0] for x in (c.h1, c.title, c.desc_kw))
+    if len(title) > 60 and ', ' in title: title = title.rsplit(', ', 1)[0]  # long neighborhood name: drop the town
     search = T(es, '/search/', '/es/buscar-casas/') + (('?q=' + urllib.parse.quote(c.q)) if c.q else '')
     if es:
         lead = f'{n} casas en venta ahora' + (f' · precio medio {money(med)}' if med else '') + (f' · {new7} nuevas esta semana' if new7 else '')
