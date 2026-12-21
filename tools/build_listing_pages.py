@@ -107,7 +107,7 @@ def clean_addr(full):  # same fix as the search page: "508 E Plum Creek Rd Road"
     for w in str(full or '').split():
         prev = out[-1].rstrip('.').lower() if out else ''
         if prev in SUFFIX and SUFFIX[prev] == w.lower(): continue
-        out.append(w)
+        out.append(re.sub(r'^(\d+)(st|nd|rd|th)$', lambda m: m.group(1) + m.group(2).lower(), w, flags=re.I))  # "73Rd" -> "73rd"
     return ' '.join(out)
 
 def slugify(s):

@@ -75,38 +75,54 @@
 </script>
 
 <script>
-// A home page that's gone (the home sold or came off the market): say so, and show similar homes in the same town
+// A home page that's gone. If the same address is for sale again under a new MLS number, go to its new page.
+// Otherwise say it's off the market and show homes in the same town (every town with a page, from homes-sitemap.xml).
 (function(){
   var m = location.pathname.match(/^\/(homes|es\/casas)\/([a-z0-9-]+)-(\d+)\/?$/);
   if (!m) return;
-  var es = m[1] !== 'homes', slug = m[2];
-  var towns = {'sioux-falls':'Sioux Falls','tea':'Tea','harrisburg':'Harrisburg','brandon':'Brandon','garretson':'Garretson',
-               'hartford':'Hartford','crooks':'Crooks','lennox':'Lennox','canton':'Canton'};
-  var tkey = Object.keys(towns).filter(function(t){ return slug.indexOf('-' + t + '-sd') > -1 || slug.indexOf(t + '-sd') === 0; })[0];
-  var town = tkey ? towns[tkey] : '';
+  var es = m[1] !== 'homes', slug = m[2], id = m[3];
   var base = es ? '/es/casas-en-venta/' : '/homes-for-sale/';
-  var townUrl = tkey ? base + tkey + '-sd/' : base;
-  var where = town ? (es ? ' en ' : ' in ') + town : (es ? ' cerca' : ' nearby');
+  var $ = function(i){ return document.getElementById(i); };
+  ['nf-eyebrow','nf-h1','nf-lead','nf-main'].forEach(function(i){ $(i).removeAttribute('data-es'); $(i).removeAttribute('data-es-href'); });
   document.title = es ? 'Esta casa ya no está en venta | Marcos Diaz' : 'This home is no longer for sale | Marcos Diaz';
-  var h1 = document.getElementById('nf-h1'), lead = document.getElementById('nf-lead'), btn = document.getElementById('nf-main');
-  var eb = document.getElementById('nf-eyebrow'); eb.textContent = es ? 'Casa vendida o retirada' : 'Sold or off the market'; eb.removeAttribute('data-es');
-  h1.textContent = es ? 'Esta casa ya no está en venta.' : 'This home is no longer for sale.';
-  lead.textContent = es ? 'Puede que ya se vendió o que la quitaron del mercado. Aquí tiene casas parecidas' + where + '.'
-                        : 'It may have sold or been taken off the market. Here are similar homes for sale' + where + '.';
-  btn.textContent = es ? 'Casas en venta' + where : 'Homes for sale' + where;
-  btn.href = townUrl;
-  ['nf-h1','nf-lead','nf-main'].forEach(function(id){ var el = document.getElementById(id); el.removeAttribute('data-es'); el.removeAttribute('data-es-href'); });
-  fetch(townUrl).then(function(r){ return r.ok ? r.text() : Promise.reject(); }).then(function(html){
-    var d = new DOMParser().parseFromString(html, 'text/html');
-    var cards = d.querySelectorAll('.lp-card');
-    if (!cards.length) return;
-    d.querySelectorAll('head style').forEach(function(st){ if (st.textContent.indexOf('.lp-') > -1) document.head.appendChild(st.cloneNode(true)); });
-    var grid = document.getElementById('gone-grid');
-    for (var i = 0; i < cards.length && i < 6; i++) grid.appendChild(document.importNode(cards[i], true));
-    document.getElementById('gone-h2').textContent = es ? 'Casas en venta' + where : 'Homes for sale' + where;
-    document.getElementById('gone-more').innerHTML = '<a href="' + townUrl + '">' + (es ? 'Ver todas →' : 'See them all →') + '</a>';
-    var disc = d.querySelector('.lp-disc'); if (disc) document.getElementById('gone-disc').appendChild(document.importNode(disc, true));
-    document.getElementById('gone-homes').hidden = false;
+  $('nf-eyebrow').textContent = es ? 'Casa vendida o retirada' : 'Sold or off the market';
+  $('nf-h1').textContent = es ? 'Esta casa ya no está en venta.' : 'This home is no longer for sale.';
+  $('nf-lead').textContent = es ? 'Puede que ya se vendió o que la quitaron del mercado.' : 'It may have sold or been taken off the market.';
+  $('nf-main').textContent = es ? 'Ver casas en venta' : 'See homes for sale';
+  $('nf-main').href = base;
+
+  // Town pages all end in -sd (Luverne, MN is luverne-sd), so match on the town name only
+  function townKey(xml){
+    var found = '', re = /\/homes-for-sale\/([a-z-]+)-sd\/</g, t;
+    while ((t = re.exec(xml))) if (new RegExp('(^|-)' + t[1] + '-[a-z]{2}(-\\d{5}(-\\d{4})?)?$').test(slug) && t[1].length > found.length) found = t[1];
+    return found;
+  }
+  function relisted(xml){
+    if (/^home-/.test(slug)) return '';  // address hidden by the seller: can't tell which home it is
+    var r = xml.match(new RegExp('<loc>https://605homesearch\\.com(/' + m[1] + '/' + slug + '-(\\d+)/)</loc>'));
+    return r && r[2] !== id ? r[1] : '';
+  }
+  function show(key){
+    var url = base + key + '-sd/', name = key.split('-').map(function(w){ return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ');
+    var title = (es ? 'Casas en venta en ' : 'Homes for sale in ') + name;
+    return fetch(url).then(function(r){ return r.ok ? r.text() : Promise.reject(); }).then(function(html){
+      var d = new DOMParser().parseFromString(html, 'text/html'), cards = d.querySelectorAll('.lp-card');
+      if (!cards.length) return Promise.reject();
+      d.querySelectorAll('head style').forEach(function(st){ if (st.textContent.indexOf('.lp-') > -1) document.head.appendChild(st.cloneNode(true)); });
+      for (var i = 0; i < cards.length && i < 6; i++) $('gone-grid').appendChild(document.importNode(cards[i], true));
+      $('nf-lead').textContent += es ? ' Aquí tiene casas en venta en ' + name + '.' : ' Here are homes for sale in ' + name + '.';
+      $('nf-main').textContent = title; $('nf-main').href = url;
+      $('gone-h2').textContent = title;
+      $('gone-more').innerHTML = '<a href="' + url + '">' + (es ? 'Ver todas →' : 'See them all →') + '</a>';
+      var disc = d.querySelector('.lp-disc'); if (disc) $('gone-disc').appendChild(document.importNode(disc, true));
+      $('gone-homes').hidden = false;
+    });
+  }
+  fetch('/homes-sitemap.xml').then(function(r){ return r.ok ? r.text() : ''; }).catch(function(){ return ''; }).then(function(xml){
+    var to = relisted(xml);
+    if (to) { location.replace(to + location.search + location.hash); return; }
+    var key = townKey(xml) || 'sioux-falls';
+    return show(key).catch(function(){ if (key !== 'sioux-falls') return show('sioux-falls'); });
   }).catch(function(){});
 })();
 </script>
