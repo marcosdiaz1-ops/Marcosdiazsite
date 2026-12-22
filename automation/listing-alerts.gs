@@ -378,6 +378,7 @@ function search_(a, since, limit) {
   if (res.getResponseCode() !== 200) throw new Error('listings ' + res.getResponseCode());
   return JSON.parse(res.getContentText()).filter(function (h) {
     if (h.internetEntireListingDisplay === false) return false;
+    if ((h.property || {}).type === 'RNT') return false;  // rentals share the MLS feed; alerts are homes for sale only
     if (!since) return true;
     const t = new Date((h.mls && h.mls.originalEntryTimestamp) || h.listDate || 0);
     return t > since;
