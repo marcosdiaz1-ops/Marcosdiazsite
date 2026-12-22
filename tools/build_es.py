@@ -40,7 +40,7 @@ T = [
 ('<h3>Free moving trailer</h3>', '<h3>Tráiler de mudanza gratis</h3>'),
 ('<p>My buyers get free use of our enclosed moving trailer on their schedule. Boxes, furniture, appliances, all of it.</p>', '<p>Mis compradores usan gratis mi tráiler cerrado de mudanza cuando les convenga. Cajas, muebles, electrodomésticos, todo.</p>'),
 ('<span class="perk-link">See the trailer →</span>', '<span class="perk-link">Ver el tráiler →</span>'),
-('<h3>Free home value report</h3>', '<h3>Valor de su casa gratis</h3>'),
+('<h3>Free home value report</h3>', '<h3>Reporte gratis del valor de su casa</h3>'),
 ('<p>Thinking of selling? Get a real number based on recent nearby sales, not an online guess.</p>', '<p>¿Piensa vender? Reciba un número real basado en ventas recientes cercanas, no un cálculo de internet.</p>'),
 ('<span class="perk-link">Get my value →</span>', '<span class="perk-link">Saber cuánto vale →</span>'),
 ('<h3>Trusted bilingual lender</h3>', '<h3>Prestamista bilingüe de confianza</h3>'),
@@ -300,7 +300,7 @@ T = [
 ("<li>One more way I'm here for you, before, during, and after closing</li>", '<li>Una forma más de apoyarle, antes, durante y después del cierre</li>'),
 # contact
 ("<p class=\"eyebrow light\">Let's Talk</p>", '<p class="eyebrow light">Hablemos</p>'),
-('<h2>Ready when you are.</h2>', '<h2>Listo cuando usted lo esté.</h2>'),
+('<h2>Ready when you are.</h2>', '<h2>Estoy listo cuando usted lo esté.</h2>'),
 ("<p>Answer a few quick questions and I'll reach out personally, usually the same day. Prefer to talk now? Call or text. Se habla español.</p>",
  '<p>Conteste unas preguntas rápidas y me comunicaré con usted personalmente, por lo general el mismo día. ¿Prefiere hablar ahora? Llame o envíe un texto.</p>'),
 ('<input type="hidden" name="subject" value="New website lead from marcosdiaz site">', '<input type="hidden" name="subject" value="New website lead from marcosdiaz site (ESPAÑOL)">'),

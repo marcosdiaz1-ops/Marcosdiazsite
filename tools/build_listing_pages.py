@@ -56,7 +56,7 @@ def payment(h):
 
 def pay_note(es=False):
     if es:
-        return (f'Estimado con 5% de enganche y préstamo fijo a 30 años al {RATE}% (promedio nacional de esta semana, Freddie Mac); '
+        return (f'Estimado con 5% de pago inicial y préstamo fijo a 30 años al {RATE}% (promedio nacional de esta semana, Freddie Mac); '
                 'incluye impuestos, seguro y cuota HOA si hay. No es una oferta de préstamo ni la APR. Su tasa, APR y pago serán diferentes.')
     return (f'Estimate assumes 5% down and a 30-year fixed loan at {RATE}% (this week’s national average, Freddie Mac), plus taxes, '
             'insurance and any HOA. Not a loan offer or APR. Your rate, APR and payment will be different.')
@@ -427,7 +427,7 @@ def home_page(h, same_town, updated, es, links):
     facts = [(T(es, 'Bedrooms', 'Recámaras'), bd), (T(es, 'Full baths', 'Baños completos'), p.get('bathsFull')), (T(es, '3/4 baths', 'Baños 3/4'), p.get('bathsThreeQuarter')),
              (T(es, 'Half baths', 'Medios baños'), p.get('bathsHalf')), (T(es, 'Finished sq ft', 'Pies² terminados'), sq and f'{sq:,}'),
              (T(es, 'Price per sq ft', 'Precio por pie²'), sq and lp and money(lp / sq)), (T(es, 'Type', 'Tipo'), kind), (T(es, 'Style', 'Estilo'), mw(es, p.get('style'), False)),
-             (T(es, 'Year built', 'Año de construcción'), p.get('yearBuilt')), (T(es, 'Stories', 'Pisos'), p.get('stories')),
+             (T(es, 'Year built', 'Año de construcción'), p.get('yearBuilt')), (T(es, 'Stories', 'Niveles'), p.get('stories')),
              (T(es, 'Garage', 'Garaje'), p.get('garageSpaces') and T(es, '%d-car', 'para %d autos') % round(p['garageSpaces'])),
              (T(es, 'Lot', 'Terreno'), re.sub(r'(?i)sq ?ft|square feet', 'pies²', lot(p)) if es else lot(p)), (T(es, 'Heating', 'Calefacción'), mw(es, p.get('heating'), False)), (T(es, 'Cooling', 'Aire acondicionado'), mw(es, p.get('cooling'), False)),
              (T(es, 'Foundation', 'Cimientos'), mw(es, p.get('foundation'), False)), (T(es, 'Flooring', 'Pisos'), mw(es, p.get('flooring'), False)),
