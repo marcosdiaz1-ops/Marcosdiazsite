@@ -7,7 +7,10 @@
 // still tagged when they click around the site, switch to Spanish, or come back later before
 // filling out a form. A new tagged link (?utm_source=...) always replaces the old one.
 var MD_SRC = (function () {
-  var KEY = 'mdSrc', q = new URLSearchParams(location.search), now = Date.now(), saved = null;
+  // The search page tidies its address before this file runs, which drops ?utm_source=..., so read the address the page was opened with
+  var opened = location.search;
+  try { opened = new URL(performance.getEntriesByType('navigation')[0].name).search || opened; } catch (e) {}
+  var KEY = 'mdSrc', q = new URLSearchParams(opened), now = Date.now(), saved = null;
   try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
   if (saved && now - (saved.t || 0) > 30 * 864e5) saved = null;
   var src = (q.get('utm_source') || '').trim().slice(0, 20);
