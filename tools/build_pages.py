@@ -121,7 +121,7 @@ privacy_en = '''  <section class="page-hero">
     <div class="wrap narrow prose">
       <h2>What I collect</h2>
       <p>When you fill out the contact form, I receive the answers you choose (for example, whether you're buying or selling and your timeline) along with your name, phone number, and email address.</p>
-      <p>If you sign up for new listing alerts on my home search, I receive your name, email, phone number (if you add it) and the search you saved. While you're signed up, the site also notes which homes you open (on this browser, or from a link in an alert email) and adjusts your alert search to match, for example the town, price range and bedrooms you keep looking at. I don't collect anything else through this website.</p>
+      <p>If you sign up for new listing alerts on my home search, I receive your name, email, phone number (if you add it) and the search you saved. While you're signed up, the site also notes which homes you open (on this browser, or from a link in an alert email) and adjusts your alert search to match, for example the town, price range and bedrooms you keep looking at. If you use the chat helper and tap "Leave my number," I receive your name, phone number, email (if you add it) and your recent chat messages. The site also uses the tracking tools described under Cookies and tracking below.</p>
       <h2>How I use it</h2>
       <p>I use your information only to respond to you and help with your real estate needs, such as calling, texting, or emailing you about your search or sale. Your information is never sold.</p>
       <h2>Who processes it</h2>
@@ -129,13 +129,14 @@ privacy_en = '''  <section class="page-hero">
         <li><strong>Form delivery:</strong> form submissions are delivered to my email by Web3Forms, a form-processing service.</li>
         <li><strong>Hosting:</strong> this website is hosted on GitHub Pages, which may log basic technical information (such as IP addresses) for security purposes.</li>
         <li><strong>Showings:</strong> when you schedule a showing, the booking calendar on the page is provided by Calendly, which receives the name, email and other details you enter there and adds the showing to my calendar.</li>
+        <li><strong>Chat helper:</strong> messages you type in the chat are sent to Cloudflare's AI service, which writes the answers. If you leave your number, your details and recent messages come to me through Web3Forms and Google Sheets.</li>
         <li><strong>Listing alerts:</strong> alert sign-ups, the homes you open, and alert emails are handled with Google Sheets, Google Apps Script and Gmail. Listing data comes from the REALTOR® Association of the Sioux Empire MLS through SimplyRETS.</li>
         <li><strong>My brokerage:</strong> as a licensee of Keller Williams Realty Sioux Falls, I may keep your contact details in my brokerage's client management tools so I can serve you.</li>
       </ul>
       <h2>Cookies and tracking</h2>
       <p>This website uses Google Analytics and the Meta (Facebook/Instagram) Pixel. They use cookies to count visits, show which pages and ads bring people to the site, and let me show my ads again to people who visited. They see things like the pages you view, your device and browser, and when a form is sent or a showing is booked. They do not get what you type into a form. You can opt out with Google's opt-out browser add-on (tools.google.com/dlpage/gaoptout), your Facebook ad settings, or by blocking cookies in your browser. If you sign up for listing alerts, your browser keeps a random ID (in local storage, not a cookie) so the homes you open can fine-tune your alerts. Homes you save with the ♥ and the place you enter for drive times are kept only in your browser; saving a home also counts as opening it for your alerts. To look up drive times, the place you type and the home's location are sent to OpenStreetMap's free map services (Nominatim and OSRM). To stop any of this, unsubscribe from the alerts or clear this site's data in your browser. Fonts are hosted on this site, not loaded from third parties.</p>
       <h2>Other websites</h2>
-      <p>Links such as "Search Homes" (my Keller Williams home search) and Google reviews take you to other websites, which have their own privacy policies.</p>
+      <p>Links such as my Google reviews and social media pages take you to other websites, which have their own privacy policies.</p>
       <h2>Your choices</h2>
       <p>You can ask me to update or delete the information you've shared at any time. Contact Marcos Diaz at <a href="mailto:marcosdiaz1@kw.com">marcosdiaz1@kw.com</a> or <a href="tel:+16058389140">605-838-9140</a>.</p>
     </div>
@@ -156,7 +157,7 @@ privacy_es = '''  <section class="page-hero">
     <div class="wrap narrow prose">
       <h2>Qué información recibo</h2>
       <p>Cuando llena el formulario de contacto, recibo las respuestas que elige (por ejemplo, si desea comprar o vender y cuándo planea mudarse), junto con su nombre, número de teléfono y correo electrónico.</p>
-      <p>Si se inscribe para recibir alertas de casas nuevas en mi buscador, recibo su nombre, correo, teléfono (si lo agrega) y la búsqueda que guardó. Mientras esté inscrito, el sitio también anota qué casas abre (en este navegador o desde un enlace en un correo de alertas) y ajusta su búsqueda para que coincida, por ejemplo el pueblo, el rango de precio y las recámaras que más ve. No recopilo ninguna otra información a través de este sitio web.</p>
+      <p>Si se inscribe para recibir alertas de casas nuevas en mi buscador, recibo su nombre, correo, teléfono (si lo agrega) y la búsqueda que guardó. Mientras esté inscrito, el sitio también anota qué casas abre (en este navegador o desde un enlace en un correo de alertas) y ajusta su búsqueda para que coincida, por ejemplo el pueblo, el rango de precio y las recámaras que más ve. Si usa el chat y toca "Dejar mi número", recibo su nombre, teléfono, correo (si lo agrega) y sus mensajes recientes del chat. El sitio también usa las herramientas de rastreo que se explican abajo en Cookies y rastreo.</p>
       <h2>Cómo la uso</h2>
       <p>Uso su información únicamente para responderle y ayudarle con sus necesidades de bienes raíces, por ejemplo, llamarle, enviarle un mensaje de texto o un correo sobre su búsqueda o su venta. Su información nunca se vende.</p>
       <h2>Quién la procesa</h2>
@@ -164,13 +165,14 @@ privacy_es = '''  <section class="page-hero">
         <li><strong>Envío del formulario:</strong> los mensajes del formulario llegan a mi correo a través de Web3Forms, un servicio de procesamiento de formularios.</li>
         <li><strong>Alojamiento:</strong> este sitio está alojado en GitHub Pages, que puede registrar información técnica básica (como direcciones IP) por motivos de seguridad.</li>
         <li><strong>Visitas:</strong> cuando agenda una visita, el calendario en la página es de Calendly, que recibe el nombre, correo y demás datos que escribe ahí y agrega la visita a mi calendario.</li>
+        <li><strong>Chat:</strong> los mensajes que escribe en el chat se envían al servicio de inteligencia artificial de Cloudflare, que escribe las respuestas. Si deja su número, sus datos y sus mensajes recientes me llegan por Web3Forms y Google Sheets.</li>
         <li><strong>Alertas de casas:</strong> las inscripciones, las casas que abre y los correos de alertas se manejan con Google Sheets, Google Apps Script y Gmail. La información de las casas viene del MLS de la REALTOR® Association of the Sioux Empire a través de SimplyRETS.</li>
         <li><strong>Mi agencia:</strong> como agente de Keller Williams Realty Sioux Falls, puedo guardar sus datos de contacto en las herramientas de mi agencia para poder atenderle.</li>
       </ul>
       <h2>Cookies y rastreo</h2>
       <p>Este sitio usa Google Analytics y el Píxel de Meta (Facebook/Instagram). Usan cookies para contar las visitas, ver qué páginas y anuncios traen a la gente al sitio, y mostrar mis anuncios otra vez a quienes visitaron. Ven cosas como las páginas que abre, su aparato y navegador, y cuándo se envía un formulario o se agenda una visita. No reciben lo que escribe en un formulario. Para no participar, use el complemento de Google (tools.google.com/dlpage/gaoptout), su configuración de anuncios de Facebook, o bloquee las cookies en su navegador. Si se inscribe para alertas de casas, su navegador guarda un número de identificación al azar (en el almacenamiento local, no en una cookie) para que las casas que abre ajusten sus alertas. Las casas que guarda con el ♥ y el lugar que escribe para el tiempo de manejo se guardan solo en su navegador; guardar una casa también cuenta como abrirla para sus alertas. Para calcular el tiempo de manejo, el lugar que escribe y la ubicación de la casa se envían a los servicios gratuitos de mapas de OpenStreetMap (Nominatim y OSRM). Para detener todo esto, cancele las alertas o borre los datos de este sitio en su navegador. Las fuentes tipográficas están alojadas en este mismo sitio, no se cargan desde terceros.</p>
       <h2>Otros sitios web</h2>
-      <p>Enlaces como "Buscar casas" (mi buscador de Keller Williams) y las reseñas de Google le llevan a otros sitios web, que tienen sus propias políticas de privacidad.</p>
+      <p>Enlaces como mis reseñas de Google y mis redes sociales le llevan a otros sitios web, que tienen sus propias políticas de privacidad.</p>
       <h2>Sus opciones</h2>
       <p>Puede pedirme en cualquier momento que actualice o elimine la información que compartió. Comuníquese con Marcos Diaz en <a href="mailto:marcosdiaz1@kw.com">marcosdiaz1@kw.com</a> o al <a href="tel:+16058389140">605-838-9140</a>.</p>
     </div>

@@ -115,7 +115,7 @@ POSTS = [
 <p>Muchos veteranos <strong>no pagan ninguna cuota</strong>, incluidos quienes reciben compensación por discapacidad de VA. Pídale a su prestamista que lo revise.</p>
 <h2>Cosas que sorprenden a los compradores VA</h2>
 <ul>
-<li><strong>La tasación VA</strong> revisa el valor y la seguridad básica de la casa. Le ayudo a detectar problemas desde el principio para evitar sorpresas.</li>
+<li><strong>El avalúo VA</strong> revisa el valor y la seguridad básica de la casa. Le ayudo a detectar problemas desde el principio para evitar sorpresas.</li>
 <li><strong>El vendedor puede ayudar con los costos de cierre.</strong> Podemos pedirle al vendedor que pague parte o todos como parte de su oferta.</li>
 <li><strong>Las ofertas VA compiten bien</strong> cuando se escriben correctamente. Me aseguro de que la suya sea clara y fuerte.</li>
 </ul>
@@ -163,8 +163,8 @@ POSTS = [
 <p>Piense en la distancia al trabajo, las escuelas y lo que quiere tener cerca. Algunas opciones populares son <a href="{areas}southwest-sioux-falls.html">el suroeste de Sioux Falls</a>, <a href="{areas}southeast-sioux-falls.html">el sureste de Sioux Falls</a>, <a href="{areas}tea.html">Tea</a>, <a href="{areas}harrisburg.html">Harrisburg</a> y <a href="{areas}brandon.html">Brandon</a>.</p>
 <h2>5. Vea casas y haga una oferta</h2>
 <p>Yo organizo las visitas, le digo en qué fijarse y le muestro las ventas recientes para que sepa cuánto vale realmente una casa. Cuando encuentre la indicada, escribimos una oferta fuerte que también lo proteja.</p>
-<h2>6. Inspección y tasación</h2>
-<p>Cuando aceptan su oferta, un inspector revisa la casa de arriba a abajo y su prestamista pide una tasación. Si aparece algún problema, yo negocio las reparaciones o un crédito por usted.</p>
+<h2>6. Inspección y avalúo</h2>
+<p>Cuando aceptan su oferta, un inspector revisa la casa de arriba a abajo y su prestamista pide un avalúo. Si aparece algún problema, yo negocio las reparaciones o un crédito por usted.</p>
 <h2>7. Día del cierre</h2>
 <p>Firma los documentos finales, paga los costos de cierre y recibe las llaves. ¡Bienvenido a casa!</p>
 <h2>¿Tiene preguntas?</h2>

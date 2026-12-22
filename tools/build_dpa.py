@@ -25,13 +25,13 @@ def build(es):
         T(es,'New','Nuevo')),
       card(T(es,'SD Housing First-Time Homebuyer Program','Programa de South Dakota Housing para compradores de primera casa'), T(es,
         '<p>Low, fixed-rate loans through participating local lenders, with optional down payment and closing cost help (commonly 3% or 5% of the loan, as a 0% interest loan).</p><ul><li>Works with FHA, Conventional, VA, and USDA loans</li><li>Purchase price and income limits apply</li><li>A Mortgage Credit Certificate (MCC) may lower your federal income tax</li></ul>',
-        '<p>Préstamos de tasa fija y baja a través de prestamistas locales participantes, con ayuda opcional para el pago inicial y gastos de cierre (comúnmente 3% o 5% del préstamo, como préstamo sin interés).</p><ul><li>Funciona con préstamos FHA, Convencional, VA y USDA</li><li>Hay límites de precio y de ingreso</li><li>Un Certificado de Crédito Hipotecario (MCC) puede bajar su impuesto federal</li></ul>')),
+        '<p>Préstamos de tasa fija y baja a través de prestamistas locales participantes, con ayuda opcional para el pago inicial y gastos de cierre (comúnmente 3% o 5% del préstamo, como préstamo sin interés).</p><ul><li>Funciona con préstamos FHA, convencionales, VA y USDA</li><li>Hay límites de precio y de ingreso</li><li>Un Certificado de Crédito Hipotecario (MCC) puede bajar su impuesto federal</li></ul>')),
       card(T(es,'SD Housing Repeat Homebuyer Program','Programa de South Dakota Housing para quienes ya tuvieron casa'), T(es,
         '<p>Already owned a home? This program offers competitive rates, flexible down payment options, possible down payment help, and reduced mortgage insurance for qualified buyers.</p>',
         '<p>¿Ya fue dueño de casa? Este programa ofrece tasas competitivas, opciones flexibles de pago inicial, posible ayuda para el pago inicial y seguro hipotecario reducido para quienes califiquen.</p>')),
       card('GROW South Dakota', T(es,
         '<p>A nonprofit that offers zero-interest, deferred loans for down payment and closing costs to income-qualified buyers across South Dakota. Funds are limited and come in rounds.</p>',
-        '<p>Una organización sin fines de lucro que ofrece préstamos sin interés y diferidos para el pago inicial y los gastos de cierre a compradores que califiquen por ingreso en todo South Dakota. Los fondos son limitados y se abren por temporadas.</p>')),
+        '<p>Una organización sin fines de lucro que ofrece préstamos sin interés y diferidos para el pago inicial y los gastos de cierre a compradores que califiquen por ingreso en toda Dakota del Sur. Los fondos son limitados y se abren por temporadas.</p>')),
       card(T(es,'City of Sioux Falls: Public Safety','Ciudad de Sioux Falls: Seguridad pública'), T(es,
         '<p>For full-time certified police officers and firefighters. Up to $20,000 or 20% of the price (whichever is less) for homes in certain Sioux Falls neighborhoods, up to $385,000. Apply at least four weeks before closing.</p>',
         '<p>Para policías y bomberos certificados de tiempo completo. Hasta $20,000 o el 20% del precio (lo que sea menor) para casas en ciertos vecindarios de Sioux Falls, de hasta $385,000. Solicítelo al menos cuatro semanas antes del cierre.</p>')),
@@ -54,7 +54,7 @@ def build(es):
     body = f'''  <section class="page-hero">
     <div class="wrap">
       <p class="crumbs"><a href="{home}">{T(es,'Home','Inicio')}</a> &nbsp;/&nbsp; {T(es,'Down Payment Help','Ayuda para el pago inicial')}</p>
-      <h1>{T(es,'Down Payment Assistance in Sioux Falls &amp; South Dakota','Ayuda para el pago inicial en Sioux Falls y South Dakota')}</h1>
+      <h1>{T(es,'Down Payment Assistance in Sioux Falls &amp; South Dakota','Ayuda para el pago inicial en Sioux Falls y Dakota del Sur')}</h1>
       <p class="lead">{T(es,'You may need much less saved than you think. Here are the programs that can help you buy in Sioux Falls, explained in plain language.','Puede necesitar mucho menos ahorrado de lo que cree. Estos son los programas que le pueden ayudar a comprar en Sioux Falls, explicados de forma sencilla.')}</p>
       <p class="hero-search"><a href="{home}#lender" class="btn btn-gold">{T(es,'Check What I Qualify For','Ver para qué califico')}</a></p>
     </div>

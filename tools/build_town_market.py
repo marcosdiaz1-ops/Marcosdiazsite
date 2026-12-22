@@ -198,6 +198,10 @@ def apply(path, slug, es, s, area):
         d['mainEntity'] = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r'<[^>]+>', '', a)}} for q, a in qa] + keep
         return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
     doc = re.sub(r'<script type="application/ld\+json">(\{"@context": "https://schema.org", "@type": "FAQPage".*?)</script>', fix, doc, count=1, flags=re.S)
+    if es:  # "en el Sureste", "del Sureste"
+        doc = re.sub(r'\b([Ee]n) (Suroeste|Sureste) de Sioux', r'\1 el \2 de Sioux', doc)
+        doc = re.sub(r'\bde (Suroeste|Sureste) de Sioux', r'del \1 de Sioux', doc)
+        doc = re.sub(r'así que (Suroeste|Sureste) de', r'así que el \1 de', doc)
     open(path, 'w', encoding='utf-8').write(doc)
     return True
 

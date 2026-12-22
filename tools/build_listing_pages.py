@@ -565,7 +565,7 @@ def bed_info(c, homes, es):
     if es:
         h2 = f'Casas de {b} recámaras o más en {town}: lo que debe saber'
         qa = [(f'¿Cuánto cuesta una casa de {b} recámaras en {town}?',
-               f'Hoy el precio medio de las casas de {b} recámaras o más en venta en {town} es {money(med)}. Van de {money(prices[0])} a {money(prices[-1])}'
+               f'Hoy el precio mediano de las casas de {b} recámaras o más en venta en {town} es {money(med)}. Van de {money(prices[0])} a {money(prices[-1])}'
                + (f', y {under} de las {n} cuestan $300,000 o menos.' if under else '.') + ' Estos números se actualizan cada día con el MLS.')]
         if sqft: qa.append((f'¿De qué tamaño son?', f'La casa típica de esta lista tiene unos {sqft:,} pies²' + (f', y {gar} de las {n} tienen garaje para 2 autos o más.' if gar else '.')))
         if top: qa.append((f'¿En qué vecindarios hay más casas de {b} recámaras en venta?', 'Ahora mismo: ' + ', '.join(f'{k} ({v})' for k, v in top) + '.'))
@@ -612,7 +612,7 @@ def price_info(c, homes, es):
     if es:
         h2 = f'Casas por menos de {capt} en {town}: lo que debe saber'
         qa = [(f'¿Qué casas hay por menos de {capt} en {town}?',
-               f'Hoy hay {n} casas en venta en {town} por {capt} o menos. El precio medio es {money(med)}'
+               f'Hoy hay {n} casas en venta en {town} por {capt} o menos. El precio mediano es {money(med)}'
                + (f', la casa típica tiene {mbed} recámaras' if mbed else '') + (f' y unos {sqft:,} pies²' if sqft else '') + '.'
                + (f' {b3} de ellas tienen 3 recámaras o más.' if b3 else '') + ' Estos números se actualizan cada día con el MLS.')]
         if condo: qa.append(('¿Son casas o condominios?', f'{n - condo} son casas y {condo} son condominios o casas adosadas (townhomes).'))
@@ -689,7 +689,7 @@ def live_info(c, homes, es):
     qa = []
     if es:
         h2 = f'{name}: lo que debe saber'
-        qa.append((f'¿Cuánto cuestan las {what} en venta en {place}?', f'Hoy hay {n} {what} en venta en {place}. El precio medio es {money(med)} y van de {money(prices[0])} a {money(prices[-1])}'
+        qa.append((f'¿Cuánto cuestan las {what} en venta en {place}?', f'Hoy hay {n} {what} en venta en {place}. El precio mediano es {money(med)} y van de {money(prices[0])} a {money(prices[-1])}'
                    + (f'. {under} cuestan $300,000 o menos.' if under else '.') + ' Estos números se actualizan cada día con el MLS.'))
         size = ' '.join(x for x in ((f'La casa típica tiene {beds} recámaras' if beds else ''), (f'y unos {sqft:,} pies²' if sqft else ''), (f'y se construyó alrededor de {yb}' if yb else '')) if x)
         if size: qa.append((f'¿Cómo son las casas en {place}?', size + '.'))
@@ -735,7 +735,7 @@ def coll_page(c, updated, es):
     if len(title) > 60 and ', ' in title: title = title.rsplit(', ', 1)[0]  # long neighborhood name: drop the town
     search = T(es, '/search/', '/es/buscar-casas/') + (('?q=' + urllib.parse.quote(c.q)) if c.q else '')
     if es:
-        lead = f'{n} casas en venta ahora' + (f' · precio medio {money(med)}' if med else '') + (f' · {new7} nuevas esta semana' if new7 else '')
+        lead = f'{n} casas en venta ahora' + (f' · precio mediano {money(med)}' if med else '') + (f' · {new7} nuevas esta semana' if new7 else '')
         desc = meta_desc(f'Vea {n} {kw}', ' con fotos y precios', '. Se actualiza cada día.', ' Marcos Diaz, Keller Williams Realty Sioux Falls.', ' Se habla español.')
     else:
         lead = f'{n} homes for sale right now' + (f' · median price {money(med)}' if med else '') + (f' · {new7} new this week' if new7 else '')
@@ -1049,7 +1049,7 @@ def newcon_guides(homes, updated, links):
         doc = re.sub(re.escape(NC0) + r'.*?' + re.escape(NC1) + r'\n?', '', doc, flags=re.S)
         if es:
             summary = (f'<strong>{len(hs)} casas nuevas</strong> (construidas en {THIS_YEAR - 1} o después) están en venta ahora en Sioux Falls y los pueblos cercanos'
-                       + (f', de {lo} a {hi} (precio medio {money(med)})' if prices else '') + '. Se actualiza varias veces al día desde el MLS.')
+                       + (f', de {lo} a {hi} (precio mediano {money(med)})' if prices else '') + '. Se actualiza varias veces al día desde el MLS.')
         else:
             summary = (f'<strong>{len(hs)} new construction homes</strong> (built {THIS_YEAR - 1} or later) are for sale right now in Sioux Falls and nearby towns'
                        + (f', from {lo} to {hi} (median {money(med)})' if prices else '') + '. Updated several times a day from the MLS.')
@@ -1067,7 +1067,7 @@ def newcon_guides(homes, updated, links):
                       f'<td>{len(its) - nc} / {nc}</td></tr>')
         town_html = ''
         if trows:
-            th = ''.join(f'<th>{h}</th>' for h in (T(es, 'Town', 'Pueblo'), T(es, 'Homes', 'Casas'), T(es, 'Median price', 'Precio medio'),
+            th = ''.join(f'<th>{h}</th>' for h in (T(es, 'Town', 'Pueblo'), T(es, 'Homes', 'Casas'), T(es, 'Median price', 'Precio mediano'),
                                                     T(es, 'Lowest price', 'Precio más bajo'), T(es, 'Houses / townhomes & condos', 'Casas / adosadas y condominios')))
             town_html = (f'<h3>{T(es, "What new construction costs by town", "Cuánto cuestan las casas nuevas por pueblo")}</h3>\n'
                          f'      <div class="nc-table-wrap"><table class="nc-table"><thead><tr>{th}</tr></thead><tbody>{trows}</tbody></table></div>')

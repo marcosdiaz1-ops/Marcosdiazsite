@@ -115,12 +115,12 @@ def extract(doc):
 def stats(es, d):
     items = [
         (num(d['pop']), T(es, 'Population', 'Población')),
-        (f"{d['age']:g}" if d.get('age') else None, T(es, 'Median age', 'Edad media')),
-        (money(d['inc']), T(es, 'Median household income', 'Ingreso medio por hogar')),
-        (money(d['val']), T(es, 'Median home value', 'Valor medio de las casas')),
+        (f"{d['age']:g}" if d.get('age') else None, T(es, 'Median age', 'Edad mediana')),
+        (money(d['inc']), T(es, 'Median household income', 'Ingreso mediano por hogar')),
+        (money(d['val']), T(es, 'Median home value', 'Valor mediano de las casas')),
         (f"{d['own']:g}%", T(es, 'Own their home', 'Son dueños de su casa')),
         (num(d['hh']), T(es, 'Households', 'Hogares')),
-        (money(d['rent']) + T(es, '/mo', '/mes') if d.get('rent') else None, T(es, 'Median rent', 'Renta media')),
+        (money(d['rent']) + T(es, '/mo', '/mes') if d.get('rent') else None, T(es, 'Median rent', 'Renta mediana')),
         (str(d['yr']) if d.get('yr') else None, T(es, 'Typical year built', 'Año típico de construcción')),
     ]
     return ''.join(f'<div class="tp-stat"><b>{v}</b><span>{l}</span></div>' for v, l in items if v is not None)
@@ -183,10 +183,10 @@ def build(slug, es):
     if sub:
         census_note += T(es, ' These numbers are for all of Sioux Falls.', ' Estos números son de todo Sioux Falls.')
     if not d.get('age'):
-        intro = T(es, f"{num(d['pop'])} people live in {city}, and the median home value is {money(d['val'])}.", f"En {city} viven {num(d['pop'])} personas, y el valor medio de las casas es {money(d['val'])}.")
+        intro = T(es, f"{num(d['pop'])} people live in {city}, and the median home value is {money(d['val'])}.", f"En {city} viven {num(d['pop'])} personas, y el valor mediano de las casas es {money(d['val'])}.")
     else:
         intro = T(es, f"{num(d['pop'])} people live in {city}, where the median age is {d['age']:g} and the median home value is {money(d['val'])}.",
-                  f"En {city} viven {num(d['pop'])} personas. La edad media es {d['age']:g} años y el valor medio de las casas es {money(d['val'])}.")
+                  f"En {city} viven {num(d['pop'])} personas. La edad mediana es {d['age']:g} años y el valor mediano de las casas es {money(d['val'])}.")
     mapsrc = f'https://www.openstreetmap.org/export/embed.html?bbox={w_}%2C{s_}%2C{e_}%2C{n_}&amp;layer=mapnik'
     maplink = f'https://www.openstreetmap.org/?#map=14/{(s_+n_)/2:.4f}/{(w_+e_)/2:.4f}'
     others = []
@@ -288,6 +288,9 @@ def build(slug, es):
     out = doc[:m_start] + main + tail
     if 'featured.js' not in out:
         out = out.replace(f'<script src="{up}site.js?v=BUILD" defer></script>', f'<script src="{up}site.js?v=BUILD" defer></script>\n<script src="{up}featured.js?v=BUILD" defer></script>', 1)
+    if es:  # "en el Sureste", "del Sureste"
+        out = re.sub(r'\b([Ee]n) (Suroeste|Sureste) de Sioux', r'\1 el \2 de Sioux', out)
+        out = re.sub(r'\bde (Suroeste|Sureste) de Sioux', r'del \1 de Sioux', out).replace('toca a el ', 'toca al ')
     open(path, 'w', encoding='utf-8').write(out)
 
 if __name__ == '__main__':

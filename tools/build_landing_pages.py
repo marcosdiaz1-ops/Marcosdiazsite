@@ -152,7 +152,7 @@ def page(es, slug, other, p):
 
         <div class="step sent" data-step="{n + 1}" aria-live="polite">
           <div class="check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
-          <h3>{L('Thank you', 'Gracias')}<span class="sent-name"></span>!</h3>
+          <h3>{L('Thank you', '¡Gracias')}<span class="sent-name"></span>!</h3>
           <p>{p['thanks']}</p>
           <p class="fine">{L('Need me sooner? Call or text', '¿Me necesita antes? Llame o mande un texto al')} <a href="tel:+16058389140">605-838-9140</a>.</p>
         </div>
@@ -267,7 +267,7 @@ PAGES = [
             title='Casas nuevas en venta en Sioux Falls, primero para usted | Marcos Diaz',
             desc='Reciba las casas nuevas en venta en Sioux Falls, Tea, Harrisburg y Brandon en cuanto salen al mercado, de un agente local.',
             eyebrow='Casas nuevas en venta', h1='Vea las casas nuevas antes que los demás.',
-            lead='Las buenas casas se venden rápido. Dígame lo que busca y le mando las casas que le quedan en cuanto salen al mercado.',
+            lead='Las buenas casas se venden rápido. Dígame lo que busca y le mando las casas que le convienen en cuanto salen al mercado.',
             points=['Casas nuevas en venta, escogidas para usted', 'Bajas de precio y casas que vienen pronto', 'Ayuda para ver casas cualquier día', 'Gratis, y puede parar cuando quiera'],
             steps=[dict(q='¿Dónde quiere vivir?', body=choices('Area', ES_AREA)),
                    dict(q='¿Cuánto quiere gastar?', body=choices('Price range', ES_PRICE))],

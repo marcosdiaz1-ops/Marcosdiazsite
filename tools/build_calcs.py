@@ -294,7 +294,7 @@ def net(es):
         </div>
         <p class="calc-note">{T(es,
           'An estimate only. Commissions are negotiable and shown here as a total for all agents. The South Dakota real estate transfer fee (50¢ per $500 of value, paid by the seller under SDCL 43-4-21) is added for you. Title, closing fees and property tax proration vary by sale, so ask me for an exact net sheet before you list.',
-          'Solo es un estimado. Las comisiones son negociables y aquí se muestran como un total para todos los agentes. La tarifa estatal de transferencia de Dakota del Sur (50¢ por cada $500 de valor, que paga el vendedor según SDCL 43-4-21) se suma automáticamente. El título, los costos de cierre y el prorrateo de impuestos varían, así que pídame una hoja neta exacta antes de vender.')}</p>
+          'Solo es un estimado. Las comisiones son negociables y aquí se muestran como un total para todos los agentes. La cuota estatal de transferencia de Dakota del Sur (50¢ por cada $500 de valor, que paga el vendedor según SDCL 43-4-21) se suma automáticamente. El título, los costos de cierre y el prorrateo de impuestos varían, así que pídame una hoja neta exacta antes de vender.')}</p>
       </div>
       <div class="calc-result">
         <p class="calc-label">{T(es, 'Estimated cash to you at closing', 'Dinero estimado para usted al cierre')}</p>
@@ -303,7 +303,7 @@ def net(es):
           <div><dt>{T(es, 'Sale price', 'Precio de venta')}</dt><dd data-out="price">$0</dd></div>
           <div><dt>{T(es, 'Mortgage payoff', 'Pago de hipoteca')}</dt><dd data-out="payoff">$0</dd></div>
           <div><dt>{T(es, 'Commissions', 'Comisiones')}</dt><dd data-out="commission">$0</dd></div>
-          <div><dt>{T(es, 'SD transfer fee', 'Tarifa de transferencia SD')}</dt><dd data-out="transfer">$0</dd></div>
+          <div><dt>{T(es, 'SD transfer fee', 'Cuota de transferencia SD')}</dt><dd data-out="transfer">$0</dd></div>
           <div><dt>{T(es, 'Closing, repairs &amp; other', 'Cierre, reparaciones y otros')}</dt><dd data-out="other">$0</dd></div>
         </dl>
         <a href="{hv}" class="btn btn-gold">{T(es, 'Get My Exact Home Value', 'Recibir el valor exacto de mi casa')}</a>
@@ -313,7 +313,7 @@ def net(es):
   </section>'''
     page(path, T(es, 'Seller Net Sheet Calculator: Sioux Falls, SD | Marcos Diaz', 'Calculadora para vendedores en Sioux Falls, SD | Marcos Diaz'),
          T(es, 'Free seller net sheet calculator for Sioux Falls, Tea, Harrisburg and Brandon. Estimate your cash at closing after payoff, commissions and the SD transfer fee.',
-              'Calculadora gratis para vendedores en Sioux Falls. Calcule cuánto dinero le queda al cierre después de la hipoteca, comisiones y la tarifa de transferencia.'),
+              'Calculadora gratis para vendedores en Sioux Falls. Calcule cuánto dinero le queda al cierre después de la hipoteca, comisiones y la cuota de transferencia.'),
          body, lang='es' if es else 'en', canonical=f'{SITE}/{path[:-10]}',
          alt_es=None if es else other, alt_en=other if es else None, head_extra=alts(key))
 

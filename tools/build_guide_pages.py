@@ -67,7 +67,7 @@ def build(es):
           <p class="fine">{T(es, 'Free. Your information goes only to me and is never sold.', 'Gratis. Su información es solo para mí y nunca se vende.')} <a href="{p}{'es/privacidad.html' if es else 'privacy.html'}">{T(es, 'Privacy notice', 'Aviso de privacidad')}</a></p>
         </div>
         <div class="guide-done" hidden aria-live="polite">
-          <h2>{T(es, 'Your guides are ready', 'Sus guías están listas')}<span class="sent-name"></span>!</h2>
+          <h2>{T(es, 'Your guides are ready', '¡Sus guías están listas')}<span class="sent-name"></span>!</h2>
           <p>{T(es, 'Tap to download. I will also reach out personally in case you have any questions.', 'Toque para descargar. También me comunicaré con usted personalmente por si tiene preguntas.')}</p>
           <div class="guide-links">
 {links}          </div>
