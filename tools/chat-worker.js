@@ -2,7 +2,8 @@
 // The chat bubble (chat.js) sends the conversation here; this Worker asks Cloudflare's built-in AI (Workers AI,
 // free daily allowance) for a short reply and sends it back. No keys or paid services needed.
 //
-// Setup (Cloudflare dashboard → Workers & Pages → Create → Worker, name it "chat"):
+// Published automatically by .github/workflows/deploy-chat-worker.yml when this file changes.
+// First-time setup by hand (Cloudflare dashboard → Workers & Pages → Create → Worker, name it "chat"):
 //   1. Paste this whole file as the Worker code and Deploy.
 //   2. Settings → Bindings → Add → Workers AI → Variable name: AI → Save (then Deploy again if asked).
 //   3. chat.js already points to https://chat.marcosdiaz1.workers.dev
@@ -20,7 +21,7 @@ ABOUT MARCOS
 - Phone/text: 605-838-9140. Email: marcosdiaz1@kw.com. Website: 605homesearch.com.
 - Speaks Spanish: plain-word explanations from the first call to closing day.
 - Grew up in Luverne, Minnesota. Serves in the National Guard; works with veterans and military families (VA loans).
-- Helps buyers and sellers. Specializes in first-time homebuyers, military families and veterans, investments, new construction.
+- Helps buyers and sellers. Specializes in first-time homebuyers, military families and VA loans, Spanish-speaking families, new construction.
 - Areas: all of Sioux Falls plus Tea, Harrisburg, Brandon, Garretson, Hartford, Crooks, Lennox, Canton and nearby communities in Minnehaha and Lincoln counties.
 - Extras: free use of his moving trailer for his buyers; off-market search (he reaches homeowners directly when the MLS doesn't have the right home); free home value report; a local lender who also speaks Spanish; free buyer, seller and moving guides.
 

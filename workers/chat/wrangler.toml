@@ -1,0 +1,12 @@
+# Deploys the "chat" Cloudflare Worker (the website chat bubble's answers).
+# The code lives in tools/chat-worker.js. GitHub deploys it automatically
+# when that file changes (.github/workflows/deploy-chat-worker.yml).
+name = "chat"
+main = "../../tools/chat-worker.js"
+account_id = "9b24fc1ae73bbd5205e77e3b07563b93"
+compatibility_date = "2025-09-01"
+workers_dev = true
+keep_vars = true
+
+[ai]
+binding = "AI"

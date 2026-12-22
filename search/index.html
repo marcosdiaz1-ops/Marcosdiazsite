@@ -1221,7 +1221,7 @@
       ['tag', ppsf],
       ['car', p.garageSpaces && t('', 'Garaje para ') + Math.round(p.garageSpaces) + t('-car garage', ' autos')],
       ['clock', dom != null && (dom === 0 ? t('Listed today', 'Salió hoy') : dom + (dom === 1 ? t(' day', ' día') : t(' days', ' días')) + t(' on market', ' en el mercado'))],
-      ['hoa', as.fee ? money(as.fee) + (as.frequency ? ' / ' + String(mw(as.frequency)).toLowerCase() : '') + t(' HOA', ' cuota HOA') : t('No HOA listed', 'Sin cuota HOA')],
+      ['hoa', as.fee ? money(as.fee) + (as.frequency ? ' / ' + String(mw(as.frequency)).toLowerCase() : '') + t(' HOA', ' cuota HOA') : t('No HOA listed', 'Cuota HOA no indicada')],
       ['temp', mw(p.heating)],
       ['snow', mw(p.cooling)]
     ].filter(function (c) { return c[1]; });
@@ -1239,7 +1239,7 @@
     var sms = 'sms:+16058389140?&body=' + encodeURIComponent(msg);
     var book = BOOK_URL + '?a1=' + encodeURIComponent(t('Home: ', 'Casa: ') + street + ', ' + (a.city || '') + (h.listingId ? ' (MLS #' + h.listingId + ')' : ''));
     var tiles = photos.slice(0, 5).map(function (u, k) { return '<button type="button" data-k="' + k + '" style="background-image:url(\'' + esc(px(u, k ? 800 : 1600)) + '\')" aria-label="' + t('Open photo ', 'Abrir foto ') + (k + 1) + '"></button>'; }).join('');
-    var mobileTiles = photos.map(function (u, k) { return '<button type="button" data-k="' + k + '" style="background-image:url(\'' + esc(px(u, 1024)) + '\')" aria-label="Open photo ' + (k + 1) + '"></button>'; }).join('');
+    var mobileTiles = photos.map(function (u, k) { return '<button type="button" data-k="' + k + '" style="background-image:url(\'' + esc(px(u, 1024)) + '\')" aria-label="' + t('Open photo ', 'Abrir foto ') + (k + 1) + '"></button>'; }).join('');
     var isNew = isNewH(h);
     var remarks = h.remarks || '';
     var hasMap = !!(showAddr(h) && h.geo && h.geo.lat);

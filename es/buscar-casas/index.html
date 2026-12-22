@@ -576,7 +576,7 @@
       <div class="sp-body show-map" id="sp-body">
         <div id="sp-map"></div>
         <div class="sp-list">
-          <div class="sp-head"><div class="sp-count" id="sp-count">Cargando casas…</div><span class="sp-headr"><select class="sp-sortd" id="sort-d" aria-label="Sort"></select><button type="button" class="sp-saved" id="sp-saved"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.6-9.5 9-9.5 9z"/></svg><span id="sp-savedn">Guardadas (0)</span></button></span></div>
+          <div class="sp-head"><div class="sp-count" id="sp-count">Cargando casas…</div><span class="sp-headr"><select class="sp-sortd" id="sort-d" aria-label="Ordenar"></select><button type="button" class="sp-saved" id="sp-saved"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.6-9.5 9-9.5 9z"/></svg><span id="sp-savedn">Guardadas (0)</span></button></span></div>
           <div class="sp-cmpbar" id="sp-cmpbar"><span id="sp-cmptxt">Marque 2 o 3 casas para comparar</span><button type="button" id="sp-cmpgo" disabled>Comparar</button></div>
           <div class="sp-recent" id="sp-recent" hidden></div>
           <div class="sp-cards" id="sp-cards"></div>
@@ -1240,7 +1240,7 @@
       ['tag', ppsf],
       ['car', p.garageSpaces && t('', 'Garaje para ') + Math.round(p.garageSpaces) + t('-car garage', ' autos')],
       ['clock', dom != null && (dom === 0 ? t('Listed today', 'Salió hoy') : dom + (dom === 1 ? t(' day', ' día') : t(' days', ' días')) + t(' on market', ' en el mercado'))],
-      ['hoa', as.fee ? money(as.fee) + (as.frequency ? ' / ' + String(mw(as.frequency)).toLowerCase() : '') + t(' HOA', ' cuota HOA') : t('No HOA listed', 'Sin cuota HOA')],
+      ['hoa', as.fee ? money(as.fee) + (as.frequency ? ' / ' + String(mw(as.frequency)).toLowerCase() : '') + t(' HOA', ' cuota HOA') : t('No HOA listed', 'Cuota HOA no indicada')],
       ['temp', mw(p.heating)],
       ['snow', mw(p.cooling)]
     ].filter(function (c) { return c[1]; });
@@ -1258,7 +1258,7 @@
     var sms = 'sms:+16058389140?&body=' + encodeURIComponent(msg);
     var book = BOOK_URL + '?a1=' + encodeURIComponent(t('Home: ', 'Casa: ') + street + ', ' + (a.city || '') + (h.listingId ? ' (MLS #' + h.listingId + ')' : ''));
     var tiles = photos.slice(0, 5).map(function (u, k) { return '<button type="button" data-k="' + k + '" style="background-image:url(\'' + esc(px(u, k ? 800 : 1600)) + '\')" aria-label="' + t('Open photo ', 'Abrir foto ') + (k + 1) + '"></button>'; }).join('');
-    var mobileTiles = photos.map(function (u, k) { return '<button type="button" data-k="' + k + '" style="background-image:url(\'' + esc(px(u, 1024)) + '\')" aria-label="Open photo ' + (k + 1) + '"></button>'; }).join('');
+    var mobileTiles = photos.map(function (u, k) { return '<button type="button" data-k="' + k + '" style="background-image:url(\'' + esc(px(u, 1024)) + '\')" aria-label="' + t('Open photo ', 'Abrir foto ') + (k + 1) + '"></button>'; }).join('');
     var isNew = isNewH(h);
     var remarks = h.remarks || '';
     var hasMap = !!(showAddr(h) && h.geo && h.geo.lat);

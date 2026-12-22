@@ -30,6 +30,7 @@ es = re.sub(r'<header.*?</header>', lambda m: grab(r'<header.*?</header>', shell
 es = re.sub(r'<footer.*?</footer>', lambda m: grab(r'<footer.*?</footer>', shell), es, count=1, flags=re.S)
 
 T = [
+ ('id="sort-d" aria-label="Sort"', 'id="sort-d" aria-label="Ordenar"'),
  ('placeholder="City, ZIP, address, or MLS #" aria-label="City, ZIP, address, or MLS #"', 'placeholder="Ciudad, código postal, dirección o MLS #" aria-label="Ciudad, código postal, dirección o MLS #"'),
  ('class="sp-qgo" aria-label="Search"', 'class="sp-qgo" aria-label="Buscar"'),
  ('<span id="pl-price">Price</span>', '<span id="pl-price">Precio</span>'),
