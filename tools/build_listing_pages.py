@@ -201,6 +201,33 @@ def lot(p):
 
 def as_list(v): return ', '.join(v) if isinstance(v, list) else (v or '')
 
+# The MLS's fixed values in Spanish: same word list the Spanish search uses (mls-es.js)
+MLS_ES = json.loads(re.search(r'/\*WORDS\*/(.*?)/\*END\*/', open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'mls-es.js'), encoding='utf-8').read(), re.S).group(1))
+MLS_MISSING = defaultdict(int)
+def mw(es, v, count=True):
+    """An MLS value ("Carpet,Tile" or a list) in Spanish on Spanish pages. Values not in the list stay in English."""
+    if not es or v in (None, '', []): return as_list(v)
+    out = []
+    for x in as_list(v).split(','):
+        x = x.strip()
+        if not x: continue
+        k = re.sub(r'\s+', ' ', re.sub('[–—]', '-', x.lower()))
+        if k not in MLS_ES and count: MLS_MISSING[x] += 1
+        out.append(MLS_ES.get(k, x))
+    return ', '.join(out)
+def mls_missing(homes):
+    """Prints MLS values the Spanish word list doesn't have yet (shows in the publish log)."""
+    for h in homes:
+        p = h.get('property') or {}
+        for k in ('subTypeText', 'style', 'heating', 'cooling', 'foundation', 'flooring', 'interiorFeatures', 'exteriorFeatures', 'laundryFeatures', 'construction', 'roof', 'lotDescription', 'water', 'lotSizeAreaUnits'):
+            before = dict(MLS_MISSING); mw(True, p.get(k))
+            for v in MLS_MISSING:
+                if v not in before: MLS_WHERE[v] = k
+        mw(True, (p.get('parking') or {}).get('description')); mw(True, (h.get('association') or {}).get('frequency'))
+    if MLS_MISSING:
+        print('MLS words with no Spanish yet (add to mls-es.js): ' + ' | '.join(f"{v} [{MLS_WHERE.get(v, 'parking/HOA')}] x{n}" for v, n in sorted(MLS_MISSING.items(), key=lambda kv: -kv[1])[:300]))
+MLS_WHERE = {}
+
 # What's special about a home (same rules as the search page), read from its MLS features and description
 def highlights(h, es=False):
     p = h.get('property') or {}
@@ -399,15 +426,15 @@ def home_page(h, same_town, updated, es, links):
     yes = lambda v: v not in (None, '', 0)
     facts = [(T(es, 'Bedrooms', 'Recámaras'), bd), (T(es, 'Full baths', 'Baños completos'), p.get('bathsFull')), (T(es, '3/4 baths', 'Baños 3/4'), p.get('bathsThreeQuarter')),
              (T(es, 'Half baths', 'Medios baños'), p.get('bathsHalf')), (T(es, 'Finished sq ft', 'Pies² terminados'), sq and f'{sq:,}'),
-             (T(es, 'Price per sq ft', 'Precio por pie²'), sq and lp and money(lp / sq)), (T(es, 'Type', 'Tipo'), kind), (T(es, 'Style', 'Estilo'), p.get('style')),
+             (T(es, 'Price per sq ft', 'Precio por pie²'), sq and lp and money(lp / sq)), (T(es, 'Type', 'Tipo'), kind), (T(es, 'Style', 'Estilo'), mw(es, p.get('style'), False)),
              (T(es, 'Year built', 'Año de construcción'), p.get('yearBuilt')), (T(es, 'Stories', 'Pisos'), p.get('stories')),
              (T(es, 'Garage', 'Garaje'), p.get('garageSpaces') and T(es, '%d-car', 'para %d autos') % round(p['garageSpaces'])),
-             (T(es, 'Lot', 'Terreno'), lot(p)), (T(es, 'Heating', 'Calefacción'), p.get('heating')), (T(es, 'Cooling', 'Aire acondicionado'), p.get('cooling')),
-             (T(es, 'Foundation', 'Cimientos'), p.get('foundation')), (T(es, 'Flooring', 'Pisos'), as_list(p.get('flooring'))),
-             (T(es, 'Interior', 'Interior'), as_list(p.get('interiorFeatures'))), (T(es, 'Outside', 'Afuera'), as_list(p.get('exteriorFeatures'))),
+             (T(es, 'Lot', 'Terreno'), re.sub(r'(?i)sq ?ft|square feet', 'pies²', lot(p)) if es else lot(p)), (T(es, 'Heating', 'Calefacción'), mw(es, p.get('heating'), False)), (T(es, 'Cooling', 'Aire acondicionado'), mw(es, p.get('cooling'), False)),
+             (T(es, 'Foundation', 'Cimientos'), mw(es, p.get('foundation'), False)), (T(es, 'Flooring', 'Pisos'), mw(es, p.get('flooring'), False)),
+             (T(es, 'Interior', 'Interior'), mw(es, p.get('interiorFeatures'), False)), (T(es, 'Outside', 'Afuera'), mw(es, p.get('exteriorFeatures'), False)),
              (T(es, 'Subdivision', 'Vecindario'), p.get('subdivision')), (T(es, 'County', 'Condado'), (h.get('geo') or {}).get('county')),
              (T(es, 'Yearly taxes', 'Impuestos al año'), tx.get('taxAnnualAmount') and money(tx['taxAnnualAmount']) + (f" ({tx['taxYear']})" if tx.get('taxYear') else '')),
-             ('HOA', ass.get('fee') and money(ass['fee']) + (f" / {str(ass.get('frequency')).lower()}" if ass.get('frequency') else '')),
+             ('HOA', ass.get('fee') and money(ass['fee']) + (f" / {str(mw(es, ass.get('frequency'), False)).lower()}" if ass.get('frequency') else '')),
              (T(es, 'Days on market', 'Días en el mercado'), dom), ('MLS #', mls_no)]
     facts_html = ''.join(f'<li>{k}: <b>{e(v)}</b></li>' for k, v in facts if yes(v))
     schools = [(T(es, 'School district', 'Distrito escolar'), s.get('district')), (T(es, 'Elementary', 'Primaria'), s.get('elementarySchool')),
@@ -473,7 +500,7 @@ def home_page(h, same_town, updated, es, links):
       <a class="lp-btn" href="tel:+16058389140">{T(es, "Call", "Llamar")} 605-838-9140</a>
       <a class="lp-btn" href="{e(sms)}">{T(es, "Text Marcos", "Mandar texto")}</a>
     </div>
-    {f'<div class="lp-sec"><h2>{T(es, "About this home", "Sobre esta casa")}</h2>' + (f'<p><small>{T(es, "", "Descripción del agente de la casa, en inglés:")}</small></p>' if es else '') + f'<p>{e(remarks)}</p></div>' if remarks else ''}
+    {f'<div class="lp-sec"><h2>{T(es, "About this home", "Sobre esta casa")}</h2>' + (f'<p><small>{T(es, "", "Descripción del agente de la casa:")}</small></p>' if es else '') + f'<p{' id="lp-rem" lang="en"' if es else ''}>{e(remarks)}</p></div>' + (f'<script src="/mls-es.js?v=BUILD"></script><script>(function(){{var p=document.getElementById("lp-rem");if(p&&window.mlsEs)mlsEs.button(p,"{h["mlsId"]}",p.textContent)}})();</script>' if es else '') if remarks else ''}
     <div class="lp-sec"><h2>{T(es, "Facts &amp; features", "Detalles de la casa")}</h2><ul class="lp-facts">{facts_html}</ul></div>
     {f'<div class="lp-sec"><h2>{T(es, "Schools", "Escuelas")}</h2><ul class="lp-facts">{schools_html}</ul><p><small>{T(es, "Always confirm schools with the district for a specific address.", "Siempre confirme las escuelas con el distrito para cada dirección.")}</small></p></div>' if schools_html else ''}
     <div class="lp-sec"><h2>{T(es, "Thinking about this home?", "¿Le interesa esta casa?")}</h2><p>{about_me} {T(es, "Call or text", "Llame o mande un texto al")} <a href="tel:+16058389140">605-838-9140</a>.</p></div>
@@ -1122,6 +1149,7 @@ def main():
             open(fp, 'w', encoding='utf-8').write(f'<!DOCTYPE html><html lang="{"es" if es else "en"}"><head><meta charset="utf-8"><title>Moved</title>'
                 f'<link rel="canonical" href="{to}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={to}">'
                 f'<script>location.replace("{to}"+location.search+location.hash)</script></head><body><a href="{to}">{to}</a></body></html>\n')
+    mls_missing(homes)
     print(f'Listing pages: {len(homes)} homes, {len(colls)} list pages (x2 languages), {len(urls)} URLs in homes-sitemap.xml')
 
 if __name__ == '__main__':

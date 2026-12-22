@@ -25,6 +25,7 @@ if mode == 'preview':
     es = re.sub(r'<title>.*?<meta name="robots" content="noindex, nofollow">\n', lambda m: es_meta.split('<meta name="description"')[0] + '<meta name="robots" content="noindex, nofollow">\n', es, count=1, flags=re.S)
 else:
     es = re.sub(r'<title>.*?<link rel="alternate" hreflang="x-default"[^\n]*\n', lambda m: es_meta, es, count=1, flags=re.S)
+es = es.replace('</head>', '<script src="/mls-es.js?v=BUILD"></script>\n</head>', 1)  # MLS words + description translation
 es = re.sub(r'<header.*?</header>', lambda m: grab(r'<header.*?</header>', shell), es, count=1, flags=re.S)
 es = re.sub(r'<footer.*?</footer>', lambda m: grab(r'<footer.*?</footer>', shell), es, count=1, flags=re.S)
 

@@ -480,6 +480,7 @@
   }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://605homesearch.com/es/buscar-casas/#webpage", "url": "https://605homesearch.com/es/buscar-casas/", "name": "Buscar casas en venta en Sioux Falls | Marcos Diaz", "inLanguage": "es", "isPartOf": {"@type": "WebSite", "url": "https://605homesearch.com/", "name": "Marcos Diaz, Keller Williams Realty Sioux Falls"}, "about": {"@type": "RealEstateAgent", "@id": "https://605homesearch.com/#marcos-diaz", "name": "Marcos Diaz, Broker Associate", "url": "https://605homesearch.com/", "telephone": "+1-605-838-9140", "parentOrganization": {"@type": "Organization", "name": "Keller Williams Realty Sioux Falls"}}, "publisher": {"@id": "https://605homesearch.com/#marcos-diaz"}, "description": "Busque todas las casas en venta en Sioux Falls y alrededores con listados del MLS en vivo. ¿Preguntas? Llame o escriba a Marcos al 605-838-9140."}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://605homesearch.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Buscar casas en venta en Sioux Falls", "item": "https://605homesearch.com/es/buscar-casas/"}]}]}</script>
+<script src="/mls-es.js?v=BUILD"></script>
 </head>
 <body class="subpage">
 
@@ -1211,9 +1212,11 @@
     snow: '<path d="M12 2v20M4.9 6l14.2 12M4.9 18L19.1 6"/>'
   };
   function ic(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[n] + '</svg>'; }
-  function list(s) { return String(s || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean).join(', '); }
+  // MLS values in Spanish on the Spanish page (/mls-es.js); unchanged in English
+  function mw(v) { return ES && window.mlsEs ? window.mlsEs.words(v) : v; }
+  function list(s) { return mw(String(s || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean).join(', ')); }
   function lotText(p) {
-    if (p.lotSizeArea) return Number(p.lotSizeArea).toLocaleString() + ' ' + (p.lotSizeAreaUnits || (p.lotSizeArea > 200 ? t('sq ft', 'pies²') : t('acres', 'acres'))) + t(' lot', ' de terreno');
+    if (p.lotSizeArea) return Number(p.lotSizeArea).toLocaleString() + ' ' + (mw(p.lotSizeAreaUnits) || (p.lotSizeArea > 200 ? t('sq ft', 'pies²') : t('acres', 'acres'))) + t(' lot', ' de terreno');
     if (p.acres) return p.acres + t(' acre lot', ' acres de terreno');
     return '';
   }
@@ -1231,23 +1234,23 @@
     var ppsf = h.listPrice && p.area ? money(h.listPrice / p.area) + t('/sq ft', ' por pie²') : '';
     var dom = m.daysOnMarket;
     var chips = [
-      ['home', p.subTypeText || p.style || ''],
+      ['home', mw(p.subTypeText || p.style || '')],
       ['cal', p.yearBuilt && t('Built in ', 'Construida en ') + p.yearBuilt],
       ['lot', lotText(p)],
       ['tag', ppsf],
       ['car', p.garageSpaces && t('', 'Garaje para ') + Math.round(p.garageSpaces) + t('-car garage', ' autos')],
       ['clock', dom != null && (dom === 0 ? t('Listed today', 'Salió hoy') : dom + (dom === 1 ? t(' day', ' día') : t(' days', ' días')) + t(' on market', ' en el mercado'))],
-      ['hoa', as.fee ? money(as.fee) + (as.frequency ? ' / ' + String(as.frequency).toLowerCase() : '') + t(' HOA', ' cuota HOA') : t('No HOA listed', 'Sin cuota HOA')],
-      ['temp', p.heating],
-      ['snow', p.cooling]
+      ['hoa', as.fee ? money(as.fee) + (as.frequency ? ' / ' + String(mw(as.frequency)).toLowerCase() : '') + t(' HOA', ' cuota HOA') : t('No HOA listed', 'Sin cuota HOA')],
+      ['temp', mw(p.heating)],
+      ['snow', mw(p.cooling)]
     ].filter(function (c) { return c[1]; });
     var groups = [
       [t('Interior', 'Interior'), [[t('Bedrooms', 'Recámaras'), p.bedrooms], [t('Full baths', 'Baños completos'), p.bathsFull], [t('3/4 baths', 'Baños 3/4'), p.bathsThreeQuarter], [t('Half baths', 'Medios baños'), p.bathsHalf], [t('Finished sq ft', 'Pies² terminados'), p.area && p.area.toLocaleString()], [t('Flooring', 'Pisos'), list(p.flooring)], [t('Fireplaces', 'Chimeneas'), p.fireplaces], [t('Features', 'Detalles'), list(p.interiorFeatures)], [t('Laundry', 'Lavandería'), list(p.laundryFeatures)]]],
-      [t('Heating &amp; cooling', 'Calefacción y aire'), [[t('Heating', 'Calefacción'), p.heating], [t('Cooling', 'Aire acondicionado'), p.cooling]]],
-      [t('Building', 'Construcción'), [[t('Style', 'Estilo'), p.style], [t('Type', 'Tipo'), p.subTypeText], [t('Year built', 'Año de construcción'), p.yearBuilt], [t('Siding', 'Exterior'), list(p.construction)], [t('Roof', 'Techo'), list(p.roof)], [t('Foundation', 'Cimientos'), p.foundation], [t('Stories', 'Pisos'), p.stories]]],
-      [t('Lot &amp; outside', 'Terreno y exterior'), [[t('Lot', 'Terreno'), lotText(p).replace(/ lot$| de terreno$/, '')], [t('Lot description', 'Tipo de terreno'), list(p.lotDescription)], [t('Outside', 'Afuera'), list(p.exteriorFeatures)], [t('Garage', 'Garaje'), p.garageSpaces && Math.round(p.garageSpaces) + t(' spaces', ' espacios')], [t('Parking', 'Estacionamiento'), p.parking && p.parking.description], [t('Water', 'Agua'), p.water]]],
+      [t('Heating &amp; cooling', 'Calefacción y aire'), [[t('Heating', 'Calefacción'), mw(p.heating)], [t('Cooling', 'Aire acondicionado'), mw(p.cooling)]]],
+      [t('Building', 'Construcción'), [[t('Style', 'Estilo'), mw(p.style)], [t('Type', 'Tipo'), mw(p.subTypeText)], [t('Year built', 'Año de construcción'), p.yearBuilt], [t('Siding', 'Exterior'), list(p.construction)], [t('Roof', 'Techo'), list(p.roof)], [t('Foundation', 'Cimientos'), mw(p.foundation)], [t('Stories', 'Pisos'), p.stories]]],
+      [t('Lot &amp; outside', 'Terreno y exterior'), [[t('Lot', 'Terreno'), lotText(p).replace(/ lot$| de terreno$/, '')], [t('Lot description', 'Tipo de terreno'), list(p.lotDescription)], [t('Outside', 'Afuera'), list(p.exteriorFeatures)], [t('Garage', 'Garaje'), p.garageSpaces && Math.round(p.garageSpaces) + t(' spaces', ' espacios')], [t('Parking', 'Estacionamiento'), p.parking && mw(p.parking.description)], [t('Water', 'Agua'), mw(p.water)]]],
       [t('Schools', 'Escuelas'), [[t('District', 'Distrito'), s.district], [t('Elementary', 'Primaria'), s.elementarySchool], [t('Middle', 'Secundaria'), s.middleSchool], [t('High', 'Preparatoria'), s.highSchool]]],
-      [t('Taxes &amp; area', 'Impuestos y zona'), [[t('Yearly taxes', 'Impuestos al año'), tx.taxAnnualAmount && money(tx.taxAnnualAmount) + (tx.taxYear ? ' (' + tx.taxYear + ')' : '')], [t('HOA', 'Cuota HOA'), as.fee && money(as.fee) + (as.frequency ? ' / ' + String(as.frequency).toLowerCase() : '')], [t('Subdivision', 'Fraccionamiento'), p.subdivision], [t('County', 'Condado'), h.geo && h.geo.county], ['MLS #', h.listingId]]]
+      [t('Taxes &amp; area', 'Impuestos y zona'), [[t('Yearly taxes', 'Impuestos al año'), tx.taxAnnualAmount && money(tx.taxAnnualAmount) + (tx.taxYear ? ' (' + tx.taxYear + ')' : '')], [t('HOA', 'Cuota HOA'), as.fee && money(as.fee) + (as.frequency ? ' / ' + String(mw(as.frequency)).toLowerCase() : '')], [t('Subdivision', 'Fraccionamiento'), p.subdivision], [t('County', 'Condado'), h.geo && h.geo.county], ['MLS #', h.listingId]]]
     ].map(function (g) { return [g[0], g[1].filter(function (r) { return r[1] !== undefined && r[1] !== null && r[1] !== '' && r[1] !== 0; })]; })
      .filter(function (g) { return g[1].length; });
 
@@ -1318,6 +1321,7 @@
     $('hd-gal').onclick = function (e) { var b = e.target.closest('button'); if (b) openLb(+b.dataset.k); };
     if ($('hd-all')) $('hd-all').onclick = function () { openLb(0); };
     if ($('hd-remmore')) $('hd-remmore').onclick = function () { $('hd-rem').textContent = remarks; this.remove(); };
+    if (ES && window.mlsEs && $('hd-rem')) window.mlsEs.button($('hd-rem'), h.mlsId, remarks, $('hd-remmore'));
     var g = $('hd-gal');
     if ($('hd-count')) g.addEventListener('scroll', function () { $('hd-count').textContent = (Math.round(g.scrollLeft / g.clientWidth) + 1) + ' / ' + n; }, { passive: true });
     hdTabs();

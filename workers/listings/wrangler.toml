@@ -13,5 +13,9 @@ keep_vars = true
 # keep the existing custom domain
 routes = [{ pattern = "listings.605homesearch.com", custom_domain = true }]
 
+# Cloudflare's built-in AI (free daily allowance): Spanish translation of home descriptions
+[ai]
+binding = "AI"
+
 [observability]
 enabled = true
