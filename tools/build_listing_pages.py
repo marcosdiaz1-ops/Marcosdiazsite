@@ -245,7 +245,7 @@ def highlights(h, es=False):
         n = round(ac) if ac >= 10 else round(ac, 1)
         out.append(f"{n:g} acre" + ('' if n == 1 else 's'))
     if (p.get('yearBuilt') or 0) >= THIS_YEAR - 1: out.append(T2('New construction', 'Construcción nueva'))
-    if (p.get('garageSpaces') or 0) >= 3: out.append(f"{round(p['garageSpaces'])}" + T2('-car garage', ' autos de garaje'))
+    if (p.get('garageSpaces') or 0) >= 3: out.append(T2('%d-car garage', 'Garaje para %d autos') % round(p['garageSpaces']))
     if re.search(r'(updated|new|remodell?ed|renovated|brand-new) kitchen', r): out.append(T2('Updated kitchen', 'Cocina renovada'))
     if 'cul-de-sac' in x + ' ' + r: out.append(T2('Cul-de-sac', 'Calle cerrada'))
     if re.search(r'privacy fence|fence [–-] other|wood fence|chain link|fenced', x) or re.search(r'fenced[- ]in|fenced (back ?)?yard|privacy fenc', r): out.append(T2('Fenced yard', 'Patio cercado'))
