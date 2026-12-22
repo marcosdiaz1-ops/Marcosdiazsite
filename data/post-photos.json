@@ -339,5 +339,24 @@
    "site": "pixabay",
    "title": "airport, departure, board, advertisement, flying, information, timeline, letters, pay, line flight, to travel, display p"
   }
+ },
+ "earnest-money-sioux-falls": {
+  "file": "images/blog-photos/posts/earnest-money-sioux-falls.jpg",
+  "query": "signing contract pen",
+  "author": "AymaneJed",
+  "license": "Pixabay License",
+  "license_url": "https://pixabay.com/service/license-summary/",
+  "source": "https://pixabay.com/photos/laptop-office-hand-writing-3196481/",
+  "site": "pixabay",
+  "title": "contract, agreement, document, signature, signing, pen, hand, business, office, paperwork, meeting, legal, corporate, de",
+  "inline": {
+   "file": "images/blog-photos/posts/earnest-money-sioux-falls-2.jpg",
+   "author": "Maximilianovich",
+   "license": "Pixabay License",
+   "license_url": "https://pixabay.com/service/license-summary/",
+   "source": "https://pixabay.com/photos/man-sign-paper-write-document-5710164/",
+   "site": "pixabay",
+   "title": "signature, signing, document, contract, agreement, paper, pen, hand, business, office, desk, closeup, formal, legal, app"
+  }
  }
 }
