@@ -219,7 +219,7 @@ def mls_missing(homes):
     """Prints MLS values the Spanish word list doesn't have yet (shows in the publish log)."""
     for h in homes:
         p = h.get('property') or {}
-        for k in ('subTypeText', 'style', 'heating', 'cooling', 'foundation', 'flooring', 'interiorFeatures', 'exteriorFeatures', 'laundryFeatures', 'construction', 'roof', 'lotDescription', 'water', 'lotSizeAreaUnits'):
+        for k in ('subTypeText', 'style', 'heating', 'cooling', 'foundation', 'flooring', 'interiorFeatures', 'exteriorFeatures', 'laundryFeatures', 'construction', 'roof', 'lotDescription', 'lotSizeAreaUnits'):
             before = dict(MLS_MISSING); mw(True, p.get(k))
             for v in MLS_MISSING:
                 if v not in before: MLS_WHERE[v] = k
