@@ -955,6 +955,8 @@
       if (my !== pinReq) return;
       // the pin list is small (location + price); an older listings service sends full listings instead, so keep the old pins then
       allPins = (Array.isArray(data) && (!data.length || data[0].lat != null)) ? data : null;
+      // pins carry no listing type: anything under $5,000 is a monthly rent (see the RNT filter in load), not a sale price
+      if (allPins) allPins = allPins.filter(function (p) { return p.listPrice == null || p.listPrice >= 5000; });
       drawPins(); render(false);
     }).catch(function () { if (my === pinReq) { allPins = null; drawPins(); } });
   }
@@ -1047,8 +1049,9 @@
       .then(function (r) { if (!r.ok) throw new Error(r.status); if (!more) { var tc = parseInt(r.headers.get('X-Total-Count'), 10); totalCount = isFinite(tc) ? tc : null; } return r.json(); })
       .then(function (data) {
         if (!more) results = LIVE ? [] : [sampleListing()];
-        results = results.concat(data.filter(function (h) { return h.internetEntireListingDisplay !== false; }));
-        offset = results.length - (LIVE ? 0 : 1);
+        // Rentals (type RNT) come in the same feed; this search is homes for sale only
+        results = results.concat(data.filter(function (h) { return h.internetEntireListingDisplay !== false && (h.property || {}).type !== 'RNT'; }));
+        offset = more ? offset + data.length : data.length;
         render(!more && $('f-q').value.trim());
         $('sp-more').hidden = data.length < PAGE;
         busy(false);
@@ -1450,7 +1453,7 @@
       fd.set('Looking to', 'Buy – question about a listing');
       fd.set('Timeline', 'Listing question');
       fd.set('Language', ES ? 'Español' : 'English');
-      fd.set('message', q + '\n\nHome: ' + street + ', ' + ((h.address || {}).city || '') + ' · ' + money(h.listPrice) + (h.listingId ? ' · MLS #' + h.listingId : '') + '\n' + link);
+      fd.set('message', (window.mdSrcText ? 'Source: ' + mdSrcText() + '\n' : '') + q + '\n\nHome: ' + street + ', ' + ((h.address || {}).city || '') + ' · ' + money(h.listPrice) + (h.listingId ? ' · MLS #' + h.listingId : '') + '\n' + link);
       var btn = f.querySelector('button'); btn.disabled = true; btn.textContent = t('Sending…', 'Enviando…');
       fetch(ASK_SHEET, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(fd), keepalive: true }).catch(function () {});
       fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: fd }).then(function (r) { return r.json(); }).then(function (d) {
@@ -1999,7 +2002,7 @@
     d.set('name', name); d.set('email', email); d.set('phone', f.phone.value.trim());
     d.set('freq', f.freq.value); d.set('consent', 'yes'); d.set('botcheck', f.botcheck.value);
     var aid = getAid() || newId(); d.set('id', aid); d.set('saved', favs().join(','));
-    d.set('lang', document.documentElement.lang || 'en'); d.set('source', location.href.slice(0, 200));
+    d.set('lang', document.documentElement.lang || 'en'); d.set('source', location.href.slice(0, 130) + (window.mdSrcText ? ' | Came from: ' + mdSrcText() : ''));
     d.set('q', $('f-q').value.trim()); d.set('minprice', $('f-min').value); d.set('maxprice', $('f-max').value);
     d.set('minbeds', $('f-beds').value); d.set('minbaths', $('f-baths').value); d.set('type', $('f-type').value);
     if (!$('f-q').value.trim()) d.set('points', areaPoints().join('|'));

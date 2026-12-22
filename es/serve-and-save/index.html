@@ -224,7 +224,7 @@
     if (lead.range && lead.range[0]) d.set('minprice', lead.range[0]);
     if (lead.range && lead.range[1]) d.set('maxprice', lead.range[1]);
     d.set('freq', 'Daily'); d.set('lang', 'es'); d.set('consent', 'yes');
-    d.set('source', 'Serve & Save page: ' + location.pathname);
+    d.set('source', 'Serve & Save page: ' + location.pathname + (window.mdSrcText ? ' | Came from: ' + mdSrcText() : ''));
     fetch(ALERTS_URL, { method: 'POST', mode: 'no-cors', body: d, keepalive: true }).catch(function () {});
     if (uuid) { try { localStorage.setItem('mdAlertId', uuid); } catch (_) {} }
     document.getElementById('ssAlertBox').hidden = true; document.getElementById('ssAlertDone').hidden = false;

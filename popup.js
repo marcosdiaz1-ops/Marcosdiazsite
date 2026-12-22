@@ -92,7 +92,7 @@
       d.set('id', id); d.set('name', name); d.set('email', email);
       if (city) d.set('q', city); else d.set('points', pts || AREA);
       d.set('freq', 'Daily'); d.set('lang', ES ? 'es' : 'en'); d.set('consent', 'yes');
-      d.set('source', 'Pop-up: ' + path); d.set('botcheck', f.botcheck.value);
+      d.set('source', 'Pop-up: ' + path + (window.mdSrcText ? ' | Came from: ' + mdSrcText() : '')); d.set('botcheck', f.botcheck.value);
       btn.disabled = true; btn.textContent = t('Sending…', 'Enviando…');
       fetch(ALERTS_URL, { method: 'POST', mode: 'no-cors', body: d }).then(function () {
         set('mdAlertId', id); set('mdPopDone', '1');

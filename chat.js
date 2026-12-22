@@ -163,7 +163,7 @@
     fd.set('Looking to', 'Chat' + (firstQ ? ': ' + firstQ.slice(0, 80) : ''));
     fd.set('Timeline', 'Chat helper');
     fd.set('Language', ES ? 'Español' : 'English');
-    fd.set('message', 'From the chat helper on ' + location.pathname + (chat ? '\n\n' + chat : ''));
+    fd.set('message', (window.mdSrcText ? 'Source: ' + mdSrcText() + '\n' : '') + 'From the chat helper on ' + location.pathname + (chat ? '\n\n' + chat : ''));
     var btn = lead.querySelector('.mdc-send-lead'); btn.disabled = true; btn.textContent = t('Sending…', 'Enviando…');
     fetch(SHEET, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(fd), keepalive: true }).catch(function () {});
     fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: fd }).catch(function () {}).then(function () {

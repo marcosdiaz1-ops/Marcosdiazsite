@@ -123,9 +123,13 @@ def slugify(s):
     return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 
 # ---------- Get the listings ----------
+def for_sale(homes):
+    """The MLS feed also carries rentals (type RNT). Their monthly rent would show as a sale price and skew the price stats."""
+    return [h for h in homes if (h.get('property') or {}).get('type') != 'RNT']
+
 def fetch_listings():
     if os.environ.get('LISTINGS_FILE'):
-        return json.load(open(os.environ['LISTINGS_FILE']))
+        return for_sale(json.load(open(os.environ['LISTINGS_FILE'])))
     out, offset = [], 0
     while True:
         url = API + '/properties?' + urllib.parse.urlencode({'limit': 500, 'offset': offset, 'include': 'compliance'})
@@ -139,7 +143,7 @@ def fetch_listings():
         out += batch
         if len(batch) < 500 or offset > 20000: break
         offset += 500
-    return out
+    return for_sale(out)
 
 def last_update():
     if os.environ.get('LISTINGS_FILE'): return ''
@@ -347,7 +351,7 @@ ALERT_JS = """<script>
     if (!f.consent.checked) { msg.textContent = t('Please check the box so I can email you.', 'Marque la casilla para poder enviarle correos.'); return; }
     var d = new URLSearchParams(), id = getAid() || newId();
     d.set('name', name); d.set('email', email); d.set('phone', f.phone.value.trim()); d.set('freq', 'Daily'); d.set('consent', 'yes');
-    d.set('botcheck', f.botcheck.value); d.set('id', id); d.set('lang', ES ? 'es' : 'en'); d.set('source', location.href.slice(0, 200));
+    d.set('botcheck', f.botcheck.value); d.set('id', id); d.set('lang', ES ? 'es' : 'en'); d.set('source', location.href.slice(0, 130) + (window.mdSrcText ? ' | Came from: ' + mdSrcText() : ''));
     ['q', 'minprice', 'maxprice', 'minbeds', 'type'].forEach(function (k) { if (f.dataset[k]) d.set(k, f.dataset[k]); });
     f.querySelector('button').disabled = true;
     fetch(URL_, { method: 'POST', mode: 'no-cors', body: d }).then(function () {

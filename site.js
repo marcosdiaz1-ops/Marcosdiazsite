@@ -16,6 +16,8 @@ var MD_SRC = (function () {
   } else if (!saved) {
     var ref = '';
     try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '').toLowerCase() : ''; } catch (e) {}
+    // Facebook and Instagram apps often hide the referring site, but add fbclid to the link
+    if (!ref && q.get('fbclid')) ref = 'facebook.com';
     if (ref && ref !== location.hostname.replace(/^www\./, '')) {
       saved = { s: /facebook\.com$/.test(ref) ? 'facebook' : /instagram\.com$/.test(ref) ? 'instagram' : ref.slice(0, 30), m: 'referral', c: '', p: location.pathname, t: now };
     }
@@ -31,6 +33,12 @@ function mdSrcLabel(S) {
   if (fb && S.m === 'referral') return (/^ig|insta/i.test(S.s) ? 'Instagram' : 'Facebook') + ' (no tag)';
   if (fb) return 'FB ad';
   return S.s;
+}
+// Same label for the sign-ups that keep it in their message or "source" box (listing alerts, chat, listing questions,
+// guides, market update). No tag and no referring site = "Direct or unknown". Commas are dropped: the CRM splits tags on them.
+function mdSrcText() {
+  var l = mdSrcLabel(MD_SRC) || 'Direct or unknown';
+  return (l + (MD_SRC.c ? ' (' + MD_SRC.c + ')' : '')).replace(/,/g, ' ');
 }
 var LEAD_T0 = Date.now();
 var THROWAWAY = /@(mailchuwee\.com|mailinator\.|guerrillamail\.|sharklasers\.com|grr\.la|yopmail\.|10minutemail\.|temp-?mail\.|tempmail\.|tempr\.email|dispostable\.com|trashmail\.|getnada\.com|maildrop\.cc|mohmal\.com|emailondeck\.com|fakeinbox\.com|throwawaymail\.com|mailnesia\.com|burnermail\.io|spamgourmet\.com|mintemail\.com|mailpoof\.com|emailfake\.com|tmpmail\.|moakt\.)/i;
@@ -222,7 +230,7 @@ function looksLikeSpam(form, fd) {
         d.set('freq', 'Daily');
         d.set('lang', document.documentElement.lang === 'es' ? 'es' : 'en');
         d.set('consent', 'yes');
-        d.set('source', 'Ad page: ' + location.pathname + (fd.get('Source') ? ' (' + fd.get('Source') + ')' : ''));
+        d.set('source', 'Ad page: ' + location.pathname + ' | Came from: ' + mdSrcText());
         fetch(ALERTS_URL, { method: 'POST', mode: 'no-cors', body: d, keepalive: true }).catch(() => {});
         if (uuid) { try { localStorage.setItem('mdAlertId', uuid); } catch (_) {} }
       } catch (_) { /* never block the lead form */ }
@@ -442,7 +450,7 @@ function looksLikeSpam(form, fd) {
       fd.set('Timeline', 'Guide download');
       fd.set('Language', ES ? 'Español' : 'English');
       fd.set('message', 'Downloaded free guide(s): ' + list);
-      if (MD_SRC.s) fd.set('message', fd.get('message') + ' · Source: ' + mdSrcLabel(MD_SRC) + (MD_SRC.c ? ' (' + MD_SRC.c + ')' : ''));
+      fd.set('message', fd.get('message') + ' · Source: ' + mdSrcText());
       if (form.dataset.sheet && !looksLikeSpam(form, fd)) {
         fetch(form.dataset.sheet, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(fd), keepalive: true }).catch(() => {});
       }
@@ -481,7 +489,7 @@ function looksLikeSpam(form, fd) {
       fd.set('Timeline', form.dataset.timeline || 'Newsletter signup');
       fd.set('Language', ES ? 'Español' : 'English');
       fd.set('message', (form.dataset.looking || 'Signed up for the monthly Sioux Falls market update') + ' — from ' + location.pathname);
-      if (MD_SRC.s) fd.set('message', fd.get('message') + ' · Source: ' + mdSrcLabel(MD_SRC) + (MD_SRC.c ? ' (' + MD_SRC.c + ')' : ''));
+      fd.set('message', fd.get('message') + ' · Source: ' + mdSrcText());
       if (!looksLikeSpam(form, fd)) {
         if (form.dataset.sheet) fetch(form.dataset.sheet, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(fd), keepalive: true }).catch(() => {});
         const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 10000);
