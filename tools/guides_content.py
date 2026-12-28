@@ -23,7 +23,7 @@ GUIDES['buyer'] = {
 <h2>Step 3: Ask about down payment help</h2>
 <p>You may need less cash than you think.</p>
 <ul>
-<li><b>Give Me Five (South Dakota Housing):</b> launched November 2, 2026. Eligible first-time buyers can get down payment help equal to 5% of their mortgage, with no monthly payments, forgiven after five years if they stay in the home and meet program rules. Homes up to $410,000; income limits apply (about $103,400 to $144,760 depending on county and household size). "First-time" means you have not owned a home in the past three years. It is temporary, with up to 2,500 loans statewide.</li>
+<li><b>Give Me Five (South Dakota Housing):</b> launched November 2, 2026. Eligible first-time buyers can get down payment help equal to 5% of their mortgage, with no monthly payments, forgiven after five years if they stay in the home and meet program rules. Homes up to $410,000; income limits apply (in Minnehaha and Lincoln counties, up to $118,700 for 1 or 2 people or $136,505 for 3 or more). "First-time" means you have not owned a home in the past three years. It is temporary, with up to 2,500 loans statewide.</li>
 <li><b>VA loans:</b> eligible veterans, service members and some surviving spouses can buy with $0 down and no monthly mortgage insurance.</li>
 <li><b>Low down payment loans:</b> some loan programs allow 3% to 3.5% down.</li>
 </ul>
@@ -64,7 +64,7 @@ GUIDES['buyer'] = {
 <h2>Paso 3: Pregunte por ayuda para el pago inicial</h2>
 <p>Puede que necesite menos dinero del que cree.</p>
 <ul>
-<li><b>Give Me Five (South Dakota Housing):</b> comenzó el 2 de noviembre de 2026. Los compradores de primera casa que califiquen pueden recibir ayuda para el pago inicial igual al 5% de su hipoteca, sin pagos mensuales, y se perdona después de cinco años si siguen viviendo en la casa y cumplen las reglas. Casas de hasta $410,000; hay límites de ingreso (de unos $103,400 a $144,760 según el condado y el tamaño de la familia). "Primera casa" significa que no ha sido dueño de una casa en los últimos tres años. Es temporal, con un máximo de 2,500 préstamos en el estado.</li>
+<li><b>Give Me Five (South Dakota Housing):</b> comenzó el 2 de noviembre de 2026. Los compradores de primera casa que califiquen pueden recibir ayuda para el pago inicial igual al 5% de su hipoteca, sin pagos mensuales, y se perdona después de cinco años si siguen viviendo en la casa y cumplen las reglas. Casas de hasta $410,000; hay límites de ingreso (en los condados de Minnehaha y Lincoln, hasta $118,700 para 1 o 2 personas o $136,505 para 3 o más). "Primera casa" significa que no ha sido dueño de una casa en los últimos tres años. Es temporal, con un máximo de 2,500 préstamos en el estado.</li>
 <li><b>Préstamos VA:</b> los veteranos, militares y algunos cónyuges sobrevivientes que califiquen pueden comprar con $0 de pago inicial y sin seguro hipotecario mensual.</li>
 <li><b>Préstamos con poco pago inicial:</b> algunos programas permiten de 3% a 3.5% de pago inicial.</li>
 </ul>

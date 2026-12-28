@@ -23,7 +23,7 @@ POSTS = [
 <h2>Who qualifies?</h2>
 <ul>
 <li><strong>First-time buyers.</strong> In South Dakota that means you haven’t owned a home in the past three years, so you may qualify even if you owned before.</li>
-<li><strong>Income limits.</strong> Household income must be under limits that range from about $103,400 to $144,760, depending on the county and your family size.</li>
+<li><strong>Income limits.</strong> In Minnehaha and Lincoln counties (Sioux Falls, Tea, Harrisburg, Brandon), household income can be up to <strong>$118,700</strong> for 1 or 2 people, or <strong>$136,505</strong> for 3 or more. Limits are different in some other counties, and some targeted areas, including parts of Minnehaha County, have higher ones.</li>
 <li><strong>Price limit.</strong> The home can cost up to <strong>$410,000</strong>.</li>
 <li><strong>A participating lender.</strong> You apply through a lender approved by South Dakota Housing.</li>
 </ul>
@@ -50,7 +50,7 @@ POSTS = [
 <h2>¿Quién califica?</h2>
 <ul>
 <li><strong>Compradores de primera casa.</strong> En Dakota del Sur esto significa que no ha sido dueño de una casa en los últimos tres años, así que puede calificar aunque haya tenido casa antes.</li>
-<li><strong>Límites de ingreso.</strong> El ingreso del hogar debe estar por debajo de límites que van de unos $103,400 a $144,760, según el condado y el tamaño de la familia.</li>
+<li><strong>Límites de ingreso.</strong> En los condados de Minnehaha y Lincoln (Sioux Falls, Tea, Harrisburg, Brandon), el ingreso del hogar puede ser de hasta <strong>$118,700</strong> para 1 o 2 personas, o <strong>$136,505</strong> para 3 o más. En otros condados el límite puede ser diferente, y algunas zonas especiales, incluidas partes del condado de Minnehaha, tienen límites más altos.</li>
 <li><strong>Precio máximo.</strong> La casa puede costar hasta <strong>$410,000</strong>.</li>
 <li><strong>Un prestamista participante.</strong> Se solicita a través de un prestamista aprobado por South Dakota Housing.</li>
 </ul>
