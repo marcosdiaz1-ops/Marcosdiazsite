@@ -587,3 +587,36 @@ function looksLikeSpam(form, fd) {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
+
+// Market numbers count up once when they scroll into view (homepage market band + market report, EN and ES).
+// The real numbers stay in the HTML, so search engines, screen readers and visitors with motion turned off see them as they are.
+(function () {
+  function run() {
+    var els = [].slice.call(document.querySelectorAll('.market-band .mini dt, .mstats dt'));
+    if (!els.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    function count(el) {
+      var full = el.textContent, m = full.match(/[\d,]*\d(?:\.\d+)?/);
+      if (el.children.length || !m) return;
+      var to = parseFloat(m[0].replace(/,/g, '')), dec = (m[0].split('.')[1] || '').length, comma = m[0].indexOf(',') > -1;
+      var from = to >= 10000 ? to * 0.8 : 0, start = 0, len = 1300;
+      if (/[KM]$/.test(full.trim())) from = to * 0.8;
+      el.setAttribute('aria-label', full);
+      el.style.minWidth = el.offsetWidth + 'px';
+      function step(t) {
+        if (!start) start = t;
+        var k = Math.min((t - start) / len, 1);
+        if (k === 1) { el.textContent = full; el.removeAttribute('aria-label'); el.style.minWidth = ''; return; }
+        var v = (from + (to - from) * (1 - Math.pow(1 - k, 3))).toFixed(dec);
+        if (comma) v = v.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        el.textContent = full.replace(m[0], v);
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    var io = new IntersectionObserver(function (list) {
+      list.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); count(e.target); } });
+    }, { threshold: 0.6 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
