@@ -319,7 +319,9 @@
    "source": "https://pixabay.com/photos/couple-move-key-apartment-owner-8056160/",
    "site": "pixabay",
    "title": "couple, move, key, apartment, owner, home ownership, house, rent, house rental, buy, house key, hold, show, home key, he"
-  }
+  },
+  "alt": "House key tied to a packed moving box",
+  "alt_es": "Llave de casa atada a una caja de mudanza"
  },
  "sioux-falls-news-week-of-dec-14-2026": {
   "file": "images/blog-photos/posts/sioux-falls-news-week-of-dec-14-2026.jpg",
@@ -338,7 +340,9 @@
    "source": "https://pixabay.com/photos/airport-departure-board-6911566/",
    "site": "pixabay",
    "title": "airport, departure, board, advertisement, flying, information, timeline, letters, pay, line flight, to travel, display p"
-  }
+  },
+  "alt": "Travelers with luggage walking through an airport terminal",
+  "alt_es": "Viajeros con maletas caminando por una terminal de aeropuerto"
  },
  "earnest-money-sioux-falls": {
   "file": "images/blog-photos/posts/earnest-money-sioux-falls.jpg",
@@ -357,6 +361,8 @@
    "source": "https://pixabay.com/photos/man-sign-paper-write-document-5710164/",
    "site": "pixabay",
    "title": "signature, signing, document, contract, agreement, paper, pen, hand, business, office, desk, closeup, formal, legal, app"
-  }
+  },
+  "alt": "Two people at a desk with pens going over a printed contract",
+  "alt_es": "Dos personas en un escritorio con plumas revisando un contrato impreso"
  }
 }

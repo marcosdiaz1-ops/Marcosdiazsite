@@ -158,7 +158,7 @@ def patch_post(path, photo, share_url, lang, depth, inline=None):
     path.write_text(t, encoding="utf-8")
 
 
-def patch_index(path, cards, depth):
+def patch_index(path, cards, depth, alts=None):
     t = path.read_text(encoding="utf-8")
     t = re.sub(r'\s*<img class="post-card-img"[^>]*>', "", t)
     def add(m):
@@ -166,7 +166,7 @@ def patch_index(path, cards, depth):
         slug = href.strip("/").split("/")[-1]
         if slug not in cards:
             return m.group(0)
-        return m.group(0) + f'\n          <img class="post-card-img" src="{"../" * depth}{cards[slug]}" alt="" loading="lazy" width="800" height="450">'
+        return m.group(0) + f'\n          <img class="post-card-img" src="{"../" * depth}{cards[slug]}" alt="{html.escape((alts or {}).get(slug, ""))}" loading="lazy" width="800" height="450">'
     t = re.sub(r'<a class="post-card" href="([^"]+)">', add, t)
     path.write_text(t, encoding="utf-8")
 
@@ -185,6 +185,7 @@ def main():
             p["force"] = "post-" + p["slug"]
     chosen = choose(posts, {k: v for k, v in photos.items() if not k.startswith("post-")} | {k: v for k, v in photos.items() if k.startswith("post-")})
     out, en_cards, es_cards = {}, {}, {}
+    en_alts, es_alts = {}, {}  # photo descriptions ("alt" / "alt_es" in data/post-photos.json)
     for p in posts:
         ph = photos[chosen[p["slug"]]]
         share = f'{SITE}/blog/{p["slug"]}/share.jpg'
@@ -193,15 +194,17 @@ def main():
             inline = None
         patch_post(p["path"], ph, share, "en", 2, inline)
         en_cards[p["slug"]] = ph["file"]
+        en_alts[p["slug"]] = ph.get("alt", "")
         if p["es_url"].startswith(SITE + "/es/blog/"):
             es_path = ROOT / p["es_url"][len(SITE) + 1:] / "index.html"
             if es_path.exists():
                 patch_post(es_path, ph, share, "es", 3, inline)
                 es_cards[es_path.parent.name] = ph["file"]
+                es_alts[es_path.parent.name] = ph.get("alt_es", "")
         out[p["slug"]] = {"photo": ph["file"], "id": ph["id"], "tag": p["tag"], "title": p["title"]}
-    patch_index(ROOT / "blog" / "index.html", en_cards, 1)
+    patch_index(ROOT / "blog" / "index.html", en_cards, 1, en_alts)
     if (ROOT / "es" / "blog" / "index.html").exists():
-        patch_index(ROOT / "es" / "blog" / "index.html", es_cards, 2)
+        patch_index(ROOT / "es" / "blog" / "index.html", es_cards, 2, es_alts)
     (ROOT / "data" / "_post-photos.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
     for s, v in out.items():
         print(f"{s:55s} {v['id']}")
