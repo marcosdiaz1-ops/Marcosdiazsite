@@ -1,0 +1,46 @@
+{
+ "month_key": "2026-11",
+ "send_month": 12,
+ "preheader": "The typical Sioux Falls home sold for $339,900 in November, and there are fewer homes to choose from.",
+ "intro": "Prices went up in November, and buyers had far fewer homes to choose from than a year ago. Here’s the quick look at the city of Sioux Falls.",
+ "stats": [
+  {
+   "label": "Median sale price",
+   "from": 300000,
+   "to": 339900,
+   "fmt": "${:,}",
+   "note": "Up 5.2% from last year"
+  },
+  {
+   "label": "Homes sold",
+   "from": 0,
+   "to": 159,
+   "fmt": "{:,}",
+   "note": "Down 3.6% from last year"
+  },
+  {
+   "label": "Homes for sale",
+   "from": 0,
+   "to": 990,
+   "fmt": "{:,}",
+   "note": "Down 20.2% from last year"
+  },
+  {
+   "label": "Months of supply",
+   "from": 0,
+   "to": 3.9,
+   "fmt": "{:.1f}",
+   "note": "Was 5.3 last year"
+  }
+ ],
+ "buyers": "Homes took 97 days to sell on average, compared with 88 a year ago. That can give you time to compare and room to negotiate.",
+ "sellers": "Fewer homes for sale means less competition for yours. Sellers got 96.6% of their original asking price on average.",
+ "source_url": "https://siouxfalls.business/tag/realtor-association-of-the-sioux-empire/",
+ "blog": [
+  {
+   "title": "Example post title",
+   "url": "https://605homesearch.com/blog/",
+   "about": "A few words on what it covers."
+  }
+ ]
+}
