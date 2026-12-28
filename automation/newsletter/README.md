@@ -18,3 +18,5 @@ The first frame of each picture shows the finished numbers, because some Outlook
 Send with Composio Gmail (the built-in Gmail connector strips web pictures), with is_html=true and include_signature=false.
 
 Keep a copy of each month's finished email at automation/newsletter/emails/YYYY-MM.html, so the exact version Marcos approved is the one that gets sent.
+
+newsletter.py writes two versions: the sign-up version (YYYY-MM.html) and a past-client version (YYYY-MM-clients.html). They are identical except for the "You're getting this because..." line. Keep both in automation/newsletter/emails/. Never write anyone's name or email address in this folder (the code is public).

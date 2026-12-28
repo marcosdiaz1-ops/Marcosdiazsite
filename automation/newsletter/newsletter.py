@@ -186,4 +186,7 @@ mail=f'''<!DOCTYPE html>
 <tr><td class="px" bgcolor="#efe9e0" style="background:#efe9e0;padding:22px 32px 34px;font:400 12px/1.6 {J};color:#5a5f6e">Source: REALTOR® Association of the Sioux Empire, as reported by <a href="{E(D['source_url'])}" style="color:#5a5f6e">SiouxFalls.Business</a> ({D['month']}, city of Sioux Falls). Information is deemed reliable but not guaranteed. If your home is already listed with another broker, this is not a solicitation of that listing.<br><br>Keller Williams Realty Sioux Falls, 6300 S Connie Ave, Sioux Falls, SD 57108. Each office is independently owned and operated. Equal Housing Opportunity.<br><br>You’re getting this because you signed up for my monthly market update at 605homesearch.com. <a href="mailto:marcosdiaz1@kw.com?subject=UNSUBSCRIBE" style="color:#5a5f6e">Unsubscribe</a>, or reply UNSUBSCRIBE and I’ll take you off the list.</td></tr>
 </table></td></tr></table></body></html>'''
 
-open(OUT,'w').write(mail);print('email',OUT,len(mail)//1024,'KB')
+open(OUT,'w').write(mail);
+W="because you signed up for my monthly market update at 605homesearch.com.";assert mail.count(W)==1
+open(OUT.replace('.html','-clients.html'),'w').write(mail.replace(W,"because we worked together on your home."))
+print('email',OUT,len(mail)//1024,'KB')
