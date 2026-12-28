@@ -598,8 +598,8 @@ function looksLikeSpam(form, fd) {
       var full = el.textContent, m = full.match(/[\d,]*\d(?:\.\d+)?/);
       if (el.children.length || !m) return;
       var to = parseFloat(m[0].replace(/,/g, '')), dec = (m[0].split('.')[1] || '').length, comma = m[0].indexOf(',') > -1;
-      var from = to >= 10000 ? to * 0.8 : 0, start = 0, len = 1300;
-      if (/[KM]$/.test(full.trim())) from = to * 0.8;
+      var from = to >= 10000 ? to * 0.6 : 0, start = 0, len = 3000;
+      if (/[KM]$/.test(full.trim())) from = to * 0.6;
       el.setAttribute('aria-label', full);
       el.style.minWidth = el.offsetWidth + 'px';
       function step(t) {
@@ -615,7 +615,7 @@ function looksLikeSpam(form, fd) {
     }
     var io = new IntersectionObserver(function (list) {
       list.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); count(e.target); } });
-    }, { threshold: 0.6 });
+    }, { threshold: 0.6, rootMargin: '0px 0px -18% 0px' });
     els.forEach(function (el) { io.observe(el); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
