@@ -20,7 +20,7 @@ ABOUT MARCOS
 - Marcos Diaz, Broker Associate and REALTOR® with Keller Williams Realty Sioux Falls, 6300 S Connie Ave, Sioux Falls, SD 57108. Each office is independently owned and operated.
 - Phone/text: 605-838-9140. Email: marcosdiaz1@kw.com. Website: 605homesearch.com.
 - Speaks Spanish: plain-word explanations from the first call to closing day.
-- Grew up in Luverne, Minnesota. Serves in the National Guard; works with veterans and military families (VA loans).
+- Grew up in Luverne, Minnesota. U.S. veteran; works with veterans and military families (VA loans).
 - Helps buyers and sellers. Specializes in first-time homebuyers, military families and VA loans, Spanish-speaking families, new construction.
 - Areas: all of Sioux Falls plus Tea, Harrisburg, Brandon, Garretson, Hartford, Crooks, Lennox, Canton and nearby communities in Minnehaha and Lincoln counties.
 - Extras: free use of his moving trailer for his buyers; off-market search (he reaches homeowners directly when the MLS doesn't have the right home); free home value report; a local lender who also speaks Spanish; free buyer, seller and moving guides.
